@@ -1,5 +1,5 @@
 {% extends '_base.html' %}
-
+{% load static %}
 {% block title %}
     Products
 {% endblock title %}
@@ -169,17 +169,43 @@
                                     </div>
                                 </div>
                             </div>
+
+                        <!-- pagination Start -->
                             <nav class="pagination-wrap mt--35 mt-md--25 pb-5">
                                 <ul class="pagination">
-                                    <li><a href="#" class="next page-number"><i
-                                            class="fa fa-angle-double-right"></i></a></li>
-                                    <li><span class="current page-number">1</span></li>
-                                    <li><a href="#" class="page-number">2</a></li>
-                                    <li><a href="#" class="page-number">3</a></li>
-                                    <li><a href="#" class="prev page-number"><i class="fa fa-angle-double-left"></i></a>
-                                    </li>
+                                    {% if page_obj.has_previous %}
+                                        <li>
+                                            <a href="?page={{ page_obj.previous_page_number }}"
+                                               class="prev page-number">
+                                                <i class="fa fa-angle-double-left"></i>
+                                            </a>
+                                        </li>
+                                    {% endif %}
+
+                                    {% for page_num in page_obj.paginator.page_range %}
+                                        {% if page_num == page_obj.number %}
+                                            <li>
+                                                <span class="current page-number">{{ page_num }}</span>
+                                            </li>
+                                        {% else %}
+                                            <li>
+                                                <a href="?page={{ page_num }}" class="page-number">{{ page_num }}</a>
+                                            </li>
+                                        {% endif %}
+                                    {% endfor %}
+
+                                    {% if page_obj.has_next %}
+                                        <li>
+                                            <a href="?page={{ page_obj.next_page_number }}" class="next page-number">
+                                                <i class="fa fa-angle-double-right"></i>
+                                            </a>
+                                        </li>
+                                    {% endif %}
+
                                 </ul>
                             </nav>
+                        <!-- pagination end-->
+
                         </div>
                     </div>
                 </div>
@@ -187,33 +213,6 @@
         </div>
         <!-- Main Content Wrapper Start -->
 
-        <!-- Footer Start-->
-        <footer class="footer">
-            <div class="footer-top bg-color ptb--50" data-bg-color="#f6f6f6">
-                <div class="container">
-                    <div class="row justify-content-center">
-                        <div class="col-lg-9 text-center">
-                            <div class="footer-widget mb--50">
-                                <div class="textwidget">
-                                    <img src="assets/img/codingyar_logo.png" alt="Logo">
-                                </div>
-                            </div>
-                            <div class="footer-widget mb--50 pb--1">
-                                <ul class="footer-menu">
-                                    <li><a href="">درباره ما</a></li>
-                                    <li><a href="">قوانین و مقررات</a></li>
-                                    <li><a href="">تماس با ما</a></li>
-                                </ul>
-                            </div>
-                            <div class="footer-widget">
-                                | all rights reserved
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </footer>
-        <!-- Footer End-->
 
         <!-- Search form Popup Start -->
         <div class="searchform__popup" id="searchForm">
@@ -313,17 +312,5 @@
 
     </div>
     <!-- Main Wrapper End -->
-
-
-    <!-- ************************* JS Files ************************* -->
-
-    <!-- jQuery JS -->
-    <script src="assets/js/vendor.js"></script>
-
-    <!-- Main JS -->
-    <script src="assets/js/main.js"></script>
-
-    </body>
-
 
 {% endblock content %}
