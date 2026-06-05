@@ -1,19 +1,36 @@
 from django.contrib import admin
+from .models import Product,Category,ProductImage,ProductType,Attribute,AttributeValue
+from mptt.admin import DraggableMPTTAdmin
 
-from .models import Product,Category,ProductImage
+@admin.register(Category)
+class CategoryAdmin(DraggableMPTTAdmin):
+    list_display = ("tree_actions", "indented_title", "name")
+    search_fields = ("name",)
 
 class ProductImageInline(admin.TabularInline):
     model = ProductImage
     extra = 1
 
-@admin.register(Category)
-class CategoryAdmin(admin.ModelAdmin):
-    list_display = ('name',)
+class AttributeValueInline(admin.TabularInline):
+    model = AttributeValue
+    extra = 1
+
 
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
-    list_display = ('name', 'price', 'category')
-    list_filter = ('category',)
+    list_display = ('name','product_type','category','price',)
     search_fields = ('name',)
-    inlines = [ProductImageInline]
+    list_filter = ('category',)
+    inlines = [ProductImageInline , AttributeValueInline]
+
+
+
+@admin.register(ProductType)
+class ProductTypeAdmin(admin.ModelAdmin):
+    list_display = ("name",)
+
+
+@admin.register(Attribute)
+class AttributeAdmin(admin.ModelAdmin):
+    list_display = ("name", "product_type")
 
