@@ -48,10 +48,7 @@ class Product(models.Model):
 
 class ProductImage(models.Model):
     product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='images')
-    image = models.ImageField(upload_to='products/')
-
-    def __str__(self):
-        return self.product.name
+    image = models.ImageField(upload_to='productsImages/')
 
 
 class ProductType(models.Model):
