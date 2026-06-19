@@ -1,4 +1,4 @@
-from django.views.generic import ListView
+from django.views.generic import ListView, DeleteView, DetailView
 from .models import Product
 
 class ProductListView(ListView):
@@ -6,5 +6,12 @@ class ProductListView(ListView):
     template_name = 'product_list.html'
     context_object_name = 'products'
     paginate_by = 4
+
+class ProductDetailView(DetailView):
+    model = Product
+    template_name = 'products/product_detail.html'
+    context_object_name = 'product'
+    slug_field = 'slug'
+
 
 

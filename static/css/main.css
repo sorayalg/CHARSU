@@ -7468,6 +7468,19 @@ textarea,
   top: 0;
 }
 
+.breadcrumb-area {
+    background-color: #f6f6f6;
+    padding: 90px 0;
+
+}
+
+.page-title {
+    font-size: 32px;
+    margin: 0;
+}
+
+
+
 /*-- Message Box --*/
 .message-box {
   background: #f6f6f6;
