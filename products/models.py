@@ -79,7 +79,7 @@ class AttributeValue(models.Model):
     def __str__(self):
         return f"{self.attribute.name}: {self.value}"
 
-class Comments(models.Model):
+class Comment(models.Model):
     PRODUCT_STARTS =[
         ('1','VERY BAD'),
         ('2','BAD'),

@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Product,Category,ProductImage,ProductType,Attribute,AttributeValue
+from .models import Product,Category,ProductImage,ProductType,Attribute,AttributeValue,Comment
 from mptt.admin import DraggableMPTTAdmin
 
 @admin.register(Category)
@@ -34,3 +34,7 @@ class ProductTypeAdmin(admin.ModelAdmin):
 class AttributeAdmin(admin.ModelAdmin):
     list_display = ("name", "product_type")
 
+
+@admin.register(Comment)
+class CommentAdmin(admin.ModelAdmin):
+    list_display = ("product", "author", "stars", "created_at", "active")

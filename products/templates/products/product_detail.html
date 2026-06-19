@@ -128,7 +128,7 @@
                             <a class="m-0 product-data-tab__link nav-link" id="nav-reviews-tab"
                                data-toggle="tab" href="#nav-reviews" role="tab" aria-selected="true">
                                 <span>
-                                    {% translate "Reviews"  %}
+                                    {% translate "Reviews" %}
                                 </span>
                             </a>
                         </div>
@@ -168,6 +168,7 @@
                             <div class="product-reviews">
                                 <h3 class="review__title">۱ نظر برای لباس تابستانی</h3>
                                 <ul class="review__list">
+                                    {% for comment in product.comments.all %}
                                     <li class="review__item">
                                         <div class="review__container">
                                             <div class="review__text">
@@ -176,27 +177,26 @@
                                                          alt="Review Avatar" class="review__avatar">
                                                     <div>
                                                         <div class="review__meta">
-                                                            <strong class="review__author px-4">علی
-                                                                علوی</strong>
+                                                            <strong class="review__author px-4">{{ comments.author }}</strong>
                                                             <span class="review__dash">-</span>
-                                                            <span class="review__published-date">۱۲ مرداد ۱۴۰۱</span>
+                                                            <span class="review__published-date">{{ comment.created_at }}</span>
                                                         </div>
                                                         <div class="product-rating">
                                                             <div class="m-0 star-rating star-five">
                                                                             <span>Rated <strong
-                                                                                    class="rating">5.00</strong> out of 5</span>
+                                                                                    class="rating">{{ comment.stars }}</strong> out of 5</span>
                                                             </div>
                                                         </div>
                                                     </div>
                                                 </div>
                                                 <p class="review__description text-right px-4">
-                                                    از خرید خودم راضی هستم. واقعا خیلی خوب بسته بندی شده بود
-                                                    و همینطور سر زمان رسید. واقعا نسبت به قیمت خیلی می ارزه.
+                                                    {{ comment.text }}
                                                 </p>
                                             </div>
                                         </div>
                                     </li>
                                 </ul>
+                                     {% endfor %}
                                 <div class="review-form-wrapper">
                                     <div class="row">
                                         <div class="border-top py-5 w-100"></div>
