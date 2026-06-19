@@ -1,8 +1,10 @@
 {% extends '_base.html' %}
 {% load static %}
+{% load i18n %}
 {% block title %}
     Products detail
 {% endblock title %}
+
 
 
 {% block content %}
@@ -15,7 +17,7 @@
                 <div class="row">
                     <div class="col-12">
                         <div class="d-flex justify-content-between align-items-center flex-sm-row flex-column">
-                            <h1 class="page-title">details of {{ product.name }}</h1>
+                            <h1 class="page-title">{% translate 'details of ' %}{{ product.name }}</h1>
                         </div>
                     </div>
                 </div>
@@ -121,11 +123,13 @@
                             </a>
                             <a class="m-0 product-data-tab__link nav-link" id="nav-info-tab" data-toggle="tab"
                                href="#nav-info" role="tab" aria-selected="true">
-                                <span>ویژگی ها</span>
+                                <span>{% translate " attributes" %}</span>
                             </a>
                             <a class="m-0 product-data-tab__link nav-link" id="nav-reviews-tab"
                                data-toggle="tab" href="#nav-reviews" role="tab" aria-selected="true">
-                                <span>نظرات (۱)</span>
+                                <span>
+                                    {% translate "Reviews"  %}
+                                </span>
                             </a>
                         </div>
                         <div class="tab-content product-data-tab__content" id="product-tabContent">

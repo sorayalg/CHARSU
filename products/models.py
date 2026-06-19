@@ -1,5 +1,7 @@
 from django.contrib.auth.models import User
 from django.db import models
+from django.urls import reverse
+from django.contrib.auth import get_user_model
 
 from mptt.models import MPTTModel, TreeForeignKey
 
@@ -44,6 +46,10 @@ class Product(models.Model):
     def __str__(self):
         return self.name
 
+    def get_absolute_url(self):
+        return reverse ('products_detail', kwargs={'slug': self.slug})
+
+
 
 
 class ProductImage(models.Model):
@@ -72,3 +78,21 @@ class AttributeValue(models.Model):
 
     def __str__(self):
         return f"{self.attribute.name}: {self.value}"
+
+class Comments(models.Model):
+    PRODUCT_STARTS =[
+        ('1','VERY BAD'),
+        ('2','BAD'),
+        ('3','NORMAL'),
+        ('4','GOOD'),
+        ('5','VERY GOOD'),
+    ]
+    product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='comments')
+    author = models.ForeignKey(get_user_model(), on_delete=models.CASCADE, related_name='comments')
+    text = models.TextField()
+    stars=models.CharField(max_length=10 , choices= PRODUCT_STARTS)
+    created_at = models.DateTimeField(auto_now_add=True)
+    modified_at = models.DateTimeField(auto_now=True)
+    active = models.BooleanField(default=True)
+
+
