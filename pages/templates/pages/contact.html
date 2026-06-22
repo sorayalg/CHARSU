@@ -1,0 +1,346 @@
+{% extends '_base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}
+    {% translate "Contact Us " %}
+{% endblock title %}
+
+{% block content %}
+
+    <style>
+
+        .info-item__icon i,
+        .social__link i {
+            font-size: 22px;
+            width: 25px;
+            text-align: center;
+        }
+
+        .contact-page-modern {
+            --clr-bg: #FFF8F8;
+            --clr-card: #FFFFFF;
+            --clr-ink: #22262B;
+            --clr-muted: #6B6F76;
+
+            /* Red Theme */
+            --clr-accent: #DC2626;
+            --clr-accent-soft: #FEE2E2;
+
+            --radius-lg: 22px;
+            --radius-md: 14px;
+            --shadow-soft: 0 14px 34px rgba(34, 38, 43, 0.08);
+        }
+
+        /* Hero */
+        .contact-hero {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            padding: 70px 0 50px;
+        }
+
+        .contact-hero__text {
+            flex: 1;
+        }
+
+        .contact-hero__text .eyebrow {
+            color: var(--clr-accent);
+            font-weight: 600;
+            letter-spacing: .5px;
+            font-size: 14px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .contact-hero__text h1 {
+            font-size: 38px;
+            font-weight: 800;
+            color: var(--clr-ink);
+            margin-bottom: 16px;
+        }
+
+        .contact-hero__text p {
+            color: var(--clr-muted);
+            font-size: 16px;
+            line-height: 1.9;
+            max-width: 420px;
+        }
+
+        .contact-hero__image {
+            flex: 1;
+            position: relative;
+        }
+
+        .contact-hero__image::before {
+            content: "";
+            position: absolute;
+            inset: 16px -16px auto auto;
+            width: 90%;
+            height: 90%;
+            background: var(--clr-accent-soft);
+            border-radius: var(--radius-lg);
+            z-index: 0;
+        }
+
+        .contact-hero__image img {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+            object-fit: cover;
+        }
+
+        /* Cards row */
+        .contact-page-modern .row.pb--80 {
+            padding-bottom: 60px;
+        }
+
+        .contact-form-card,
+        .contact-info-card {
+            background: var(--clr-card);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+            padding: 40px;
+            height: 100%;
+        }
+
+        .contact-page-modern .heading__secondary {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--clr-ink);
+            margin-bottom: 30px;
+        }
+
+        .contact-page-modern .form__input,
+        .contact-page-modern .form__input--2,
+        .contact-page-modern .form__input--textarea {
+            background: var(--clr-bg);
+            border: 1px solid #ECE8E1;
+            border-radius: var(--radius-md);
+            padding: 14px 18px;
+            width: 100%;
+            margin-bottom: 4px;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .contact-page-modern .form__input:focus,
+        .contact-page-modern .form__input--textarea:focus {
+            outline: none;
+            border-color: var(--clr-accent);
+            box-shadow: 0 0 0 3px var(--clr-accent-soft);
+        }
+
+        .contact-page-modern .btn-submit {
+            background: var(--clr-accent);
+            color: #fff;
+            border: none;
+            border-radius: var(--radius-md);
+            padding: 13px 34px;
+            font-weight: 600;
+            transition: transform .15s, box-shadow .15s;
+        }
+
+        .contact-page-modern .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(220, 38, 38, .35);
+        }
+
+        /* Info items */
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 26px;
+        }
+
+        .info-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-item__icon {
+            flex-shrink: 0;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: var(--clr-accent-soft);
+            color: var(--clr-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .info-item__body h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--clr-ink);
+            margin-bottom: 4px;
+        }
+
+        .info-item__body p,
+        .info-item__body a {
+            color: var(--clr-muted);
+            font-size: 14.5px;
+            line-height: 1.8;
+            text-decoration: none;
+        }
+
+        .info-item__body a:hover {
+            color: var(--clr-accent);
+        }
+
+        .contact-info-card .social {
+            margin-top: 30px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .contact-info-card .social__link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--clr-bg);
+            color: var(--clr-ink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background .2s, color .2s;
+        }
+
+        .contact-info-card .social__link:hover {
+            background: var(--clr-accent);
+            color: #fff;
+        }
+
+        @media (max-width: 991px) {
+            .contact-hero {
+                flex-direction: column;
+                padding-top: 40px;
+            }
+
+            .contact-hero__image::before {
+                display: none;
+            }
+        }
+
+        .info-item__icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: var(--clr-accent-soft);
+            color: var(--clr-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+    </style>
+
+    <!-- Main Content Wrapper Start -->
+    <div id="content" class="main-content-wrapper contact-page-modern">
+        <div class="page-content-inner pt--20">
+            <div class="container">
+
+                <!-- Hero -->
+                <div class="contact-hero">
+                    <div class="contact-hero__text">
+                        <span class="eyebrow">SOLA SHOP</span>
+                        <h1>{% trans "Stay in touch" %}</h1>
+                        <p>{% trans "Do you have any questions or need help? Our team is always ready to answer you." %}</p>
+                    </div>
+                    <div class="contact-hero__image">
+                        <img src="{% static 'img/contactus/contactus.png' %}" alt="{% trans "Online Support" %}">
+                    </div>
+                </div>
+
+                <div class="row pb--80">
+                    <div class="col-lg-7 mb-sm--30">
+                        <div class="contact-form-card">
+                            <h2 class="heading__secondary">{% trans "Send message" %}</h2>
+
+                            <!-- Contact form Start Here -->
+                            <form class="form" action="mail.php" id="contact-form">
+                                <div class="form__group mb--20">
+                                    <input type="text" id="contact_name" name="contact_name"
+                                           class="form__input form__input--2" placeholder="{% translate "* Name" %}">
+                                </div>
+                                <div class="form__group mb--20">
+                                    <input type="email" id="contact_email" name="contact_email"
+                                           class="form__input form__input--2" placeholder="{% translate "* Email " %}">
+                                </div>
+                                <div class="form__group mb--20">
+                                    <input type="text" id="contact_phone" name="contact_phone"
+                                           class="form__input form__input--2"
+                                           placeholder="{% translate "Phone number " %}">
+                                </div>
+                                <div class="form__group mb--20">
+                                    <textarea class="form__input form__input--textarea" id="contact_message"
+                                              name="contact_message"
+                                              placeholder="{% translate "* Your message" %}"></textarea>
+                                </div>
+                                <div class="form__group">
+                                    <button type="submit" class="btn-submit">{% translate "Submit" %}</button>
+                                </div>
+                                <div class="form__output"></div>
+                            </form>
+                            <!-- Contact form end Here -->
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <div class="contact-info-card">
+                            <h2 class="heading__secondary">{% translate "Contact information" %}</h2>
+
+                            <div class="info-item">
+                                <div class="info-item__icon"><i class="fa fa-map-marker"></i></div>
+                                <div class="info-item__body">
+                                    <h3>{% translate "Postal address" %}</h3>
+                                    <p> {% translate "Iran" %} <br>{% translate "Argentina street" %}</p>
+                                </div>
+                            </div>
+
+                            <div class="info-item">
+                                <div class="info-item__icon"><i class="fa fa-shopping-bag"></i></div>
+                                <div class="info-item__body">
+                                    <h3>{% translate "SoLa shop" %}</h3>
+                                    <p> {% translate "Iran" %} <br>{% translate "Argentina street" %}</p>
+                                </div>
+                            </div>
+
+                            <div class="info-item">
+                                <div class="info-item__icon"><i class="fa fa-phone"></i></div>
+                                <div class="info-item__body">
+                                    <h3>{% translate "Contact number" %}</h3>
+                                    <a href="{% translate " tel: +98912345678" %}">{% translate "+98912345678" %}</a>
+                                </div>
+                            </div>
+
+                            <div class="info-item">
+                                <div class="info-item__icon"><i class="fa fa-envelope-o"></i></div>
+                                <div class="info-item__body">
+                                    <h3>{% translate "Email" %}</h3>
+                                    <a href="{% translate "mailto:info@solashop.com" %}">{% translate "info@solashop.com" %}</a>
+
+                                </div>
+                            </div>
+
+                            <!-- Social Icons -->
+                            <div class="info-item">
+                                <div class="info-item__icon">
+                                    <i class="fa fa-instagram"></i>
+                                </div>
+                                <div class="info-item__body">
+                                    <h3>{% translate "Instagram" %}</h3>
+                                    <a href="https://instagram.com/sola.shop">@sola.shop</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Main Content Wrapper End -->
+{% endblock content %}

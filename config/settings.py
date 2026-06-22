@@ -50,11 +50,13 @@ INSTALLED_APPS = [
     #local apps
     'accounts',
     'products',
+    'pages',
 
     #AUTH APPS
     'allauth',
     'allauth.account',
     'allauth.socialaccount',
+
 
 
 ]

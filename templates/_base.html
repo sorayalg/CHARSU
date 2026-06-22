@@ -37,7 +37,7 @@
                         <div class="mainmenu-nav d-none d-lg-block w-100 pr-3">
                             <ul class="mainmenu d-lg-flex jusity-content-end jusity-content-lg-start pt-4">
                                 <li class="mainmenu__item menu-item-has-children active">
-                                    <a href="index.html" class="mainmenu__link">
+                                    <a href="{% url 'products_list' %}" class="mainmenu__link">
                                         <span class="mm-text">{% translate "Home" %}</span>
                                     </a>
                                 </li>
@@ -52,7 +52,7 @@
                                     </a>
                                 </li>
                                 <li class="mainmenu__item">
-                                    <a href="contact-us.html" class="mainmenu__link">
+                                    <a href="{% url 'contactus' %}" class="mainmenu__link">
                                         <span class="mm-text">{% translate "Contact us" %}</span>
                                     </a>
                                 </li>
@@ -115,21 +115,23 @@
 
 
 <!-- Footer Start-->
+
 <footer class="footer">
+
     <div class="footer-top bg-color ptb--50" data-bg-color="#f6f6f6">
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-lg-9 text-center">
-                    <div class="footer-widget mb--50">
+                    <div class="footer-widget mb--20">
                         <div class="textwidget">
-                            <img src="{% static 'img/logo/sola_shop_logo.png' %}" alt="Logo">
+                            <img class="footer-logo" src="{% static 'img/logo/sola_shop_logo.png' %}" alt="Logo">
                         </div>
                     </div>
-                    <div class="footer-widget mb--50 pb--1">
+                    <div class="footer-widget mb--20 pb--1">
                         <ul class="footer-menu">
                             <li><a href="">{% translate "About Us" %}</a></li>
                             <li><a href="">{% translate "Regulations" %}</a></li>
-                            <li><a href="">{% translate "Contact Us" %}</a></li>
+                            <li><a href="{% url 'contactus' %}">{% translate "Contact Us" %}</a></li>
                         </ul>
                     </div>
                     <div class="footer-widget">

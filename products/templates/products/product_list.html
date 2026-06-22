@@ -5,7 +5,6 @@
     Product list
 {% endblock title %}
 
-
 {% block content %}
 
     <!-- Main Wrapper Start -->
@@ -68,7 +67,7 @@
                                                                 <span class="money text-success">{{ product.price }}</span>
                                                                 <span class="money-separator">-</span>
                                                                 <span class="old-price text-danger">
-                                                                <span class="money text-danger">{% trans "Dollar" %} {{ product.price }}</span>
+                                                                <span class="money text-danger">{% trans "$" %} {{ product.price }}</span>
                                                             </span>
                                                             </div>
                                                             <a href="cart.html"

@@ -173,6 +173,7 @@ figure {
   margin: 0;
 }
 
+
 img {
   max-width: 100%;
 }
@@ -24800,13 +24801,14 @@ a,
 .tab-style-2 .nav-link span:after,
 .tab-style-3 .nav-link.active,
 .widget-title:after,
-.pagination li .page-number.current,
-.pagination li .page-number:hover {
-  background-color: #111111;
+.pagination li .page-number.current {
+    background-color: #e5e5e5;
+    color: #555;
 }
 
-.tab-style-3 .nav-link.active {
-  border-color: #111111;
+.pagination li .page-number.current:hover {
+    background-color: #D98C8C;
+    color: #fff;
 }
 
 .btn-bg-sand,
@@ -24877,4 +24879,9 @@ a,
 
 .primary-bg {
   background-color: #c2080f;
+}
+
+.footer-logo {
+    width: 50px;
+    height: auto;
 }
