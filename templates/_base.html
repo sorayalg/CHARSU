@@ -47,8 +47,13 @@
                                     </a>
                                 </li>
                                 <li class="mainmenu__item menu-item-has-children">
-                                    <a href="#" class="mainmenu__link">
-                                        <span class="mm-text">{% translate "Pages" %}</span>
+                                    <a href="{% url "account_signup" %}" class="mainmenu__link">
+                                        <span class="mm-text">{% translate "Signup" %}</span>
+                                    </a>
+                                </li>
+                                <li class="mainmenu__item menu-item-has-children">
+                                    <a href="{% url 'account_login' %}" class="mainmenu__link">
+                                        <span class="mm-text">{% translate "login" %}</span>
                                     </a>
                                 </li>
                                 <li class="mainmenu__item">
@@ -74,22 +79,42 @@
                             </a>
                         </li>
                         <li class="header-toolbar__item user-info">
-                            <a href="my-account.html" class="header-toolbar__btn">
+                            <a href="#" class="header-toolbar__btn">
                                 <i class="flaticon flaticon-user"></i>
                             </a>
+
                             <ul class="user-info-menu">
-                                <li>
-                                    <a class="text-right" href="my-account.html">{% translate "User Account" %}</a>
-                                </li>
-                                <li>
-                                    <a class="text-right" href="cart.html">{% translate "Cart" %}</a>
-                                </li>
-                                <li>
-                                    <a class="text-right" href="wishlist.html">{% translate "Interests" %}</a>
-                                </li>
-                                <li>
-                                    <a class="text-right" href="order-tracking.html">{% translate "Order History" %}</a>
-                                </li>
+
+                                {% if user.is_authenticated %}
+
+                                    <li>
+                                        <a class="text-right" href="#">
+                                            {{ user.username }}
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <a class="text-right" href="{% url 'account_logout' %}">
+                                            {% translate "Logout" %}
+                                        </a>
+                                    </li>
+
+                                {% else %}
+
+                                    <li>
+                                        <a class="text-right" href="{% url 'account_login' %}">
+                                            {% translate "Login" %}
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <a class="text-right" href="{% url 'account_signup' %}">
+                                            {% translate "Signup" %}
+                                        </a>
+                                    </li>
+
+                                {% endif %}
+
                             </ul>
                         </li>
                         <li class="header-toolbar__item">
