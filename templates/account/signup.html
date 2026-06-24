@@ -8,31 +8,286 @@
 
 {% block content %}
 
+    <style>
 
+        .info-item__icon i {
+            font-size: 22px;
+            width: 25px;
+            text-align: center;
+        }
 
-    <!-- Breadcrumb area Start -->
-    <div class="breadcrumb-area bg-color ptb--90" data-bg-color="#f6f6f6">
-        <div class="container">
-            <div class="row">
-                <div class="col-12">
-                    <div class="d-flex justify-content-between align-items-center flex-sm-row flex-column">
-                        <h1 class="page-title">{% trans "Sign up" %}</h1>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Breadcrumb area End -->
+        .register-page-modern {
+            --clr-bg: #FFF8F8;
+            --clr-card: #FFFFFF;
+            --clr-ink: #22262B;
+            --clr-muted: #6B6F76;
+
+            /* Red Theme */
+            --clr-accent: #DC2626;
+            --clr-accent-soft: #FEE2E2;
+
+            --radius-lg: 22px;
+            --radius-md: 14px;
+            --shadow-soft: 0 14px 34px rgba(34, 38, 43, 0.08);
+        }
+
+        /* Hero */
+        .register-hero {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            padding: 70px 0 50px;
+        }
+
+        .register-hero__text {
+            flex: 1;
+        }
+
+        .register-hero__text .eyebrow {
+            color: var(--clr-accent);
+            font-weight: 600;
+            letter-spacing: .5px;
+            font-size: 14px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .register-hero__text h1 {
+            font-size: 38px;
+            font-weight: 800;
+            color: var(--clr-ink);
+            margin-bottom: 16px;
+        }
+
+        .register-hero__text p {
+            color: var(--clr-muted);
+            font-size: 16px;
+            line-height: 1.9;
+            max-width: 420px;
+        }
+
+        .register-hero__image {
+            flex: 1;
+            position: relative;
+        }
+
+        .register-hero__image::before {
+            content: "";
+            position: absolute;
+            inset: 16px -16px auto auto;
+            width: 90%;
+            height: 90%;
+            background: var(--clr-accent-soft);
+            border-radius: var(--radius-lg);
+            z-index: 0;
+        }
+
+        .register-hero__image img {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+            object-fit: cover;
+        }
+
+        /* Cards row */
+        .register-page-modern .row.pb--80 {
+            padding-bottom: 60px;
+        }
+
+        .register-form-card,
+        .register-info-card {
+            background: var(--clr-card);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+            padding: 40px;
+            height: 100%;
+        }
+
+        .register-page-modern .heading__tertiary,
+        .register-page-modern .heading__secondary {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--clr-ink);
+            margin-bottom: 30px;
+        }
+
+        .register-page-modern .form__label,
+        .register-page-modern .form__label--2 {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--clr-ink);
+            margin-bottom: 8px;
+        }
+
+        .register-page-modern .form__input,
+        .register-page-modern .form__input--2 {
+            background: var(--clr-bg);
+            border: 1px solid #ECE8E1;
+            border-radius: var(--radius-md);
+            padding: 14px 18px;
+            width: 100%;
+            margin-bottom: 4px;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .register-page-modern .form__input:focus,
+        .register-page-modern .form__input--2:focus {
+            outline: none;
+            border-color: var(--clr-accent);
+            box-shadow: 0 0 0 3px var(--clr-accent-soft);
+        }
+
+        /* رفع مشکل پس‌زمینه‌ی آبی autofill مرورگر */
+        .register-page-modern .form__input--2:-webkit-autofill,
+        .register-page-modern .form__input--2:-webkit-autofill:hover,
+        .register-page-modern .form__input--2:-webkit-autofill:active {
+            -webkit-box-shadow: 0 0 0 1000px var(--clr-bg) inset !important;
+            -webkit-text-fill-color: var(--clr-ink) !important;
+            caret-color: var(--clr-ink) !important;
+            border-color: #ECE8E1 !important;
+            transition: background-color 5000s ease-in-out 0s;
+        }
+
+        .register-page-modern .form__input--2:-webkit-autofill:focus {
+            -webkit-box-shadow: 0 0 0 1000px var(--clr-bg) inset, 0 0 0 3px var(--clr-accent-soft) !important;
+            -webkit-text-fill-color: var(--clr-ink) !important;
+            caret-color: var(--clr-ink) !important;
+            border-color: var(--clr-accent) !important;
+            transition: background-color 5000s ease-in-out 0s;
+        }
+
+        .register-page-modern .btn-submit,
+        .register-page-modern .btn-style-1 {
+            background: var(--clr-accent);
+            color: #fff;
+            border: none;
+            border-radius: var(--radius-md);
+            padding: 13px 34px;
+            font-weight: 600;
+            transition: transform .15s, box-shadow .15s;
+        }
+
+        .register-page-modern .btn-submit:hover,
+        .register-page-modern .btn-style-1:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(220, 38, 38, .35);
+            color: #fff;
+        }
+
+        .register-page-modern .alert-danger {
+            border-radius: var(--radius-md);
+            font-size: 14px;
+        }
+
+        .register-page-modern .text-danger small {
+            font-size: 13px;
+        }
+
+        /* Info items */
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 26px;
+        }
+
+        .info-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-item__icon {
+            flex-shrink: 0;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: var(--clr-accent-soft);
+            color: var(--clr-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .info-item__body h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--clr-ink);
+            margin-bottom: 4px;
+        }
+
+        .info-item__body p {
+            color: var(--clr-muted);
+            font-size: 14.5px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .register-info-card .login-cta {
+            margin-top: 30px;
+            padding-top: 26px;
+            border-top: 1px solid #F1ECEC;
+            text-align: center;
+        }
+
+        .register-info-card .login-cta p {
+            color: var(--clr-muted);
+            font-size: 14.5px;
+            margin-bottom: 14px;
+        }
+
+        .register-info-card .login-cta a {
+            display: inline-block;
+            border: 1.5px solid var(--clr-accent);
+            color: var(--clr-accent);
+            border-radius: var(--radius-md);
+            padding: 11px 30px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background .2s, color .2s;
+        }
+
+        .register-info-card .login-cta a:hover {
+            background: var(--clr-accent);
+            color: #fff;
+        }
+
+        @media (max-width: 991px) {
+            .register-hero {
+                flex-direction: column;
+                padding-top: 40px;
+            }
+
+            .register-hero__image::before {
+                display: none;
+            }
+        }
+
+    </style>
 
     <!-- Main Content Wrapper Start -->
-    <div class="main-content-wrapper">
-        <div class="page-content-inner pt--75 pb--80">
+    <div id="content" class="main-content-wrapper register-page-modern">
+        <div class="page-content-inner pt--20">
             <div class="container">
-                <div class="row">
-                    <div class="col-md-6">
-                        <div class="register-box">
 
-                            <h4 class="heading__tertiary mb--30">
+                <!-- Hero -->
+                <div class="register-hero">
+                    <div class="register-hero__text">
+                        <span class="eyebrow">SOLA SHOP</span>
+                        <h1>{% trans "Create your account" %}</h1>
+                        <p>{% trans "Join Sola Shop in a minute and enjoy a faster, more personal shopping experience." %}</p>
+                    </div>
+                    <div class="register-hero__image">
+                        <img src="{% static 'img/signup/imagessignup.png' %}" alt="{% trans "Sign up" %}">
+                    </div>
+                </div>
+
+                <div class="row pb--80">
+                    <div class="col-lg-7 mb-sm--30">
+                        <div class="register-form-card">
+                            <h4 class="heading__tertiary">
                                 {% trans "Please enter your information in the fields:" %}
                             </h4>
 
@@ -47,7 +302,6 @@
                                         {% endfor %}
                                     </div>
                                 {% endif %}
-
 
                                 <!-- Username -->
                                 <div class="form__group mb--20">
@@ -69,7 +323,6 @@
                                     {% endif %}
                                 </div>
 
-
                                 <!-- Email -->
                                 <div class="form__group mb--20">
                                     <label class="form__label form__label--2">
@@ -90,7 +343,6 @@
                                     {% endif %}
                                 </div>
 
-
                                 <!-- Password -->
                                 <div class="form__group mb--20">
                                     <label class="form__label form__label--2">
@@ -109,7 +361,6 @@
                                         </div>
                                     {% endif %}
                                 </div>
-
 
                                 <!-- Confirm Password -->
                                 <div class="form__group mb--20">
@@ -130,21 +381,61 @@
                                     {% endif %}
                                 </div>
 
-
                                 <div class="form__group">
-                                    <button type="submit" class="btn btn-submit btn-style-1">
+                                    <button type="submit" class="btn-submit">
                                         {% trans "Sign up" %}
                                     </button>
                                 </div>
 
                             </form>
+                        </div>
+                    </div>
 
+                    <div class="col-lg-5">
+                        <div class="register-info-card">
+                            <h2 class="heading__secondary">{% trans "Why join Sola Shop" %}</h2>
+
+                            <div class="info-item">
+                                <div class="info-item__icon"><i class="fa fa-truck"></i></div>
+                                <div class="info-item__body">
+                                    <h3>{% trans "Track your orders" %}</h3>
+                                    <p>{% trans "Follow every step of your order, from purchase to delivery." %}</p>
+                                </div>
+                            </div>
+
+                            <div class="info-item">
+                                <div class="info-item__icon"><i class="fa fa-heart-o"></i></div>
+                                <div class="info-item__body">
+                                    <h3>{% trans "Save your favorites" %}</h3>
+                                    <p>{% trans "Keep a wishlist of products you love for later." %}</p>
+                                </div>
+                            </div>
+
+                            <div class="info-item">
+                                <div class="info-item__icon"><i class="fa fa-bolt"></i></div>
+                                <div class="info-item__body">
+                                    <h3>{% trans "Faster checkout" %}</h3>
+                                    <p>{% trans "Save your details once and check out in seconds." %}</p>
+                                </div>
+                            </div>
+
+                            <div class="info-item">
+                                <div class="info-item__icon"><i class="fa fa-tag"></i></div>
+                                <div class="info-item__body">
+                                    <h3>{% trans "Exclusive offers" %}</h3>
+                                    <p>{% trans "Get early access to new products and special discounts." %}</p>
+                                </div>
+                            </div>
+
+                            <div class="login-cta">
+                                <p>{% trans "Already have an account?" %}</p>
+                                <a href="{% url 'account_login' %}">{% trans "Sign in" %}</a>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    <!-- Main Content Wrapper Start -->
-
+    <!-- Main Content Wrapper End -->
 {% endblock content %}

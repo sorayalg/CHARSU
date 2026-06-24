@@ -1,10 +1,31 @@
-@font-face {
-    font-family: IRANSansX;
-    font-style: normal;
-    font-weight: 400;
-    src: url('../fonts/iransansx/woff/IRANSansX-Regular.woff') format('woff'),
-         url('../fonts/iransansx/woff2/IRANSansX-Regular.woff2') format('woff2');
+/* پیش‌فرض - انگلیسی */
+body {
+    font-family: 'Inter', sans-serif;
 }
+
+h1, h2, h3, h4,
+.heading__secondary,
+.heading__tertiary,
+.page-title {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* وقتی صفحه فارسیه */
+html[lang="fa"] body {
+    font-family: 'Vazirmatn', sans-serif;
+}
+
+html[lang="fa"] h1,
+html[lang="fa"] h2,
+html[lang="fa"] h3,
+html[lang="fa"] h4,
+html[lang="fa"] .heading__secondary,
+html[lang="fa"] .heading__tertiary,
+html[lang="fa"] .page-title {
+    font-family: 'Vazirmatn', sans-serif;
+}
+
+
 
 /* converting english numbers to persian numbers */
 .ss02 {
