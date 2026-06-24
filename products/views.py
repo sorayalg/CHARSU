@@ -6,6 +6,7 @@ class ProductListView(ListView):
     template_name = 'product_list.html'
     context_object_name = 'products'
     paginate_by = 4
+    queryset = Product.objects.all().order_by("id")
 
 class ProductDetailView(DetailView):
     model = Product
