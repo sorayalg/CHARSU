@@ -2,6 +2,8 @@ from django.contrib.auth.models import User
 from django.db import models
 from django.urls import reverse
 from django.contrib.auth import get_user_model
+from django.utils.text import slugify
+
 
 from mptt.models import MPTTModel, TreeForeignKey
 
@@ -48,6 +50,20 @@ class Product(models.Model):
 
     def get_absolute_url(self):
         return reverse ('products_detail', kwargs={'slug': self.slug})
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            slug = slugify(self.name)
+            unique_slug = slug
+            counter = 1
+
+            while Product.objects.filter(slug=unique_slug).exists():
+                unique_slug = f"{slug}-{counter}"
+                counter += 1
+
+            self.slug = unique_slug
+
+        super().save(*args, **kwargs)
 
 
 
