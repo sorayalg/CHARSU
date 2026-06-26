@@ -277,7 +277,7 @@
                         <div class="login-form-card">
                             <h3 class="heading__tertiary">{% trans "Login" %}</h3>
 
-                            <form method="post" d
+                            <form method="post" action="{% url 'account_login' %}" class="form form--login">
 
                                 {% csrf_token %}
 
