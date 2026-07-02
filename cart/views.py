@@ -1,3 +1,4 @@
+from django.views.decorators.http import require_POST
 from django.shortcuts import get_object_or_404, redirect, render
 from .cart import Cart
 from .forms import AddProductToCartForm
@@ -25,8 +26,27 @@ def cart_detail(request):
         "cart": cart
     })
 
+
 def remove_from_cart(request, slug):
     cart = Cart(request)
     product = get_object_or_404(Product, slug=slug)
     cart.remove(product)
+    return redirect("cart_detail")
+
+
+def increase_quantity(request, slug):
+    cart = Cart(request)
+    product = get_object_or_404(Product, slug=slug)
+
+    cart.increase(product)
+
+    return redirect("cart_detail")
+
+
+def decrease_quantity(request, slug):
+    cart = Cart(request)
+    product = get_object_or_404(Product, slug=slug)
+
+    cart.decrease(product)
+
     return redirect("cart_detail")

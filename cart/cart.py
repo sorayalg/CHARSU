@@ -65,3 +65,21 @@ class Cart:
             product.price * self.cart[str(product.id)]["quantity"]
             for product in products
         )
+
+    def increase(self, product):
+        product_id = str(product.id)
+
+        if product_id in self.cart:
+            self.cart[product_id]["quantity"] += 1
+            self.save()
+
+    def decrease(self, product):
+        product_id = str(product.id)
+
+        if product_id in self.cart:
+            if self.cart[product_id]["quantity"] > 1:
+                self.cart[product_id]["quantity"] -= 1
+            else:
+                del self.cart[product_id]
+
+            self.save()

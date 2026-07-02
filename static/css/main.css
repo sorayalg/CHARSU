@@ -6259,11 +6259,6 @@ textarea,
   height: 50px;
 }
 
-.table tbody td.product-quantity .quantity .qtybutton {
-  height: 48px;
-  line-height: 48px;
-}
-
 .table tbody td.product-quantity .quantity-input {
   border-color: transparent;
   font-size: 16px;
