@@ -24,3 +24,9 @@ def cart_detail(request):
     return render(request, "cart/cart_detail.html", {
         "cart": cart
     })
+
+def remove_from_cart(request, slug):
+    cart = Cart(request)
+    product = get_object_or_404(Product, slug=slug)
+    cart.remove(product)
+    return redirect("cart_detail")

@@ -49,7 +49,7 @@ class Product(models.Model):
         return self.name
 
     def get_absolute_url(self):
-        return reverse ('products_detail', kwargs={'slug': self.slug})
+        return reverse ('product_detail', kwargs={'slug': self.slug})
 
     def save(self, *args, **kwargs):
         if not self.slug:

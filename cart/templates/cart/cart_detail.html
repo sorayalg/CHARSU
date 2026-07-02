@@ -49,7 +49,7 @@
                                                 {% for item in cart %}
                                                     <tr>
                                                         <td class="product-remove text-left">
-                                                            <a href=""><i class="flaticon flaticon-cross"></i></a>
+                                                            <a href="{% url 'remove_cart' item.product.slug %}"><i class="flaticon flaticon-cross"></i></a>
                                                         </td>
 
                                                         <td class="product-thumbnail text-left">
@@ -64,7 +64,7 @@
 
                                                         <td class="product-name wide-column">
                                                             <h3>
-                                                                <a href="product-details.html">{{ item.product.name }}</a>
+                                                                <a href="{{item.product.get_absolute_url }}">{{ item.product.name }}</a>
                                                             </h3>
                                                         </td>
 
