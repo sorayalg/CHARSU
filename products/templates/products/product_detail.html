@@ -75,208 +75,214 @@
                                 </span>
                                 </div>
 
-                                <div class="product-action d-flex align-items-sm-center mb--30">
+                                <form method="post" action="{% url 'add_to_cart' product.slug %}">
+                                    {% csrf_token %}
 
                                     <div class="quantity-wrapper">
                                         <div class="quantity">
                                             <input type="number"
                                                    class="quantity-input"
-                                                   name="qty"
+                                                   name="quantity"
                                                    value="1"
                                                    min="1">
                                         </div>
                                     </div>
 
-                                    <button type="button"
-                                            class="btn btn-small btn-bg-red btn-color-white btn-hover-2"
-                                            onclick="window.location.href='cart.html'">
+                                    <button type="submit"
+                                            class="btn btn-small btn-bg-red btn-color-white btn-hover-2">
                                         {% translate "Add to cart" %}
                                     </button>
+                                </form>
 
-                                </div>
 
                             </div>
+                            </form>
+
+
                         </div>
 
                     </div>
                 </div>
+
             </div>
+        </div>
+    </div>
 
-            <!-- Product Data Tabs -->
-            <div class="row justify-content-center mt--80">
-                <div class="col-12">
-                    <div class="product-data-tab tab-style-3">
+    <!-- Product Data Tabs -->
+    <div class="row justify-content-center mt--80">
+        <div class="col-12">
+            <div class="product-data-tab tab-style-3">
 
-                        <div class="nav nav-tabs product-data-tab__head" id="product-tab" role="tablist"
-                             style="padding: 0 15px;">
-                            <a class="m-0 product-data-tab__link nav-link active"
-                               id="nav-description-tab"
-                               data-toggle="tab"
-                               href="#nav-description"
-                               role="tab"
-                               aria-selected="true">
-                                <span>{% translate "Description" %}</span>
-                            </a>
-                            <a class="m-0 product-data-tab__link nav-link"
-                               id="nav-info-tab"
-                               data-toggle="tab"
-                               href="#nav-info"
-                               role="tab"
-                               aria-selected="false">
-                                <span>{% translate "Attributes" %}</span>
-                            </a>
-                            <a class="m-0 product-data-tab__link nav-link"
-                               id="nav-reviews-tab"
-                               data-toggle="tab"
-                               href="#nav-reviews"
-                               role="tab"
-                               aria-selected="false">
-                                <span>{{ product.comments.count }} {% translate "Reviews" %}</span>
-                            </a>
+                <div class="nav nav-tabs product-data-tab__head" id="product-tab" role="tablist"
+                     style="padding: 0 15px;">
+                    <a class="m-0 product-data-tab__link nav-link active"
+                       id="nav-description-tab"
+                       data-toggle="tab"
+                       href="#nav-description"
+                       role="tab"
+                       aria-selected="true">
+                        <span>{% translate "Description" %}</span>
+                    </a>
+                    <a class="m-0 product-data-tab__link nav-link"
+                       id="nav-info-tab"
+                       data-toggle="tab"
+                       href="#nav-info"
+                       role="tab"
+                       aria-selected="false">
+                        <span>{% translate "Attributes" %}</span>
+                    </a>
+                    <a class="m-0 product-data-tab__link nav-link"
+                       id="nav-reviews-tab"
+                       data-toggle="tab"
+                       href="#nav-reviews"
+                       role="tab"
+                       aria-selected="false">
+                        <span>{{ product.comments.count }} {% translate "Reviews" %}</span>
+                    </a>
+                </div>
+
+                <div class="tab-content product-data-tab__content" id="product-tabContent">
+
+                    <!-- Description -->
+                    <div class="tab-pane fade show active"
+                         id="nav-description"
+                         role="tabpanel"
+                         aria-labelledby="nav-description-tab">
+                        <div class="product-description" style="padding: 20px;">
+                            <p>{{ product.description }}</p>
                         </div>
+                    </div>
 
-                        <div class="tab-content product-data-tab__content" id="product-tabContent">
+                    <!-- Attributes -->
+                    <div class="tab-pane fade"
+                         id="nav-info"
+                         role="tabpanel"
+                         aria-labelledby="nav-info-tab">
+                        <div class="table-content table-responsive">
+                            <table class="table shop_attributes">
+                                <tbody>
+                                <tr>
+                                    <th>{% translate "Weight" %}</th>
+                                    <td>430g</td>
+                                </tr>
+                                <tr>
+                                    <th>{% translate "Size" %}</th>
+                                    <td>XL</td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
 
-                            <!-- Description -->
-                            <div class="tab-pane fade show active"
-                                 id="nav-description"
-                                 role="tabpanel"
-                                 aria-labelledby="nav-description-tab">
-                                <div class="product-description" style="padding: 20px;">
-                                    <p>{{ product.description }}</p>
-                                </div>
-                            </div>
+                    <!-- Reviews -->
+                    <div class="tab-pane fade"
+                         id="nav-reviews"
+                         role="tabpanel"
+                         aria-labelledby="nav-reviews-tab">
+                        <div class="product-reviews ">
 
-                            <!-- Attributes -->
-                            <div class="tab-pane fade"
-                                 id="nav-info"
-                                 role="tabpanel"
-                                 aria-labelledby="nav-info-tab">
-                                <div class="table-content table-responsive">
-                                    <table class="table shop_attributes">
-                                        <tbody>
-                                        <tr>
-                                            <th>{% translate "Weight" %}</th>
-                                            <td>430g</td>
-                                        </tr>
-                                        <tr>
-                                            <th>{% translate "Size" %}</th>
-                                            <td>XL</td>
-                                        </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
+                            <h3 class="review__title" style="padding: 20px;">
+                                {{ product.comments.count }} {% translate "Reviews" %}
+                            </h3>
 
-                            <!-- Reviews -->
-                            <div class="tab-pane fade"
-                                 id="nav-reviews"
-                                 role="tabpanel"
-                                 aria-labelledby="nav-reviews-tab">
-                                <div class="product-reviews ">
+                            <ul class="review__list">
+                                {% for comment in product.comments.all %}
+                                    <li class="review__item">
+                                        <div class="review__container">
+                                            <div class="review__text">
 
-                                    <h3 class="review__title" style="padding: 20px;">
-                                        {{ product.comments.count }} {% translate "Reviews" %}
-                                    </h3>
-
-                                    <ul class="review__list">
-                                        {% for comment in product.comments.all %}
-                                            <li class="review__item">
-                                                <div class="review__container">
-                                                    <div class="review__text">
-
-                                                        <div class="review__meta">
-                                                            <strong class="review__author">
-                                                                {% if comment.author %}
-                                                                    {{ comment.author }}
-                                                                {% elif comment.user %}
-                                                                    {{ comment.user }}
-                                                                {% endif %}
-                                                            </strong>
-                                                            <span class="review__dash">-</span>
-                                                            <span class="review__published-date">
+                                                <div class="review__meta">
+                                                    <strong class="review__author">
+                                                        {% if comment.author %}
+                                                            {{ comment.author }}
+                                                        {% elif comment.user %}
+                                                            {{ comment.user }}
+                                                        {% endif %}
+                                                    </strong>
+                                                    <span class="review__dash">-</span>
+                                                    <span class="review__published-date">
                                                             {{ comment.created_at }}
                                                         </span>
-                                                        </div>
+                                                </div>
 
-                                                        {% if comment.stars %}
-                                                            <div class="product-rating">
-                                                                <div class="m-0 star-rating star-five">
+                                                {% if comment.stars %}
+                                                    <div class="product-rating">
+                                                        <div class="m-0 star-rating star-five">
                                                                 <span>
                                                                     {% translate "Rated" %}
                                                                     <strong class="rating">{{ comment.stars }}</strong>
                                                                     {% translate "out of 5" %}
                                                                 </span>
-                                                                </div>
-                                                            </div>
-                                                        {% endif %}
-
-                                                        <p class="review__description">
-                                                            {{ comment.text }}
-                                                        </p>
-
+                                                        </div>
                                                     </div>
-                                                </div>
-                                            </li>
-                                        {% empty %}
-                                            <li class="review__item">
-                                                <p class="text-center">{% translate "No reviews yet" %}</p>
-                                            </li>
-                                        {% endfor %}
-                                    </ul>
+                                                {% endif %}
 
-                                </div>
-                            </div>
+                                                <p class="review__description">
+                                                    {{ comment.text }}
+                                                </p>
 
-                        </div>
-                    </div>
-
-                    <!-- Review / Comment Form -->
-                    <div class="review-form-wrapper">
-                        <div class="row">
-                            <div class="border-top py-5 w-100"></div>
-                            <div class="col-lg-8 m-auto">
-                                <span class="reply-title pull-left">{% trans "Please write your comment:" %}</span>
-                                <br>
-                                <form method="post" class="form text-left">
-                                    {% csrf_token %}
-                                    <div class="form-notes mb--20">
-                                        <p class="my-3">
-                                            <span class="required">*</span>
-                                            {% trans "This comment can be seen by others" %}
-                                        </p>
-                                    </div>
-                                    <div class="form__group mb--10">
-                                        <label class="form__label d-block" for="review">
-                                            {% trans "Your comment content" %}<span class="required">*</span>
-                                        </label>
-                                        {{ comment_form.text }}
-                                    </div>
-                                    <div class="form__group mb--20">
-
-                                        <label class="form__label d-block">
-                                            Your rating
-                                        </label>
-
-                                        {{ comment_form.stars }}
-                                    </div>
-                                    <div class="form__group">
-                                        <div class="form-row">
-                                            <div class="col-12">
-                                                <input type="submit" value="{% trans "Submit" %}" class="btn-submit">
                                             </div>
                                         </div>
-                                    </div>
-                                </form>
-                            </div>
+                                    </li>
+                                {% empty %}
+                                    <li class="review__item">
+                                        <p class="text-center">{% translate "No reviews yet" %}</p>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+
                         </div>
                     </div>
 
                 </div>
             </div>
 
+            <!-- Review / Comment Form -->
+            <div class="review-form-wrapper">
+                <div class="row">
+                    <div class="border-top py-5 w-100"></div>
+                    <div class="col-lg-8 m-auto">
+                        <span class="reply-title pull-left">{% trans "Please write your comment:" %}</span>
+                        <br>
+                        <form method="post" class="form text-left">
+                            {% csrf_token %}
+                            <div class="form-notes mb--20">
+                                <p class="my-3">
+                                    <span class="required">*</span>
+                                    {% trans "This comment can be seen by others" %}
+                                </p>
+                            </div>
+                            <div class="form__group mb--10">
+                                <label class="form__label d-block" for="review">
+                                    {% trans "Your comment content" %}<span class="required">*</span>
+                                </label>
+                                {{ comment_form.text }}
+                            </div>
+                            <div class="form__group mb--20">
+
+                                <label class="form__label d-block">
+                                    Your rating
+                                </label>
+
+                                {{ comment_form.stars }}
+                            </div>
+                            <div class="form__group">
+                                <div class="form-row">
+                                    <div class="col-12">
+                                        <input type="submit" value="{% trans "Submit" %}" class="btn-submit">
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
         </div>
-        <!-- Main Content Wrapper End -->
+    </div>
+
+    </div>
+    <!-- Main Content Wrapper End -->
 
     </div>
     <!-- Wrapper End -->

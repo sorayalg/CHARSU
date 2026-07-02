@@ -1,6 +1,7 @@
 from django.urls import path
-from .views import cart_detail
+from . import views
 
 urlpatterns = [
-    path('', cart_detail,name='cart_detail'),
+    path("add/<slug:slug>/", views.add_to_cart, name="add_to_cart"),
+    path('', views.cart_detail, name='cart_detail'),
 ]

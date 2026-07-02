@@ -24,6 +24,7 @@ class Cart:
         self.save()
 
     def save(self):
+        self.session["cart"] = self.cart
         self.session.modified = True
 
     def remove(self,product):
@@ -38,21 +39,29 @@ class Cart:
 
     def __iter__(self):
         product_ids = self.cart.keys()
-        products =Product.objects.filter(id__in=product_ids)
-        cart= self.cart.copy()
+        products = Product.objects.filter(id__in=product_ids)
+
+        cart = self.cart.copy()
+
         for product in products:
-            cart[str(product.id)]['product'] = product
+            product_id = str(product.id)
+
+            if product_id in cart:
+                cart[product_id]["product"] = product
+                cart[product_id]["price"] = product.price
 
         for item in cart.values():
-            item ['price'] = Decimal(item['price'])
-            item['total_price'] = item['price'] * item['quantity']
+            item["price"] = Decimal(item["price"])
+            item["total_price"] = item["price"] * item["quantity"]
             yield item
-
     def __len__(self):
         return len(self.cart.keys())
 
     def get_total_price(self):
-       product_ids = self.cart.keys()
-       product =Product.objects.filter(id__in=product_ids)
-       return sum(product.price for product in product)
+        product_ids = self.cart.keys()
+        products = Product.objects.filter(id__in=product_ids)
 
+        return sum(
+            product.price * self.cart[str(product.id)]["quantity"]
+            for product in products
+        )

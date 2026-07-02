@@ -1,4 +1,4 @@
-from django.shortcuts import get_object_or_404, redirect,render
+from django.shortcuts import get_object_or_404, redirect, render
 from .cart import Cart
 from .forms import AddProductToCartForm
 from products.models import Product
@@ -8,16 +8,15 @@ def add_to_cart(request, slug):
     cart = Cart(request)
     product = get_object_or_404(Product, slug=slug)
 
-    form = AddProductToCartForm(request.POST)
+    if request.method == "POST":
+        form = AddProductToCartForm(request.POST)
 
-    if form.is_valid():
-        cleaned_data = form.cleaned_data
-        quantity = cleaned_data["quantity"]
-
-        cart.add(product=product, quantity=quantity)
-
+        if form.is_valid():
+            quantity = form.cleaned_data["quantity"]
+            cart.add(product=product, quantity=quantity)
+    print(form.is_valid())
+    print(form.errors)
     return redirect("cart_detail")
-
 
 
 def cart_detail(request):
