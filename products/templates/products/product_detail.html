@@ -76,7 +76,7 @@
                                 </span>
                                 </div>
 
-                                <form method="post" action="{% url 'add_to_cart' product.slug %}">
+                                <form method="post" action="{% url 'cart:add_to_cart' product.slug %}">
                                     {% csrf_token %}
 
                                     <div class="quantity-wrapper">
