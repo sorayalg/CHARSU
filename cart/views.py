@@ -4,7 +4,7 @@ from .cart import Cart
 from .forms import AddProductToCartForm
 from products.models import Product
 
-
+@require_POST
 def add_to_cart(request, slug):
     cart = Cart(request)
     product = get_object_or_404(Product, slug=slug)
@@ -26,14 +26,14 @@ def cart_detail(request):
         "cart": cart
     })
 
-
+@require_POST
 def remove_from_cart(request, slug):
     cart = Cart(request)
     product = get_object_or_404(Product, slug=slug)
     cart.remove(product)
     return redirect("cart_detail")
 
-
+@require_POST
 def increase_quantity(request, slug):
     cart = Cart(request)
     product = get_object_or_404(Product, slug=slug)
@@ -42,7 +42,7 @@ def increase_quantity(request, slug):
 
     return redirect("cart_detail")
 
-
+@require_POST
 def decrease_quantity(request, slug):
     cart = Cart(request)
     product = get_object_or_404(Product, slug=slug)
