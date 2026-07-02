@@ -51,6 +51,7 @@ INSTALLED_APPS = [
     'accounts',
     'products',
     'pages',
+    'cart',
 
     #AUTH APPS
     'allauth',

@@ -11,7 +11,7 @@ class Migration(migrations.Migration):
 
     operations = [
         migrations.AlterField(
-            model_name='productimage',
+            model_name='product',
             name='image',
             field=models.ImageField(upload_to='productsImages/'),
         ),
