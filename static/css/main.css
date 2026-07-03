@@ -298,6 +298,12 @@ textarea,
   margin-right: 6px;
   width: 24px;
 }
+.cart-dropdown {
+    display: block !important;
+}
+.cart:hover .cart-dropdown {
+    display: block;
+}
 
 .header-toolbar__btn {
   font-size: 23px;

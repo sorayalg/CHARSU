@@ -34,6 +34,10 @@ def remove_from_cart(request, slug):
     cart = Cart(request)
     product = get_object_or_404(Product, slug=slug)
     cart.remove(product)
+    messages.success(
+        request,
+        f'"{product.name}" has been removed from cart.'
+    )
     return redirect("cart:cart_detail")
 
 @require_POST
