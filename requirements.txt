@@ -1,4 +1,6 @@
 asgiref==3.11.1
+certifi==2026.6.17
+charset-normalizer==3.4.9
 dj-database-url==3.1.2
 dj-email-url==1.0.6
 Django==6.0.5
@@ -8,10 +10,13 @@ django-debug-toolbar==6.3.0
 django-js-asset==3.1.2
 django-mptt==0.18.0
 environs==15.0.1
+idna==3.18
 marshmallow==4.3.0
 mysqlclient==2.2.8
 pillow==12.2.0
 psycopg2-binary==2.9.12
 python-dotenv==1.2.2
+requests==2.34.2
 sqlparse==0.5.5
 tzdata==2026.2
+urllib3==2.7.0

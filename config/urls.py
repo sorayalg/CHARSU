@@ -27,7 +27,8 @@ urlpatterns = ([
     path('products/', include('products.urls')),
     path('accounts/', include('allauth.urls')),
     path('cart/', include('cart.urls')),
-
+    path('orders/', include("orders.urls")),
+    path('payments/', include("payments.urls")),
 ]+ debug_toolbar_urls())
 
 if settings.DEBUG:

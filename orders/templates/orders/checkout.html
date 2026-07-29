@@ -1,0 +1,271 @@
+{% extends '_base.html' %}
+{% load i18n %}
+
+{% block content %}
+    <div class="main-content-wrapper">
+        <div class="page-content-inner">
+            <div class="container">
+
+                <div class="row pt--50 pt-md--40 pt-sm--20"></div>
+
+                <div class="row pb--80 pb-md--60 pb-sm--40">
+
+                    <!-- LEFT: FORM -->
+                    <div class="col-lg-6">
+
+                        <div class="checkout-title mt--10">
+                            <h2>{% trans 'Order Details' %}</h2>
+                        </div>
+
+                        <div class="checkout-form">
+
+                            <form method="post" class="form form--checkout">
+                                {% csrf_token %}
+
+                                <div class="form-row mb--20">
+
+                                    <div class="form__group col-md-6 mb-sm--30">
+                                        <label for="{{ form.first_name.id_for_label }}"
+                                               class="form__label form__label--2">
+                                            {% trans "Name" %} <span class="required">*</span>
+                                        </label>
+
+                                        {{ form.first_name }}
+
+                                        {% if form.first_name.errors %}
+                                            <div class="text-danger mt-2">
+                                                {{ form.first_name.errors }}
+                                            </div>
+                                        {% endif %}
+                                    </div>
+
+                                    <div class="form__group col-md-6">
+                                        <label for="{{ form.last_name.id_for_label }}"
+                                               class="form__label form__label--2">
+                                            {% trans "Last Name" %} <span class="required">*</span>
+                                        </label>
+
+                                        {{ form.last_name }}
+
+                                        {% if form.last_name.errors %}
+                                            <div class="text-danger mt-2">
+                                                {{ form.last_name.errors }}
+                                            </div>
+                                        {% endif %}
+                                    </div>
+
+                                </div>
+
+                                <div class="form-row mb--20">
+
+                                    <div class="form__group col-12">
+
+                                        <label for="{{ form.address.id_for_label }}"
+                                               class="form__label form__label--2">
+                                            {% trans "Address" %}<span class="required">*</span>
+                                        </label>
+
+                                        {{ form.address }}
+
+                                        {% if form.address.errors %}
+                                            <div class="text-danger mt-2">
+                                                {{ form.address.errors }}
+                                            </div>
+                                        {% endif %}
+
+                                    </div>
+
+                                </div>
+
+                                <div class="form-row mb--20">
+
+                                    <div class="form__group col-12">
+
+                                        <label for="{{ form.phone.id_for_label }}"
+                                               class="form__label form__label--2">
+                                            {% trans "Phone number" %} <span class="required">*</span>
+                                        </label>
+
+                                        {{ form.phone }}
+
+                                        {% if form.phone.errors %}
+                                            <div class="text-danger mt-2">
+                                                {{ form.phone.errors }}
+                                            </div>
+                                        {% endif %}
+
+                                    </div>
+
+                                </div>
+
+                                <div class="form-row mb--20">
+
+                                    <div class="form__group col-12">
+
+                                        <label for="{{ form.email.id_for_label }}"
+                                               class="form__label form__label--2">
+                                            {% trans "Email" %}
+                                        </label>
+
+                                        {{ form.email }}
+
+                                        {% if form.email.errors %}
+                                            <div class="text-danger mt-2">
+                                                {{ form.email.errors }}
+                                            </div>
+                                        {% endif %}
+
+                                    </div>
+
+                                </div>
+
+                                <div class="form-row mb--20">
+
+                                    <div class="form__group col-12">
+
+                                        <label for="{{ form.country.id_for_label }}"
+                                               class="form__label form__label--2">
+                                            {% trans "Country" %} <span class="required">*</span>
+                                        </label>
+
+                                        {{ form.country }}
+
+                                        {% if form.country.errors %}
+                                            <div class="text-danger mt-2">
+                                                {{ form.country.errors }}
+                                            </div>
+                                        {% endif %}
+
+                                    </div>
+
+                                </div>
+
+                                <div class="form-row mb--20">
+
+                                    <div class="form__group col-12">
+
+                                        <label for="{{ form.city.id_for_label }}"
+                                               class="form__label form__label--2">
+                                            {% trans "City" %}<span class="required">*</span>
+                                        </label>
+
+                                        {{ form.city}}
+
+                                        {% if form.city.errors %}
+                                            <div class="text-danger mt-2">
+                                                {{ form.city.errors }}
+                                            </div>
+                                        {% endif %}
+
+                                    </div>
+
+                                </div>
+
+                                <div class="form-row mb--20">
+
+                                    <div class="form__group col-12">
+
+                                        <label for="{{ form.postal_code.id_for_label }}"
+                                               class="form__label form__label--2">
+                                            {% trans " Postal Code" %}<span class="required">*</span>
+                                        </label>
+                                        {{ form.postal_code }}
+                                        {% if form.postal_code.errors %}
+                                            <div class="text-danger mt-2">
+                                                {{ form.postal_code.errors }}
+                                            </div>
+                                        {% endif %}
+
+                                    </div>
+
+                                </div>
+                                <button
+                                        type="submit"
+                                        class="btn btn-fullwidth btn-bg-red btn-color-white btn-hover-2 mt-4">
+
+                                    {% trans "Place Order" %}
+
+                                </button>
+
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT: ORDER SUMMARY -->
+                    <div class="col-xl-5 offset-xl-1 col-lg-6 mt-md--40">
+
+                        <div class="order-details">
+
+                            <div class="checkout-title mt--10">
+                                <h2>{% trans 'Order Summary' %}</h2>
+                            </div>
+
+                            <div class="table-content table-responsive mb--30">
+
+                                <table class="table order-table order-table-2">
+
+                                    <thead>
+                                    <tr>
+                                        <th>{% trans 'Product' %}</th>
+                                        <th class="text-right">{% trans 'Total' %}</th>
+                                    </tr>
+                                    </thead>
+
+                                    <tbody>
+
+                                    {% for item in cart %}
+                                        <tr>
+                                            <th>
+                                                {{ item.product.name }}
+                                                <strong>
+                                                    <span>&#10005;</span> {{ item.quantity }}
+                                                </strong>
+                                            </th>
+
+                                            <td class="text-right">
+                                                {{ item.total_price }} {% trans '$' %}
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+
+                                    </tbody>
+
+                                    <tfoot>
+                                    <tr class="cart-subtotal">
+                                        <th>{% trans 'Total' %}</th>
+                                        <td class="text-right">
+                                            {{ cart.get_total_price }} {% trans '$' %}
+                                        </td>
+                                    </tr>
+                                    </tfoot>
+
+                                </table>
+
+                            </div>
+
+                            <!-- Payment -->
+                            <div class="checkout-payment">
+
+                                <h2 class="py-5">{% trans 'Payment Method' %}</h2>
+
+                                <div class="payment-group mb--10">
+
+                                    <div class="payment-radio">
+                                        <input type="radio" name="payment-method" value="zarinpal" checked>
+                                        <label class="payment-label">
+                                            {% trans 'Zarinpal Online Gateway' %}
+                                        </label>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock content %}

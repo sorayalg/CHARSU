@@ -56,4 +56,4 @@ def decrease_quantity(request, slug):
 
     cart.decrease(product)
 
-    return redirect("cart_detail")
+    return redirect("cart:cart_detail")

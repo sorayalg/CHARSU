@@ -35,6 +35,10 @@ DEBUG = env.bool('DEBUG')
 
 ALLOWED_HOSTS = env.list('ALLOWED_HOSTS')
 
+ZARINPAL_MERCHANT_ID = env.str("ZARINPAL_MERCHANT_ID")
+ZARINPAL_SANDBOX = env.bool("ZARINPAL_SANDBOX", True)
+USD_TO_TOMAN_RATE = 170000
+
 # Application definition
 
 INSTALLED_APPS = [
@@ -52,6 +56,8 @@ INSTALLED_APPS = [
     'products',
     'pages',
     'cart',
+    'orders',
+    'payments',
 
     #AUTH APPS
     'allauth',
