@@ -1,11 +1,18 @@
-from django.shortcuts import render,redirect
 from cart.cart import Cart
 from .forms import OrderForm
-from .models import OrderItem,Order
-from django.shortcuts import render,get_object_or_404
-
+from .models import OrderItem
+from django.utils.translation import gettext as _
+from django.contrib import messages
+from django.shortcuts import redirect, render
 
 def checkout(request):
+    if not request.user.is_authenticated:
+        messages.warning(
+            request, _("You need to be logged in to checkout your order.")
+        )
+
+        return redirect("cart:cart_detail")
+
     cart = Cart(request)
 
     if request.method == "POST":
@@ -39,4 +46,5 @@ def checkout(request):
         "form": form,
         "cart": cart,
     })
+
 
