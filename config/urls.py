@@ -29,6 +29,8 @@ urlpatterns = ([
     path('cart/', include('cart.urls')),
     path('orders/', include("orders.urls")),
     path('payments/', include("payments.urls")),
+    path("rosetta/", include("rosetta.urls")),
+    path("i18n/", include("django.conf.urls.i18n")),
 ]+ debug_toolbar_urls())
 
 if settings.DEBUG:
