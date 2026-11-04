@@ -1,4 +1,17 @@
 (() => {
+  const reviewMessage = document.getElementById('review');
+  const reviewCount = document.querySelector('[data-review-count]');
+  if (reviewMessage && reviewCount) {
+    const persian = document.documentElement.lang === 'fa';
+    const formatter = new Intl.NumberFormat(persian ? 'fa' : 'en');
+    const updateCount = () => {
+      const count = [...reviewMessage.value].length;
+      reviewCount.textContent = formatter.format(count) + (persian ? ' \u06a9\u0627\u0631\u0627\u06a9\u062a\u0631' : count === 1 ? ' character' : ' characters');
+    };
+    reviewCount.hidden = false;
+    reviewMessage.addEventListener('input', updateCount);
+    updateCount();
+  }
   const quantity = document.getElementById('pd-quantity');
   const quantitySteps = [...document.querySelectorAll('[data-quantity-step]')];
   if (quantity && quantitySteps.length) {

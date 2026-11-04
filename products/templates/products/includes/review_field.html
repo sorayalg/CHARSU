@@ -1,0 +1,7 @@
+<div class="pd-message-field">
+ <div class="pd-message-heading"><label for="{{ comment_form.text.id_for_label }}">{% if LANGUAGE_CODE == 'fa' %}تجربه‌تان را بنویسید{% else %}Tell us about your experience{% endif %}<span class="pd-message-required" aria-hidden="true"> *</span></label><span class="pd-message-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 5 5-12 12H4v-5L16 3ZM13 6l5 5"/></svg></span></div>
+ <p id="review-message-help" class="pd-message-hint">{% if LANGUAGE_CODE == 'fa' %}جزئیات کاربردی به دیگران کمک می‌کند بهتر انتخاب کنند.{% else %}A few useful details can help someone make their choice.{% endif %}</p>
+ {{ comment_form.text }}
+ <div class="pd-message-footer"><span>{% if LANGUAGE_CODE == 'fa' %}بر اساس تجربهٔ خودتان بنویسید.{% else %}Keep it honest and helpful.{% endif %}</span><span class="pd-message-count" data-review-count hidden></span></div>
+ <div id="review-message-errors" role="alert">{{ comment_form.text.errors }}</div>
+</div>

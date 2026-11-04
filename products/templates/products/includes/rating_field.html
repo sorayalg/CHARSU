@@ -1,0 +1,14 @@
+<fieldset class="pd-rating-field" {% if comment_form.stars.errors %}aria-describedby="pd-rating-errors"{% endif %}>
+ <legend>{% if LANGUAGE_CODE == 'fa' %}امتیاز شما{% else %}Your rating{% endif %}</legend>
+ <p class="pd-rating-hint">{% if LANGUAGE_CODE == 'fa' %}از ۱ تا ۵ ستاره انتخاب کنید.{% else %}How was it? Choose 1 to 5 stars.{% endif %}</p>
+ <div class="pd-rating-options">
+  {% for option in comment_form.stars %}
+  <label class="pd-rating-choice" for="{{ option.id_for_label }}">
+   {{ option.tag }}
+   <span class="pd-rating-tile"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.3.9-4.6 4.4 1.1 6.3-5.6-3-5.6 3 1.1-6.3L3 9.6l6.2-.9L12 3Z"/></svg><span class="pd-rating-number">{{ option.data.value }}<span class="pd-rating-sr"> / 5</span></span></span>
+   <span class="pd-rating-word">{% if LANGUAGE_CODE == 'fa' %}{% if option.data.value == '1' %}ضعیف{% elif option.data.value == '2' %}متوسط{% elif option.data.value == '3' %}خوب{% elif option.data.value == '4' %}خیلی خوب{% else %}عالی{% endif %}{% else %}{{ option.choice_label }}{% endif %}</span>
+  </label>
+  {% endfor %}
+ </div>
+ {% if comment_form.stars.errors %}<div id="pd-rating-errors" role="alert">{{ comment_form.stars.errors }}</div>{% endif %}
+</fieldset>

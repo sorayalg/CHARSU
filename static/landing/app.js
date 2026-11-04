@@ -12026,7 +12026,7 @@ const X = JSON.parse(document.getElementById("landing-data").textContent), jc = 
     low: "Price: low to high",
     high: "Price: high to low",
     view: "View product",
-    add: "Add to bag",
+    add: "Add to cart",
     empty: "No products found",
     reset: "Clear filters",
     emptyHelp: "Try a different search or category.",
