@@ -1,0 +1,44 @@
+{% load static i18n %}
+{% get_current_language as active_footer_language %}
+{% with footer_language=landing_language|default:active_footer_language %}
+<footer class="charsu-footer" dir="{% if footer_language == 'fa' %}rtl{% else %}ltr{% endif %}" aria-label="{% if footer_language == 'fa' %}پیوندهای CHARSU{% else %}CHARSU footer{% endif %}">
+    <div class="charsu-footer__inner">
+        <div class="charsu-footer__main">
+            <div class="charsu-footer__brand">
+                <a class="charsu-footer__logo" href="{% url 'home' %}" aria-label="CHARSU — {% if footer_language == 'fa' %}خانه{% else %}Home{% endif %}">
+                    <img src="{% static 'img/logo/charsu-logo-dark.svg' %}" alt="CHARSU" width="286" height="60" loading="lazy">
+                </a>
+                <p>{% if footer_language == 'fa' %}محصولات را ببینید، انتخاب کنید و مسیر خریدتان را از اینجا شروع کنید.{% else %}Browse the collection. Find your next pick. Start here.{% endif %}</p>
+                <a class="charsu-footer__cta" href="{% url 'storefront' %}">{% if footer_language == 'fa' %}مشاهدهٔ فروشگاه{% else %}Explore the store{% endif %}<span aria-hidden="true">↗</span></a>
+            </div>
+            <nav class="charsu-footer__group" aria-label="{% if footer_language == 'fa' %}فروشگاه{% else %}Explore{% endif %}">
+                <h2>{% if footer_language == 'fa' %}فروشگاه{% else %}Explore{% endif %}</h2>
+                <a href="{% url 'home' %}">{% if footer_language == 'fa' %}خانه{% else %}Home{% endif %}</a>
+                <a href="{% url 'storefront' %}">{% if footer_language == 'fa' %}همهٔ محصولات{% else %}All products{% endif %}</a>
+                <a href="{% url 'storefront' %}#catalog">{% if footer_language == 'fa' %}تازه‌های فروشگاه{% else %}New arrivals{% endif %}</a>
+            </nav>
+            <nav class="charsu-footer__group" aria-label="{% if footer_language == 'fa' %}حساب کاربری{% else %}Your account{% endif %}">
+                <h2>{% if footer_language == 'fa' %}حساب شما{% else %}Your account{% endif %}</h2>
+                <a href="{% url 'cart:cart_detail' %}">{% if footer_language == 'fa' %}سبد خرید{% else %}Shopping bag{% endif %}</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'account_logout' %}">{% if footer_language == 'fa' %}خروج از حساب{% else %}Sign out{% endif %}</a>
+                {% else %}
+                    <a href="{% url 'account_login' %}">{% if footer_language == 'fa' %}ورود{% else %}Sign in{% endif %}</a>
+                    <a href="{% url 'account_signup' %}">{% if footer_language == 'fa' %}ساخت حساب{% else %}Create account{% endif %}</a>
+                {% endif %}
+            </nav>
+            <div class="charsu-footer__help">
+                <span class="charsu-footer__eyebrow">{% if footer_language == 'fa' %}در ارتباط باشیم{% else %}LET’S TALK{% endif %}</span>
+                <h2>{% if footer_language == 'fa' %}سؤالی دارید؟{% else %}Need a hand?{% endif %}</h2>
+                <a href="{% url 'contactus' %}">{% if footer_language == 'fa' %}تماس با CHARSU{% else %}Contact CHARSU{% endif %}<span aria-hidden="true">↗</span></a>
+                <span class="charsu-footer__monogram" aria-hidden="true">C↗</span>
+            </div>
+        </div>
+        <div class="charsu-footer__bottom">
+            <p>© {% now 'Y' %} CHARSU. {% if footer_language == 'fa' %}تمام حقوق محفوظ است.{% else %}All rights reserved.{% endif %}</p>
+            <span class="charsu-footer__signature">CHARSU <span>↗</span></span>
+            <a href="#page-top">{% if footer_language == 'fa' %}بازگشت به بالا{% else %}Back to top{% endif %}<span aria-hidden="true">↑</span></a>
+        </div>
+    </div>
+</footer>
+{% endwith %}

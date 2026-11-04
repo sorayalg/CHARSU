@@ -1,30 +1,34 @@
-# Django E-commerce Platform
-A  e-commerce platform built with Django.
+﻿# CHARSU
 
-## 📌 Features
-- Product management
-- Category system
-- Product types (e.g. Book, Phone, Clothes)
-- Dynamic attributes system
-- Product image upload (media handling)
-- Admin panel management
+A bilingual Django storefront with a React and Tailwind frontend.
 
-## 🛠 Tech Stack
-- Python
-- Django
--MySQL
-- HTML / CSS (basic templates)
+## Experience
 
-## 📁 Project Structure
-- products app
-- models: Product, Category, ProductType, Attribute, ProductImage
-- media handling for product images
+- Dark interactive landing: selection, packing, delivery and receipt.
+- Separate `/shop/` catalog with category filtering, search, sorting and pagination.
+- English by default, with Persian translation and RTL layouts.
+- Shared CHARSU identity and footer across storefront and Django account/cart pages.
+- Existing session cart, authenticated checkout and payment integration.
 
-## 🚀 Future Improvements
-- Shopping cart system
-- User authentication
-- Order system
-- Payment integration
+## Stack
 
-## 👩‍💻 Author
+Django, PostgreSQL, React, Vite and Tailwind CSS. Local Manrope and IRANSansX fonts.
+
+## Development
+
+Use the project's Python environment and PostgreSQL configuration in `.env`.
+`DEBUG` must be a valid boolean. Requires Node.js 22.18+.
+
+```powershell
+npm.cmd install
+npm.cmd run build
+.\venv\Scripts\python.exe manage.py runserver
+```
+
+Open `http://127.0.0.1:8000/`. Frontend setup, routes and implementation notes are
+in [frontend/README.md](frontend/README.md). Build assets before deployment and
+run Django's `collectstatic` as usual.
+
+## Author
+
 Soraya Lajmiri

@@ -4,6 +4,22 @@ from products.models import Category, Product
 
 
 class LandingTests(TestCase):
+    def test_shared_charsu_identity_on_react_and_legacy_pages(self):
+        category = Category.objects.create(name='Books')
+        product = Product.objects.create(name='Notebook', category=category, price='12.50')
+        urls = [reverse(name) for name in (
+            'home', 'storefront', 'products_list', 'contactus',
+            'account_login', 'account_signup', 'account_reset_password', 'cart:cart_detail',
+        )] + [product.get_absolute_url()]
+        for url in urls:
+            with self.subTest(url=url):
+                response = self.client.get(url)
+                self.assertEqual(response.status_code, 200)
+                self.assertContains(response, 'class="charsu-footer"', count=1)
+                self.assertContains(response, 'charsu-logo-dark.svg')
+                self.assertContains(response, 'CHARSU')
+                self.assertNotContains(response, 'sola_shop_logo.png')
+
     def test_landing_opens_a_separate_storefront(self):
         response = self.client.get(reverse('home'))
         self.assertEqual(response.context['landing_data']['page'], 'landing')

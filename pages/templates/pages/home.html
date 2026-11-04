@@ -5,15 +5,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171513">
-  <meta name="description" content="{% if landing_language == 'fa' %}تازه‌های فروشگاه Store را ببینید، جزئیات محصولات را بخوانید و خرید کنید.{% else %}Browse new arrivals, view product details and shop at Store.{% endif %}">
-  <title>{% if landing_language == 'fa' %}Store — {% if storefront_page == 'shop' %}فروشگاه{% else %}از سبد خرید تا در خانه{% endif %}{% else %}Store — {% if storefront_page == 'shop' %}Store{% else %}From cart to doorstep{% endif %}{% endif %}</title>
+  <meta name="description" content="{% if landing_language == 'fa' %}تازه‌های فروشگاه CHARSU را ببینید، جزئیات محصولات را بخوانید و خرید کنید.{% else %}Browse new arrivals, view product details and shop at CHARSU.{% endif %}">
+  <title>{% if landing_language == 'fa' %}CHARSU — {% if storefront_page == 'shop' %}فروشگاه{% else %}از سبد خرید تا در خانه{% endif %}{% else %}CHARSU — {% if storefront_page == 'shop' %}Store{% else %}From cart to doorstep{% endif %}{% endif %}</title>
   <link rel="stylesheet" href="{% static 'fonts/landing-fonts.css' %}">
   <link rel="stylesheet" href="{% static 'landing/style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/charsu-brand.css' %}">
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/logo/charsu-mark.svg' %}">
 </head>
 <body id="page-top" class="{% if storefront_page == 'shop' %}shop-page{% else %}landing-page{% endif %}">
   {{ landing_data|json_script:"landing-data" }}
   <div id="landing-root"></div>
-  <footer class="interim-footer"><a href="{{ landing_data.shopUrl }}">{% if landing_language == 'fa' %}فروشگاه{% else %}Store{% endif %}</a><a href="{{ landing_data.contactUrl }}">{% if landing_language == 'fa' %}تماس با ما{% else %}Contact{% endif %}</a></footer>
+  {% include 'includes/site_footer.html' %}
   <noscript>{% if landing_language == 'fa' %}<p>برای نمایش صفحه جاوااسکریپت را فعال کنید.</p><a href="{% url 'products_list' %}">مشاهدهٔ فروشگاه</a>{% else %}<p>Enable JavaScript to view this page.</p><a href="{% url 'products_list' %}">Browse the store</a>{% endif %}</noscript>
   <script type="module" src="{% static 'landing/app.js' %}"></script>
 </body>

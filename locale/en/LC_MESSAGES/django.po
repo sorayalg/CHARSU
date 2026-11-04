@@ -207,7 +207,7 @@ msgid "Argentina street"
 msgstr ""
 
 #: pages/templates/pages/contact.html:307
-msgid "SoLa shop"
+msgid "CHARSU"
 msgstr ""
 
 #: pages/templates/pages/contact.html:315
@@ -449,7 +449,7 @@ msgid "Forgot your password?"
 msgstr ""
 
 #: templates/account/login.html:334 templates/account/signup.html:396
-msgid "Why join Sola Shop"
+msgid "Why join CHARSU"
 msgstr ""
 
 #: templates/account/login.html:339 templates/account/signup.html:401
@@ -586,7 +586,7 @@ msgstr ""
 
 #: templates/account/signup.html:280
 msgid ""
-"Join Sola Shop in a minute and enjoy a faster, more personal shopping "
+"Join CHARSU in a minute and enjoy a faster, more personal shopping "
 "experience."
 msgstr ""
 

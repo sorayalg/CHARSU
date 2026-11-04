@@ -1,13 +1,55 @@
-# Interactive storefront
+# CHARSU React storefront
 
-`/` is the dark, pointer-driven shopping journey. `/shop/` is the separate React
-catalog with search (`q`), descendant category filters (`category`), sorting
-(`latest`, `price`, `-price`) and pagination (`page`, twelve items per page).
-Catalog data is serialized by Django's `json_script`. Add-to-bag uses the existing
-CSRF-protected cart endpoint and follows its redirect to the product page.
-English is the default; explicit Persian selection persists and enables RTL.
-Product names remain as entered in the catalog. Prices use the existing cart's
-USD denomination. No demo products or unsupported promotions are shipped.
+Run from the repository root with Node.js 22.18+ and the existing Django environment:
 
-Run `npm.cmd install`, `npm.cmd run build`, then Django's `runserver` using the
-project's configured database. `npm.cmd run dev` rebuilds on source changes.
+```powershell
+npm.cmd install
+npm.cmd run build
+.\venv\Scripts\python.exe manage.py runserver
+```
+
+Ensure `DEBUG` contains a valid boolean and the project's PostgreSQL database is
+available. Existing migrations must be valid before migrating a fresh database.
+
+## Pages
+
+- `/`: a dark SVG shopping story: product selection, packing, delivery and a happy
+  recipient. Mouse/pen movement scrubs the timeline; a labeled range input,
+  numbered stage buttons and play/pause provide touch and keyboard controls.
+  Motion is reduced when `prefers-reduced-motion` is enabled. Nothing plays
+  automatically. The illustration is explanatory, not live delivery tracking.
+- `/shop/`: a separate light catalog inspired by the supplied reference, with a
+  category sidebar, real search, sorting, pagination, product cards and account/cart
+  shortcuts. Search uses `q`; category uses `category`; sort uses `latest`, `price`
+  or `-price`. Each page contains at most twelve available products. Descendant
+  categories are included when a parent is selected. Add-to-bag submits to the
+  existing Django cart endpoint with CSRF protection, then follows its normal
+  redirect to the product page.
+- Existing `/products/`, product detail, authentication and checkout pages retain
+  their existing templates and behavior.
+
+Django embeds catalog data using `json_script`. The landing starts in English;
+Django's language endpoint persists explicit Persian selection and updates RTL,
+interface labels, metadata and number formatting. Catalog names remain as entered
+in the database. No AI assistant, app download or unsupported promotional claims
+are shown. Prices follow the existing cart's USD denomination.
+
+## Source
+
+- `frontend/src/Journey.jsx`: original SVG illustrations and timeline interaction.
+- `frontend/src/Shop.jsx`: catalog and search interface.
+- `frontend/src/shared.jsx`: bilingual labels, logo, icons, header and cards.
+- `frontend/src/style.css`: Tailwind theme, shared components and scene animations.
+- `pages/views.py`: page data, catalog filters and pagination.
+
+CHARSU uses original SVG wordmarks in `static/img/logo/charsu-logo.svg` (light surfaces)
+and `charsu-logo-dark.svg` (dark surfaces), plus `charsu-mark.svg` as the favicon.
+A single server-rendered `templates/includes/site_footer.html` is used by the React
+pages and the legacy Django base template; its namespaced styles live in
+`static/css/charsu-brand.css`. Local fonts are
+Manrope (license at `static/fonts/manrope/OFL.txt`) and the project's IRANSansX.
+Tailwind scans only frontend source files. No images, fonts or JS require a CDN.
+
+Use `npm.cmd run dev` to rebuild on source changes, then refresh Django. Generated
+assets are included in `static/landing/`. Build before deployment and run Django's
+`collectstatic` as usual. No separate frontend server is needed.

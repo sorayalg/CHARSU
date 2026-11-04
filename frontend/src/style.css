@@ -335,7 +335,3 @@
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .delivery-van { transform: none; }
 }
-
-.interim-wordmark { display: inline-flex; align-items: center; gap: 8px; font-size: 24px; font-weight: 750; letter-spacing: -1px; }
-.interim-wordmark > span { color: #ffad68; font-size: 18px; }
-.interim-footer { display: flex; align-items: center; justify-content: center; gap: 30px; padding: 30px; background: #111216; color: #98939d; font: 11px Manrope, IRANSansX, sans-serif; }
