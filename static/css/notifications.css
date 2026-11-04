@@ -1,0 +1,18 @@
+.site-notifications { position:fixed; z-index:1100; inset-block-start:20px; inset-inline-end:24px; display:flex; flex-direction:column; gap:10px; width:min(380px,calc(100vw - 32px)); pointer-events:none; font-family:Manrope,IRANSansX,sans-serif; text-align:start; }
+[dir=rtl] .site-notifications { font-family:IRANSansX,Manrope,sans-serif; }
+.site-toast { display:flex; align-items:flex-start; gap:12px; padding:16px; background:#fff; color:#18191d; border:1px solid #eae7ed; border-radius:16px; box-shadow:0 12px 40px #18191d12,0 2px 6px #18191d05; pointer-events:auto; animation:toast-enter .22s ease-out; transition:opacity .18s,transform .18s; }
+.site-toast-icon { display:grid; place-items:center; flex-shrink:0; width:32px; height:32px; border-radius:50%; background:#f3f1f5; color:#77717e; }
+.site-toast--success .site-toast-icon { background:#eef6f0; color:#50765c; }
+.site-toast--error .site-toast-icon { background:#fff0ec; color:#a35c4c; }
+.site-toast--warning .site-toast-icon { background:#fff5e6; color:#9a7644; }
+.site-toast-copy { flex:1; min-width:0; }
+.site-toast-title { display:block; font-size:11px; font-weight:600; line-height:1.6; margin-bottom:3px; }
+.site-toast-copy p { margin:0; font-size:11px; line-height:1.8; color:#77717e; overflow-wrap:anywhere; }
+.site-toast-close { display:grid; place-items:center; flex-shrink:0; width:24px; height:24px; margin:-3px -3px 0; padding:0; border:0; background:transparent; border-radius:6px; color:#99929f; cursor:pointer; }
+.site-toast-close[hidden] { display:none; }
+.site-toast-close:hover { background:#f5f3f7; color:#18191d; }
+.site-toast-close:focus-visible { outline:2px solid #686877; outline-offset:2px; }
+.site-toast.is-dismissing { opacity:0; transform:translateY(-6px); pointer-events:none; }
+@keyframes toast-enter { from { opacity:0; transform:translateY(-8px); } to { opacity:1; transform:translateY(0); } }
+@media(max-width:600px) { .site-notifications { inset-block-start:12px; inset-inline:16px; width:auto; } }
+@media(prefers-reduced-motion:reduce) { .site-toast { animation:none; transition:none; } }

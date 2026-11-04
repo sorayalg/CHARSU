@@ -1,0 +1,1 @@
+{% load i18n %}{% get_current_language as language %}{% if language == 'fa' %}{% if user.first_name %}{{ user.first_name }}، خوش برگشتید. وارد حسابتان شدید.{% else %}خوش برگشتید. وارد حسابتان شدید.{% endif %}{% else %}{% if user.first_name %}Welcome back, {{ user.first_name }}. You’re signed in.{% else %}Welcome back. You’re signed in.{% endif %}{% endif %}

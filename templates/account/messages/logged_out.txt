@@ -1,0 +1,1 @@
+{% load i18n %}{% get_current_language as language %}{% if language == 'fa' %}از حسابتان خارج شدید. تا دیدار بعدی!{% else %}You’re signed out. See you next time!{% endif %}

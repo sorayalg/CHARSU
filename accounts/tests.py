@@ -3,6 +3,56 @@ from django.test import TestCase
 from django.urls import reverse
 
 
+class HeaderProfileTests(TestCase):
+    def test_signed_in_header_shows_only_first_name_and_signout(self):
+        user = get_user_model().objects.create_user(
+            username='sara_shop', first_name='Sara', last_name='Ahmadi',
+        )
+        self.client.force_login(user)
+        response = self.client.get(reverse('contactus'))
+        self.assertContains(response, 'shared-account-signed-in')
+        self.assertContains(response, 'class="shared-profile-name" dir="auto">Sara</span>')
+        self.assertNotContains(response, 'Sara Ahmadi')
+        self.assertNotContains(response, '@sara_shop')
+        self.assertContains(response, 'href="/accounts/signout/"')
+        self.assertContains(response, 'class="shared-profile-avatar"')
+
+    def test_missing_full_name_falls_back_to_username(self):
+        user = get_user_model().objects.create_user(username='shopper')
+        self.client.force_login(user)
+        response = self.client.get(reverse('contactus'))
+        self.assertContains(response, 'class="shared-profile-name" dir="auto">shopper</span>')
+
+    def test_anonymous_header_keeps_signin_and_signup(self):
+        response = self.client.get(reverse('contactus'))
+        self.assertNotContains(response, 'shared-profile-copy')
+        self.assertContains(response, 'href="/accounts/signin/"')
+        self.assertContains(response, 'href="/accounts/signup/"')
+
+
+class AccountNotificationTests(TestCase):
+    def setUp(self):
+        self.user = get_user_model().objects.create_user(
+            username='notification-user', first_name='Sara', password='toast-password-482',
+        )
+
+    def test_signin_notification_is_personalized_and_shown_once(self):
+        response = self.client.post(reverse('account_login'), {
+            'login': self.user.username, 'password': 'toast-password-482',
+        }, follow=True)
+        self.assertContains(response, 'data-toast data-level="success"', count=1)
+        self.assertContains(response, 'Welcome back, Sara.')
+        self.assertContains(response, 'data-toast-close')
+        self.assertNotContains(self.client.get(reverse('storefront')), 'data-toast data-level=')
+
+    def test_signout_notification_uses_updated_copy(self):
+        self.client.force_login(self.user)
+        response = self.client.post(reverse('account_logout'), follow=True)
+        self.assertContains(response, 'data-toast data-level="success"', count=1)
+        self.assertContains(response, 'See you next time!')
+        self.assertNotContains(response, 'You have signed out.')
+
+
 class LoginPageTests(TestCase):
     def test_signin_url_and_legacy_redirect_preserve_destination(self):
         self.assertEqual(reverse('account_login'), '/accounts/signin/')

@@ -1,0 +1,19 @@
+<details class="shared-account {% if user.is_authenticated %}shared-account-signed-in{% endif %}">
+ {% if user.is_authenticated %}
+ {% with display_name=user.first_name|default:user.username %}
+ <summary class="shared-profile" aria-label="{% if LANGUAGE_CODE == 'fa' %}حساب کاربری{% else %}Your account{% endif %}: {{ display_name }}">
+  <span class="shared-profile-avatar" aria-hidden="true">{{ display_name|slice:':1'|upper }}</span>
+  <span class="shared-profile-copy"><span class="shared-profile-name" dir="auto">{{ display_name }}</span></span>
+  <svg class="shared-profile-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+ </summary>
+ <div class="shared-account-links shared-profile-dropdown">
+  <div class="shared-profile-identity"><span class="shared-profile-avatar" aria-hidden="true">{{ display_name|slice:':1'|upper }}</span><div><span class="shared-profile-name" dir="auto">{{ display_name }}</span></div></div>
+  <a href="{% url 'cart:cart_detail' %}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l1 14H4L5 7Zm3 0V5a4 4 0 0 1 8 0v2"/></svg>{% if LANGUAGE_CODE == 'fa' %}سبد خرید من{% else %}My cart{% endif %}</a>
+  <a class="shared-profile-signout" href="{% url 'account_logout' %}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H4V3h5M13 7l5 5-5 5M8 12h13"/></svg>{% if LANGUAGE_CODE == 'fa' %}خروج از حساب{% else %}Sign out{% endif %}</a>
+ </div>
+ {% endwith %}
+ {% else %}
+ {% include 'includes/account_guest_summary.html' %}
+ <div class="shared-account-links"><a href="{% url 'account_login' %}">{% if LANGUAGE_CODE == 'fa' %}ورود{% else %}Sign in{% endif %}</a><a href="{% url 'account_signup' %}">{% if LANGUAGE_CODE == 'fa' %}ثبت‌نام{% else %}Create account{% endif %}</a></div>
+ {% endif %}
+</details>

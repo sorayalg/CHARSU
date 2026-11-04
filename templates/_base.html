@@ -24,21 +24,14 @@
     <link rel="icon" type="image/svg+xml" href="{% static 'img/logo/charsu-mark.svg' %}">
     {% block extra_head %}{% endblock %}
     <link rel="stylesheet" href="{% static 'css/forms.css' %}">
+    <link rel="stylesheet" href="{% static 'css/notifications.css' %}">
 </head>
 
 <body id="page-top" class="charsu-site {% if LANGUAGE_CODE == 'fa' %}rtl{% else %}ltr{% endif %} {% block body_class %}{% endblock %}">
 
 {% include 'includes/site_header.html' %}
 {% block cart_sidebar %}{% include 'cart/cart_sidebar.html' %}{% endblock %}
-{% if messages %}
-    <div class="container mt-3">
-        {% for message in messages %}
-            <div class="alert alert-{{ message.tags }}">
-                {{ message }}
-            </div>
-        {% endfor %}
-    </div>
-{% endif %}
+{% include 'includes/site_messages.html' %}
 
 {% block content %}
 {% endblock content %}
@@ -73,6 +66,7 @@
 
 {% endblock legacy_scripts %}
 <script src="{% static 'js/site-header.js' %}" defer></script>
+<script src="{% static 'js/notifications.js' %}" defer></script>
 {% block extra_scripts %}{% endblock %}
 </body>
 </html>
