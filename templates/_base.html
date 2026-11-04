@@ -23,9 +23,10 @@
     <link rel="stylesheet" href="{% static 'css/site-header.css' %}">
     <link rel="icon" type="image/svg+xml" href="{% static 'img/logo/charsu-mark.svg' %}">
     {% block extra_head %}{% endblock %}
+    <link rel="stylesheet" href="{% static 'css/forms.css' %}">
 </head>
 
-<body id="page-top" class="{% if LANGUAGE_CODE == 'fa' %}rtl{% else %}ltr{% endif %} {% block body_class %}{% endblock %}">
+<body id="page-top" class="charsu-site {% if LANGUAGE_CODE == 'fa' %}rtl{% else %}ltr{% endif %} {% block body_class %}{% endblock %}">
 
 {% include 'includes/site_header.html' %}
 {% block cart_sidebar %}{% include 'cart/cart_sidebar.html' %}{% endblock %}

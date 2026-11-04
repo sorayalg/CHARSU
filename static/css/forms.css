@@ -1,0 +1,63 @@
+/* Shared fields for every storefront page, including React-rendered forms. */
+:root {
+  --field-background:#f8f8fa;
+  --field-border:#eaeaf0;
+  --field-ink:#18191d;
+  --field-muted:#93939c;
+  --field-radius:10px;
+  --field-error:#b34332;
+}
+body.charsu-site :is(input:not([type=hidden],[type=checkbox],[type=radio],[type=range],[type=submit],[type=button],[type=reset],[type=image],[type=color]),textarea,select) {
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  height:48px;
+  margin-block:0;
+  padding:12px 14px;
+  border:1px solid var(--field-border);
+  border-radius:var(--field-radius);
+  background:var(--field-background);
+  color:var(--field-ink);
+  font-family:Manrope,IRANSansX,sans-serif;
+  font-size:12px;
+  font-weight:400;
+  line-height:1.6;
+  outline:none;
+  box-shadow:none;
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background-color .18s ease;
+}
+body.charsu-site[dir=rtl] :is(input,textarea,select),html[dir=rtl] body.charsu-site :is(input,textarea,select) { font-family:IRANSansX,Manrope,sans-serif; }
+body.charsu-site :is(input,textarea)::placeholder { color:var(--field-muted); opacity:1; }
+body.charsu-site textarea:not([hidden]) { height:auto; min-height:135px; resize:vertical; }
+body.charsu-site select:not([hidden]) { padding-inline-end:30px; cursor:pointer; }
+body.charsu-site :is(input:not([type=hidden],[type=checkbox],[type=radio],[type=range],[type=submit],[type=button],[type=reset],[type=image],[type=color]),textarea,select):hover:not(:disabled) {
+  border-color:#d8d8e0;
+  background:#fff;
+  box-shadow:0 4px 12px #18191d08;
+  transform:translateY(-1px);
+}
+body.charsu-site :is(input:not([type=hidden],[type=checkbox],[type=radio],[type=range],[type=submit],[type=button],[type=reset],[type=image],[type=color]),textarea,select):is(:focus,:focus-visible) {
+  outline:none;
+  border-color:#aaaab8;
+  background:#fff;
+  box-shadow:0 8px 22px #18191d10,0 2px 5px #18191d06;
+  transform:translateY(-2px);
+}
+body.charsu-site :is(input:not([type=hidden],[type=checkbox],[type=radio],[type=range],[type=submit],[type=button],[type=reset],[type=image],[type=color]),textarea,select):focus-visible {
+  border-color:#686877;
+  box-shadow:0 0 0 2px #18191d12,0 8px 22px #18191d10;
+}
+body.charsu-site :is(input,textarea,select)[aria-invalid=true]:not([type=hidden]) { border-color:var(--field-error); }
+body.charsu-site :is(input,textarea,select):disabled { opacity:.6; cursor:not-allowed; transform:none; box-shadow:none; }
+body.charsu-site :is(input,textarea)[readonly] { background:#f0f0f3; }
+body.charsu-site input:is([type=checkbox],[type=radio]) { width:16px; height:16px; margin:0; accent-color:#686877; cursor:pointer; flex-shrink:0; }
+body.charsu-site input:is([type=checkbox],[type=radio]):focus-visible { outline:2px solid #686877; outline-offset:3px; }
+body.charsu-site input:is(:-webkit-autofill,:-webkit-autofill:hover,:-webkit-autofill:focus) { -webkit-text-fill-color:var(--field-ink)!important; caret-color:var(--field-ink); -webkit-box-shadow:0 0 0 1000px var(--field-background) inset!important; border-color:var(--field-border)!important; }
+body.charsu-site input:-webkit-autofill:focus { border-color:#686877!important; -webkit-box-shadow:0 0 0 1000px #fff inset,0 8px 22px #18191d10!important; }
+/* Preserve the compact layouts of catalog filters and product quantities. */
+body.charsu-site .shop-search input[type=search] { width:auto; flex:1; }
+body.charsu-site .shop-search select { width:auto; max-width:180px; }
+body.charsu-site .sort-form select { width:auto; max-width:180px; }
+body.charsu-site input.quantity-input { width:80px; text-align:center; }
+@media(max-width:700px) { body.charsu-site .shop-search { flex-wrap:wrap; } body.charsu-site .shop-search input[type=search] { flex-basis:60%; } body.charsu-site .shop-search select { flex:1; } }
+@media(prefers-reduced-motion:reduce) { body.charsu-site :is(input,textarea,select) { transition:none; transform:none!important; } }

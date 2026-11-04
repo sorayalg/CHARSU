@@ -14,8 +14,8 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
-from allauth.account.views import logout as signout
-from accounts.views import legacy_signout
+from allauth.account.views import login as signin, logout as signout
+from accounts.views import legacy_signin, legacy_signout
 from django.contrib import admin
 from django.urls import path,include
 from django.conf import settings
@@ -28,7 +28,9 @@ urlpatterns = ([
     path('', include('pages.urls')),
     path('products/', include('products.urls')),
     path('accounts/logout/', legacy_signout),
+    path('accounts/login/', legacy_signin),
     path('accounts/', include('allauth.urls')),
+    path('accounts/signin/', signin, name='account_login'),
     path('accounts/signout/', signout, name='account_logout'),
     path('cart/', include('cart.urls')),
     path('orders/', include("orders.urls")),

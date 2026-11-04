@@ -4,6 +4,19 @@ from django.urls import reverse
 
 
 class LoginPageTests(TestCase):
+    def test_signin_url_and_legacy_redirect_preserve_destination(self):
+        self.assertEqual(reverse('account_login'), '/accounts/signin/')
+        response = self.client.get('/accounts/login/?next=/cart/')
+        self.assertEqual(response.status_code, 307)
+        self.assertEqual(response.url, '/accounts/signin/?next=/cart/')
+
+    def test_legacy_login_post_preserves_credentials_and_destination(self):
+        response = self.client.post('/accounts/login/', {
+            'login': 'shopper', 'password': 'test-login-pass-482', 'next': '/cart/',
+        }, follow=True)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(self.client.session['_auth_user_id'], str(self.user.pk))
+
     @classmethod
     def setUpTestData(cls):
         cls.user = get_user_model().objects.create_user(

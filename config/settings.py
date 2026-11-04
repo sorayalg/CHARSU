@@ -181,6 +181,7 @@ AUTHENTICATION_BACKENDS = [
 
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
+LOGIN_URL = 'account_login'
 LOGIN_REDIRECT_URL = 'storefront'
 LOGOUT_REDIRECT_URL = 'storefront'
 ACCOUNT_SIGNUP_REDIRECT_URL = '/accounts/signup/'

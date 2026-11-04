@@ -20,13 +20,10 @@
 .contact-page h2 { font-family:inherit; font-size:25px; line-height:1.5; font-weight:500; text-transform:none; margin:0 0 8px; }
 .contact-muted { color:var(--contact-muted); font-size:12px; line-height:1.8; margin:0 0 26px; }
 .contact-fields { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.contact-fields { margin-bottom:22px; }
+.contact-page #contact-topic,.contact-page #contact-message { margin-bottom:22px; }
 .contact-page label { display:block; font-size:11px; font-weight:600; margin:0 0 9px; }
 .contact-page label span { color:#b16b39; }
-.contact-page input,.contact-page select,.contact-page textarea { width:100%; min-width:0; font:inherit; font-size:12px; color:var(--contact-ink); border:1px solid var(--contact-line); border-radius:10px; background:#f8f8fa; padding:13px 14px; margin:0 0 22px; box-shadow:none; height:auto; }
-.contact-page input,.contact-page select { min-height:46px; }
-.contact-page textarea { resize:vertical; min-height:135px; }
-.contact-page input::placeholder,.contact-page textarea::placeholder { color:#93939c; opacity:1; }
-.contact-page :is(input,select,textarea):focus { outline:2px solid #e9a06a; outline-offset:2px; background:#fff; }
 .contact-page :is(a,button):focus-visible { outline:2px solid #e9a06a; outline-offset:5px; }
 .contact-submit-row { display:flex; align-items:center; gap:20px; }
 .contact-submit-row button { display:inline-flex; flex-shrink:0; align-items:center; justify-content:space-between; gap:30px; border:0; border-radius:10px; background:linear-gradient(165deg,#ffcd9f,#ffad68 55%,#f99445); color:#2c2119; padding:14px 20px; font:inherit; font-size:12px; font-weight:700; cursor:pointer; }

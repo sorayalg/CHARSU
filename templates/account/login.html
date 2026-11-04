@@ -10,7 +10,7 @@
       <section class="login-card" aria-labelledby="login-title">
         <span class="login-eyebrow">CHARSU / {% if LANGUAGE_CODE == 'fa' %}حساب شما{% else %}YOUR ACCOUNT{% endif %}</span>
         <h1 id="login-title">{% if LANGUAGE_CODE == 'fa' %}خوش برگشتید.{% else %}Welcome back.{% endif %}</h1>
-        <p class="login-intro">{% if LANGUAGE_CODE == 'fa' %}وارد حساب شوید و خریدتان را ادامه دهید.{% else %}A familiar place. A new favorite waiting for you.{% endif %}</p>
+        <p class="login-intro">{% if LANGUAGE_CODE == 'fa' %}نام کاربری و رمز عبورتان را وارد کنید تا به حساب خود برگردید.{% else %}Enter your username and password to return to your account.{% endif %}</p>
         <form method="post" action="{% url 'account_login' %}" class="login-form">
           {% csrf_token %}
           {% if redirect_field_value %}<input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}">{% endif %}
@@ -28,15 +28,15 @@
           {% if form.remember %}<label class="login-remember" for="id_remember"><input type="checkbox" name="remember" id="id_remember" {% if form.remember.value %}checked{% endif %}><span>{% if LANGUAGE_CODE == 'fa' %}مرا به خاطر بسپار{% else %}Keep me signed in{% endif %}</span></label>{% endif %}
           <button class="login-submit" type="submit">{% if LANGUAGE_CODE == 'fa' %}ورود به حساب{% else %}Sign in{% endif %}<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></button>
         </form>
-        <div class="login-signup"><span>{% if LANGUAGE_CODE == 'fa' %}هنوز حساب ندارید؟{% else %}New around here?{% endif %}</span><a href="{{ signup_url }}">{% if LANGUAGE_CODE == 'fa' %}ساخت حساب{% else %}Create an account{% endif %}<span aria-hidden="true">↗</span></a></div>
+        <div class="login-signup"><span>{% if LANGUAGE_CODE == 'fa' %}هنوز حساب ندارید؟{% else %}Don’t have an account?{% endif %}</span><a href="{{ signup_url }}">{% if LANGUAGE_CODE == 'fa' %}ساخت حساب{% else %}Create an account{% endif %}<span aria-hidden="true">↗</span></a></div>
         <a class="login-help" href="{% url 'contactus' %}">{% if LANGUAGE_CODE == 'fa' %}برای ورود کمک می‌خواهید؟ با ما در تماس باشید.{% else %}Need a hand signing in? Let’s talk.{% endif %}</a>
       </section>
       <aside class="login-story" aria-labelledby="login-story-title">
-        <span class="login-eyebrow">{% if LANGUAGE_CODE == 'fa' %}از سبد خرید تا در خانه{% else %}FROM YOUR CART. TO YOUR DOOR.{% endif %}</span>
-        <div class="login-art" aria-hidden="true"><span class="login-orbit orbit-one"></span><span class="login-orbit orbit-two"></span><div class="login-bag"><svg viewBox="0 0 120 130" fill="none"><path d="M30 39h60l7 77H23l7-77Z" fill="url(#bag-fill)" stroke="#ffcd9f" stroke-width="1.5"/><path d="M44 44V30a16 16 0 0 1 32 0v14" stroke="#ffd9b7" stroke-width="3" stroke-linecap="round"/><path d="m46 76 10 10 20-22" stroke="#86451e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="bag-fill" x1="30" y1="40" x2="97" y2="116" gradientUnits="userSpaceOnUse"><stop stop-color="#ffd6ae"/><stop offset="1" stop-color="#ef934b"/></linearGradient></defs></svg></div><span class="login-spark">✦</span><span class="login-art-tag">CHARSU ↗</span></div>
-        <h2 id="login-story-title">{% if LANGUAGE_CODE == 'fa' %}انتخاب‌های خوب،<br><em>از اینجا شروع می‌شوند.</em>{% else %}Your next favorite.<br><em>Closer than ever.</em>{% endif %}</h2>
-        <p>{% if LANGUAGE_CODE == 'fa' %}محصولات را ببینید، انتخاب کنید و تجربهٔ خریدتان را با CHARSU ادامه دهید.{% else %}Discover the collection, make it yours, and keep your shopping journey going with CHARSU.{% endif %}</p>
-        <a class="login-explore" href="{% url 'storefront' %}">{% if LANGUAGE_CODE == 'fa' %}گشت‌وگذار در فروشگاه{% else %}Explore the store{% endif %}<span aria-hidden="true">↗</span></a>
+        <span class="login-eyebrow">{% if LANGUAGE_CODE == 'fa' %}بازگشت به حساب شما{% else %}BACK TO YOUR ACCOUNT{% endif %}</span>
+        <div class="signin-art" aria-hidden="true"><img src="{% static 'img/accounts/sign-in.png' %}" width="1254" height="1254" alt="" decoding="async"></div>
+        <h2 id="login-story-title">{% if LANGUAGE_CODE == 'fa' %}حساب شما،<br><em>منتظر بازگشت شماست.</em>{% else %}Your account.<br><em>Ready when you are.</em>{% endif %}</h2>
+        <p>{% if LANGUAGE_CODE == 'fa' %}با اطلاعاتی که هنگام ثبت‌نام انتخاب کرده‌اید وارد شوید. اگر رمز عبورتان را به خاطر ندارید، از لینک بازیابی رمز استفاده کنید.{% else %}Sign in with the details you chose when you registered. Can’t remember your password? You can reset it and get back in.{% endif %}</p>
+        <a class="login-explore" href="{% url 'account_reset_password' %}">{% if LANGUAGE_CODE == 'fa' %}بازیابی رمز عبور{% else %}Reset your password{% endif %}<span aria-hidden="true">↗</span></a>
       </aside>
     </div>
   </div>
