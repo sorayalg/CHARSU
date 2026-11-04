@@ -65,7 +65,7 @@ def _storefront_page(request, page):
         'categories': list(Category.objects.filter(products__is_available=True)
                            .order_by('name').values('id', 'name').distinct()),
         'shopUrl': reverse('storefront'),
-        'catalogUrl': reverse('products_list'),
+        'catalogUrl': reverse('storefront'),
         'query': query,
         'selectedCategory': category,
         'sort': sort,

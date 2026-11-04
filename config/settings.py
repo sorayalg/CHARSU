@@ -181,8 +181,8 @@ AUTHENTICATION_BACKENDS = [
 
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
-LOGIN_REDIRECT_URL = '/products/'
-LOGOUT_REDIRECT_URL = '/products/'
+LOGIN_REDIRECT_URL = 'storefront'
+LOGOUT_REDIRECT_URL = 'storefront'
 ACCOUNT_SIGNUP_REDIRECT_URL = '/accounts/signup/'
 # translator
 from django.utils.translation import gettext_lazy as _

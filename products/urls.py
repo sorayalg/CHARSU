@@ -1,8 +1,10 @@
 from django.urls import path
 
-from .views import ProductListView, ProductDetailView
+from django.views.generic import RedirectView
+
+from .views import ProductDetailView
 
 urlpatterns = [
-    path('', ProductListView.as_view(), name='products_list'),
+    path('', RedirectView.as_view(pattern_name='storefront', query_string=True)),
     path('product/<slug:slug>/', ProductDetailView.as_view(), name='product_detail')
 ]

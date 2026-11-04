@@ -25,7 +25,7 @@ available. Existing migrations must be valid before migrating a fresh database.
   categories are included when a parent is selected. Add-to-bag submits to the
   existing Django cart endpoint with CSRF protection, then follows its normal
   redirect to the product page.
-- Existing `/products/`, product detail, authentication and checkout pages retain
+- Product detail, authentication and checkout pages retain
   their existing templates and behavior.
 
 Django embeds catalog data using `json_script`. The landing starts in English;

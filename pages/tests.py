@@ -41,7 +41,7 @@ class LandingTests(TestCase):
         category = Category.objects.create(name='Books')
         product = Product.objects.create(name='Notebook', category=category, price='12.50')
         urls = [reverse(name) for name in (
-            'home', 'storefront', 'products_list', 'contactus',
+            'home', 'storefront', 'contactus',
             'account_login', 'account_signup', 'account_reset_password', 'cart:cart_detail',
         )] + [product.get_absolute_url()]
         for url in urls:
