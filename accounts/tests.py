@@ -38,6 +38,40 @@ class LoginPageTests(TestCase):
         self.assertEqual(self.client.session['_auth_user_id'], str(self.user.pk))
 
 
+class SignupPageTests(TestCase):
+    def test_signup_uses_shared_layout_and_keeps_destination(self):
+        response = self.client.get(reverse('account_signup'), {'next': '/cart/'})
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, '_base.html')
+        self.assertContains(response, 'name="next" value="/cart/"')
+        self.assertContains(response, 'autocomplete="new-password"', count=2)
+        self.assertContains(response, 'csrfmiddlewaretoken')
+        self.assertContains(response, 'class="charsu-footer"', count=1)
+
+    def test_mismatched_passwords_keep_contact_fields_and_show_errors(self):
+        response = self.client.post(reverse('account_signup'), {
+            'username': 'newshopper', 'email': 'newshopper@example.com',
+            'password1': 'A-long-passphrase-752!', 'password2': 'different-password',
+        })
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.context['form'].errors)
+        self.assertContains(response, 'value="newshopper"')
+        self.assertContains(response, 'value="newshopper@example.com"')
+        self.assertContains(response, 'role="alert"')
+        self.assertNotContains(response, 'value="A-long-passphrase-752!"')
+        self.assertFalse(get_user_model().objects.filter(username='newshopper').exists())
+
+    def test_valid_signup_creates_account_and_preserves_destination(self):
+        response = self.client.post(reverse('account_signup'), {
+            'username': 'newshopper', 'email': 'newshopper@example.com',
+            'password1': 'A-long-passphrase-752!', 'password2': 'A-long-passphrase-752!',
+            'next': '/cart/',
+        })
+        self.assertRedirects(response, '/cart/', fetch_redirect_response=False)
+        user = get_user_model().objects.get(username='newshopper')
+        self.assertTrue(user.check_password('A-long-passphrase-752!'))
+
+
 class SignoutPageTests(TestCase):
     def setUp(self):
         self.user = get_user_model().objects.create_user(username='signout-shopper')
