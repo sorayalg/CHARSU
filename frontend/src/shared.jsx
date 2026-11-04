@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 export const data = JSON.parse(document.getElementById('landing-data').textContent);
 export const lang = data.language === 'fa' ? 'fa' : 'en';
 export const t = ({
@@ -33,15 +33,5 @@ export function shopLink(changes={}){
   const state={q:data.query||'', category:data.selectedCategory||'', sort:data.sort||'latest',...changes};
   for(const [key,value]of Object.entries(state))if(value!==''&&value!=null)params.set(key,String(value));
   return `${data.shopUrl}?${params}`;
-}
-export function Header({dark=false}){
-  const [open,setOpen]=useState(false);
-  const root=useRef(null);
-  useEffect(()=>{
-    const close=e=>{if(e.key==='Escape'){setOpen(false);root.current?.querySelectorAll('details[open]').forEach(el=>{el.open=false;el.querySelector('summary')?.focus()})}if(e.type==='pointerdown'&&!root.current?.contains(e.target)){setOpen(false);root.current?.querySelectorAll('details[open]').forEach(el=>el.open=false)}};
-    document.addEventListener('keydown',close);document.addEventListener('pointerdown',close);
-    return()=>{document.removeEventListener('keydown',close);document.removeEventListener('pointerdown',close)};
-  },[]);
-  return <header className={`site-header ${dark?'theme-dark':''}`} ref={root}><div className="header-inner shell"><a className="brand" href={data.homeUrl} aria-label={t.home}><Logo dark={dark}/></a><nav className={`navigation ${open?'is-open':''}`} id="main-navigation" aria-label={t.shop}><a className="nav-tile" href={data.shopUrl}><Icon kind="shop"/><span>{t.shop}</span></a><a className="nav-tile" href={`${data.shopUrl}#catalog`}><Icon kind="grid"/><span>{t.categories}</span></a><a className="nav-tile" href={data.contactUrl}><Icon kind="contact"/><span>{t.contact}</span></a></nav><div className="header-actions"><form className="language-switch" action={data.languageUrl} method="post"><input type="hidden" name="csrfmiddlewaretoken" value={data.csrfToken}/><input type="hidden" name="next" value={data.page==='shop'?shopLink():data.homeUrl}/><button name="language" value={lang==='en'?'fa':'en'} aria-label={t.language}><Icon kind="globe" size={17}/><span lang={lang==='en'?'fa':'en'}>{lang==='en'?'فارسی':'EN'}</span></button></form><details className="account-menu"><summary className="round-button" aria-label={data.username||t.login}><Icon kind="user"/></summary><div className="account-dropdown">{data.username?<><strong>{data.username}</strong><a href={data.accountUrl}>{t.logout}</a></>:<><a href={data.accountUrl}>{t.login}</a><a href={data.signupUrl}>{t.signup}</a></>}</div></details><a className="cart-link round-button" href={data.cartUrl} aria-label={`${t.bag}: ${data.cartCount}`}><Icon kind="bag"/><span>{number.format(data.cartCount)}</span></a><button className="round-button mobile-menu" aria-controls="main-navigation" aria-expanded={open} aria-label={open?t.close:t.menu} onClick={()=>setOpen(!open)}><Icon kind={open?'close':'menu'}/></button></div></div></header>;
 }
 export function ProductCard({product}){return <article className="catalog-card group"><a className="product-media" href={product.url}><span>{product.category}</span><ProductImage product={product} loading="lazy"/></a><div className="product-card-copy"><a href={product.url}><h3>{product.name}</h3></a><small>{product.category}</small><div className="product-bottom"><strong dir="ltr">{money.format(Number(product.price))}</strong><form method="post" action={product.addUrl}><input type="hidden" name="csrfmiddlewaretoken" value={data.csrfToken}/><input type="hidden" name="quantity" value="1"/><button className="add-button" aria-label={`${t.add}: ${product.name}`} title={t.add}><Icon kind="bag" size={17}/></button></form></div></div></article>;}

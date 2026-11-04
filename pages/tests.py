@@ -4,6 +4,39 @@ from products.models import Category, Product
 
 
 class LandingTests(TestCase):
+    def test_pages_inherit_one_header_and_footer_with_identical_icons(self):
+        import re
+
+        icons = None
+        for name in ('home', 'storefront', 'contactus', 'account_login', 'cart:cart_detail'):
+            with self.subTest(page=name):
+                response = self.client.get(reverse(name))
+                self.assertTemplateUsed(response, '_base.html')
+                self.assertTemplateUsed(response, 'includes/site_header.html')
+                self.assertTemplateUsed(response, 'includes/site_footer.html')
+                body = response.content.decode()
+                self.assertEqual(body.count('<header class="shared-site-header'), 1)
+                self.assertContains(response, 'class="charsu-footer"', count=1)
+                header = body.split('<header class="shared-site-header', 1)[1].split('</header>', 1)[0]
+                page_icons = re.findall(r'<path d="([^"]+)"', header)
+                self.assertEqual(len(page_icons), 6)
+                if icons is None:
+                    icons = page_icons
+                self.assertEqual(page_icons, icons)
+                self.assertNotIn('class="fa ', header)
+
+    def test_shared_header_preserves_language_return_url_and_landing_theme(self):
+        response = self.client.get(reverse('storefront'), {'q': 'notebook', 'page': 2})
+        self.assertContains(response, 'name="next" value="/shop/?q=notebook&amp;page=2"')
+        response = self.client.get(reverse('home'))
+        self.assertContains(response, 'shared-site-header shared-dark')
+        self.assertContains(response, 'charsu-logo-dark.svg')
+        response = self.client.post(reverse('set_language'), {
+            'language': 'fa', 'next': reverse('contactus'),
+        }, follow=True)
+        self.assertContains(response, '<html lang="fa" dir="rtl">')
+        self.assertContains(response, 'name="language" value="en"')
+
     def test_shared_charsu_identity_on_react_and_legacy_pages(self):
         category = Category.objects.create(name='Books')
         product = Product.objects.create(name='Notebook', category=category, price='12.50')

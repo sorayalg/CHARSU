@@ -1,22 +1,13 @@
+{% extends '_base.html' %}
 {% load static %}
-<!doctype html>
-<html lang="{{ landing_language }}" dir="{% if landing_language == 'fa' %}rtl{% else %}ltr{% endif %}">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171513">
-  <meta name="description" content="{% if landing_language == 'fa' %}تازه‌های فروشگاه CHARSU را ببینید، جزئیات محصولات را بخوانید و خرید کنید.{% else %}Browse new arrivals, view product details and shop at CHARSU.{% endif %}">
-  <title>{% if landing_language == 'fa' %}CHARSU — {% if storefront_page == 'shop' %}فروشگاه{% else %}از سبد خرید تا در خانه{% endif %}{% else %}CHARSU — {% if storefront_page == 'shop' %}Store{% else %}From cart to doorstep{% endif %}{% endif %}</title>
-  <link rel="stylesheet" href="{% static 'fonts/landing-fonts.css' %}">
-  <link rel="stylesheet" href="{% static 'landing/style.css' %}">
-  <link rel="stylesheet" href="{% static 'css/charsu-brand.css' %}">
-  <link rel="icon" type="image/svg+xml" href="{% static 'img/logo/charsu-mark.svg' %}">
-</head>
-<body id="page-top" class="{% if storefront_page == 'shop' %}shop-page{% else %}landing-page{% endif %}">
+{% block title %}{% if landing_language == 'fa' %}CHARSU — {% if storefront_page == 'shop' %}فروشگاه{% else %}از سبد خرید تا در خانه{% endif %}{% else %}CHARSU — {% if storefront_page == 'shop' %}Store{% else %}From cart to doorstep{% endif %}{% endif %}{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="{% static 'landing/style.css' %}">{% endblock %}
+{% block body_class %}{% if storefront_page == 'shop' %}shop-page{% else %}landing-page{% endif %}{% endblock %}
+{% block cart_sidebar %}{% endblock %}
+{% block content %}
   {{ landing_data|json_script:"landing-data" }}
   <div id="landing-root"></div>
-  {% include 'includes/site_footer.html' %}
   <noscript>{% if landing_language == 'fa' %}<p>برای نمایش صفحه جاوااسکریپت را فعال کنید.</p><a href="{% url 'products_list' %}">مشاهدهٔ فروشگاه</a>{% else %}<p>Enable JavaScript to view this page.</p><a href="{% url 'products_list' %}">Browse the store</a>{% endif %}</noscript>
-  <script type="module" src="{% static 'landing/app.js' %}"></script>
-</body>
-</html>
+{% endblock %}
+{% block legacy_scripts %}{% endblock %}
+{% block extra_scripts %}<script type="module" src="{% static 'landing/app.js' %}?v=shared-layout-1"></script>{% endblock %}
