@@ -1,314 +1,46 @@
 {% extends '_base.html' %}
-{% load static %}
-{% load i18n %}
-
-{% block title %}
-    {% translate "Products detail" %}
-{% endblock title %}
-
+{% load static i18n %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/product-detail.css' %}">{% endblock %}
 {% block content %}
-    <!-- Main Wrapper Start -->
-    <div class="wrapper">
-
-        <!-- Breadcrumb area Start -->
-        <div class="breadcrumb-area bg-color ptb--90" data-bg-color="#f6f6f6">
-            <div class="container">
-                <div class="row">
-                    <div class="col-12">
-                        <div class="d-flex justify-content-between align-items-center flex-sm-row flex-column">
-                            <h1 class="page-title">{% translate "details of" %} {{ product.name }}</h1>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- Breadcrumb area End -->
-
-        <!-- Main Content Wrapper Start -->
-        <div class="main-content-wrapper">
-            <div class="page-content-inner ptb--80">
-                <div class="container">
-                    <div class="row no-gutters mb--80">
-
-                        <!-- Product Images -->
-                        <div class="col-12 col-sm-4 product-main-image">
-
-                            {% with main_image=product.images.first %}
-                                {% if main_image %}
-                                    <div class="text-center">
-                                        <img class="m-auto"
-                                             src="{{ main_image.image.url }}"
-                                             style="max-height:400px;"
-                                             alt="{{ product.name }}">
-                                    </div>
-                                {% endif %}
-                            {% endwith %}
-
-                            <!-- Thumbnails -->
-                            <div class="product-thumbnails mt-4 text-center">
-                                {% for image in product.images.all %}
-                                    <img src="{{ image.image.url }}"
-                                         width="80"
-                                         height="80"
-                                         class="mx-1"
-                                         style="object-fit:cover;"
-                                         alt="{{ product.name }}">
-                                {% endfor %}
-                            </div>
-                        </div>
-
-                        <!-- Product Details -->
-                        <div class="col-12 col-sm-8 product-main-details mt-md--50">
-                            <div class="product-summary pl-lg--30 pl-md--0 text-left p-4">
-
-                                <h3 class="product-title mb--20">
-                                    {{ product.name }}
-
-                                </h3>
-
-                                <p class="product-short-description mb--20">
-                                    {{ product.description|truncatechars:200 }}
-                                </p>
-
-                                <div class="my-5 py-5 product-price-wrapper mb--25">
-                                <span class="money text-success">
-                                    {{ product.price }} {% trans "$" %}
-                                </span>
-                                </div>
-
-                                <form method="post" action="{% url 'cart:add_to_cart' product.slug %}">
-                                    {% csrf_token %}
-
-                                    <div class="quantity-wrapper">
-                                        <div class="quantity">
-                                            <input type="number"
-                                                   class="quantity-input"
-                                                   name="quantity"
-                                                   value="1"
-                                                   min="1">
-                                        </div>
-                                    </div>
-
-                                    <button type="submit"
-                                            class="btn btn-small btn-bg-red btn-color-white btn-hover-2">
-                                        {% translate "Add to cart" %}
-                                    </button>
-                                </form>
-
-
-                            </div>
-                            </form>
-
-
-                        </div>
-
-                    </div>
-                </div>
-
-            </div>
-        </div>
+<main class="pd-page" id="main">
+ <div class="pd-shell">
+  <nav class="pd-breadcrumb" aria-label="{% if LANGUAGE_CODE == 'fa' %}مسیر صفحه{% else %}Breadcrumb{% endif %}"><a href="{% url 'storefront' %}">{% if LANGUAGE_CODE == 'fa' %}فروشگاه{% else %}Shop{% endif %}</a><span>/</span><a href="{% url 'storefront' %}?category={{ product.category_id }}">{{ product.category.name }}</a><span>/</span><span aria-current="page">{{ product.name }}</span></nav>
+  <section class="pd-hero" aria-labelledby="product-title">
+   <div class="pd-gallery">
+    <div class="pd-stage">
+     <span class="pd-gallery-label">CHARSU / {{ product.category.name }}</span>
+     {% with image=product.images.first %}{% if image and image.image %}<a class="pd-image-link" id="pd-image-link" href="{{ image.image.url }}"><img id="pd-main-image" src="{{ image.image.url }}" alt="{{ product.name }}" fetchpriority="high"></a>{% else %}<div class="pd-placeholder"><svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="m3 7 9-5 9 5v10l-9 5-9-5V7Zm0 0 9 5 9-5M12 12v10"/></svg><span>{% if LANGUAGE_CODE == 'fa' %}تصویر محصول به‌زودی{% else %}Product image coming soon{% endif %}</span></div>{% endif %}{% endwith %}
     </div>
-
-    <!-- Product Data Tabs -->
-    <div class="row justify-content-center mt--80">
-        <div class="col-12">
-            <div class="product-data-tab tab-style-3">
-
-                <div class="nav nav-tabs product-data-tab__head" id="product-tab" role="tablist"
-                     style="padding: 0 15px;">
-                    <a class="m-0 product-data-tab__link nav-link active"
-                       id="nav-description-tab"
-                       data-toggle="tab"
-                       href="#nav-description"
-                       role="tab"
-                       aria-selected="true">
-                        <span>{% translate "Description" %}</span>
-                    </a>
-                    <a class="m-0 product-data-tab__link nav-link"
-                       id="nav-info-tab"
-                       data-toggle="tab"
-                       href="#nav-info"
-                       role="tab"
-                       aria-selected="false">
-                        <span>{% translate "Attributes" %}</span>
-                    </a>
-                    <a class="m-0 product-data-tab__link nav-link"
-                       id="nav-reviews-tab"
-                       data-toggle="tab"
-                       href="#nav-reviews"
-                       role="tab"
-                       aria-selected="false">
-                        <span>{{ product.comments.count }} {% translate "Reviews" %}</span>
-                    </a>
-                </div>
-
-                <div class="tab-content product-data-tab__content" id="product-tabContent">
-
-                    <!-- Description -->
-                    <div class="tab-pane fade show active"
-                         id="nav-description"
-                         role="tabpanel"
-                         aria-labelledby="nav-description-tab">
-                        <div class="product-description" style="padding: 20px;">
-                            <p>{{ product.description }}</p>
-                        </div>
-                    </div>
-
-                    <!-- Attributes -->
-                    <div class="tab-pane fade"
-                         id="nav-info"
-                         role="tabpanel"
-                         aria-labelledby="nav-info-tab">
-                        <div class="table-content table-responsive">
-                            <table class="table shop_attributes">
-                                <tbody>
-                                <tr>
-                                    <th>{% translate "Weight" %}</th>
-                                    <td>430g</td>
-                                </tr>
-                                <tr>
-                                    <th>{% translate "Size" %}</th>
-                                    <td>XL</td>
-                                </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-
-                    <!-- Reviews -->
-                    <div class="tab-pane fade"
-                         id="nav-reviews"
-                         role="tabpanel"
-                         aria-labelledby="nav-reviews-tab">
-                        <div class="product-reviews ">
-
-                            <h3 class="review__title" style="padding: 20px;">
-                                {{ product.comments.count }} {% translate "Reviews" %}
-                            </h3>
-
-                            <ul class="review__list">
-                                {% for comment in product.comments.all %}
-                                    <li class="review__item">
-                                        <div class="review__container">
-                                            <div class="review__text">
-
-                                                <div class="review__meta">
-                                                    <strong class="review__author">
-                                                        {% if comment.author %}
-                                                            {{ comment.author }}
-                                                        {% elif comment.user %}
-                                                            {{ comment.user }}
-                                                        {% endif %}
-                                                    </strong>
-                                                    <span class="review__dash">-</span>
-                                                    <span class="review__published-date">
-                                                            {{ comment.created_at }}
-                                                        </span>
-                                                </div>
-
-                                                {% if comment.stars %}
-                                                    <div class="product-rating">
-                                                        <div class="m-0 star-rating star-five">
-                                                                <span>
-                                                                    {% translate "Rated" %}
-                                                                    <strong class="rating">{{ comment.stars }}</strong>
-                                                                    {% translate "out of 5" %}
-                                                                </span>
-                                                        </div>
-                                                    </div>
-                                                {% endif %}
-
-                                                <p class="review__description">
-                                                    {{ comment.text }}
-                                                </p>
-
-                                            </div>
-                                        </div>
-                                    </li>
-                                {% empty %}
-                                    <li class="review__item">
-                                        <p class="text-center">{% translate "No reviews yet" %}</p>
-                                    </li>
-                                {% endfor %}
-                            </ul>
-
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-
-            <!-- Review / Comment Form -->
-            <div class="review-form-wrapper">
-                <div class="row">
-                    <div class="border-top py-5 w-100"></div>
-                    <div class="col-lg-8 m-auto">
-                        <span class="reply-title pull-left">{% trans "Please write your comment:" %}</span>
-                        <br>
-                        <form method="post" class="form text-left">
-                            {% csrf_token %}
-                            <div class="form-notes mb--20">
-                                <p class="my-3">
-                                    <span class="required">*</span>
-                                    {% trans "This comment can be seen by others" %}
-                                </p>
-                            </div>
-                            <div class="form__group mb--10">
-                                <label class="form__label d-block" for="review">
-                                    {% trans "Your comment content" %}<span class="required">*</span>
-                                </label>
-                                {{ comment_form.text }}
-                            </div>
-                            <div class="form__group mb--20">
-
-                                <label class="form__label d-block">
-                                    Your rating
-                                </label>
-
-                                {{ comment_form.stars }}
-                            </div>
-                            <div class="form__group">
-                                <div class="form-row">
-                                    <div class="col-12">
-                                        <input type="submit" value="{% trans "Submit" %}" class="btn-submit">
-                                    </div>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </div>
-
-    </div>
-    <!-- Main Content Wrapper End -->
-
-    </div>
-    <!-- Wrapper End -->
-
-    <!-- Search form Popup Start -->
-    <div class="searchform__popup" id="searchForm">
-        <a href="#" class="btn-close"><i class="flaticon flaticon-cross"></i></a>
-        <div class="searchform__body">
-            <p>{% translate "Start typing and press Enter to search" %}</p>
-            <form class="searchform">
-                <input type="text"
-                       name="popup-search"
-                       id="popup-search"
-                       class="searchform__input"
-                       placeholder="{% translate 'Search Entire Store...' %}">
-                <button type="submit" class="searchform__submit">
-                    <i class="flaticon flaticon-magnifying-glass-icon"></i>
-                </button>
-            </form>
-        </div>
-    </div>
-    <!-- Search form Popup End -->
-
-    <!-- Global Overlay Start -->
-    <div class="ShoppingYar-global-overlay"></div>
-    <!-- Global Overlay End -->
-
-{% endblock content %}
+    {% if product.images.count > 1 %}<div class="pd-thumbnails" aria-label="{% if LANGUAGE_CODE == 'fa' %}تصاویر محصول{% else %}Product images{% endif %}">{% for image in product.images.all %}{% if image.image %}<a href="{{ image.image.url }}" class="pd-thumbnail {% if forloop.first %}is-selected{% endif %}" {% if forloop.first %}aria-current="true"{% endif %} aria-label="{% if LANGUAGE_CODE == 'fa' %}تصویر{% else %}Image{% endif %} {{ forloop.counter }}"><img src="{{ image.image.url }}" alt="{{ product.name }} — {{ forloop.counter }}" width="68" height="68" loading="lazy"></a>{% endif %}{% endfor %}</div>{% endif %}
+   </div>
+   <div class="pd-summary">
+    <a class="pd-eyebrow" href="{% url 'storefront' %}?category={{ product.category_id }}">{{ product.category.name }}</a>
+    <h1 id="product-title">{{ product.name }}</h1>
+    <a class="pd-rating" href="#reviews">{% if rating_average %}<span class="pd-star" aria-hidden="true">★</span><strong>{{ rating_average }} / 5</strong><span>·</span>{% endif %}<span>{{ reviews|length }} {% if LANGUAGE_CODE == 'fa' %}نظر{% else %}reviews{% endif %}</span></a>
+    <p class="pd-summary-text">{{ product.description|truncatechars:200 }}</p>
+    <div class="pd-price-row"><strong class="pd-price" dir="ltr">$ {{ product.price }}</strong><span class="pd-availability {% if not product.is_available %}is-unavailable{% endif %}"><i aria-hidden="true"></i>{% if product.is_available %}{% if LANGUAGE_CODE == 'fa' %}قابل سفارش{% else %}Available to order{% endif %}{% else %}{% if LANGUAGE_CODE == 'fa' %}ناموجود{% else %}Currently unavailable{% endif %}{% endif %}</span></div>
+    <form class="pd-purchase" method="post" action="{% url 'cart:add_to_cart' product.slug %}">{% csrf_token %}
+     <label for="pd-quantity">{% if LANGUAGE_CODE == 'fa' %}تعداد{% else %}Quantity{% endif %}</label>
+     <div class="pd-buy-row"><div class="pd-quantity-control"><button type="button" class="pd-quantity-step" data-quantity-step="-1" aria-label="Decrease quantity" hidden disabled>&minus;</button><input id="pd-quantity" class="quantity-input" type="number" name="quantity" min="1" max="20" value="1" inputmode="numeric" required {% if not product.is_available %}disabled{% endif %}><button type="button" class="pd-quantity-step" data-quantity-step="1" aria-label="Increase quantity" hidden disabled>+</button></div><button class="pd-primary" type="submit" {% if not product.is_available %}disabled{% endif %}><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l1 14H4L5 7Zm3 0V5a4 4 0 0 1 8 0v2"/></svg>{% if LANGUAGE_CODE == 'fa' %}افزودن به سبد{% else %}Add to bag{% endif %}<span aria-hidden="true">↗</span></button></div>
+    </form>
+    <div class="pd-help"><span class="pd-help-icon" aria-hidden="true">?</span><div><strong>{% if LANGUAGE_CODE == 'fa' %}دربارهٔ این محصول سؤالی دارید؟{% else %}A question about this product?{% endif %}</strong><a href="{% url 'contactus' %}">{% if LANGUAGE_CODE == 'fa' %}با تیم CHARSU در تماس باشید{% else %}Talk to the CHARSU team{% endif %} ↗</a></div></div>
+    <dl class="pd-meta"><div><dt>{% if LANGUAGE_CODE == 'fa' %}دسته‌بندی{% else %}Category{% endif %}</dt><dd>{{ product.category.name }}</dd></div>{% if product.product_type %}<div><dt>{% if LANGUAGE_CODE == 'fa' %}نوع محصول{% else %}Product type{% endif %}</dt><dd>{{ product.product_type.name }}</dd></div>{% endif %}</dl>
+   </div>
+  </section>
+  <nav class="pd-section-nav" aria-label="{% if LANGUAGE_CODE == 'fa' %}اطلاعات محصول{% else %}Product information{% endif %}"><a href="#description">{% if LANGUAGE_CODE == 'fa' %}دربارهٔ محصول{% else %}Overview{% endif %}</a><a href="#specifications">{% if LANGUAGE_CODE == 'fa' %}مشخصات{% else %}Specifications{% endif %}</a><a href="#reviews">{% if LANGUAGE_CODE == 'fa' %}نظرات{% else %}Reviews{% endif %}<span>{{ reviews|length }}</span></a></nav>
+  <section class="pd-tab-panel pd-overview" id="description"><span class="pd-eyebrow">01 / {% if LANGUAGE_CODE == 'fa' %}جزئیات{% else %}THE DETAILS{% endif %}</span><h2>{% if LANGUAGE_CODE == 'fa' %}بیشتر بشناسید.{% else %}A closer look.{% endif %}</h2><div class="pd-description">{{ product.description|linebreaks }}</div></section>
+   <section class="pd-tab-panel pd-specifications" id="specifications"><h2>{% if LANGUAGE_CODE == 'fa' %}مشخصات محصول{% else %}At a glance{% endif %}</h2><dl><div><dt>{% if LANGUAGE_CODE == 'fa' %}دسته‌بندی{% else %}Category{% endif %}</dt><dd>{{ product.category.name }}</dd></div>{% for item in attributes %}<div><dt>{{ item.attribute.name }}</dt><dd>{{ item.value }}</dd></div>{% endfor %}{% if product.product_type %}<div><dt>{% if LANGUAGE_CODE == 'fa' %}نوع{% else %}Type{% endif %}</dt><dd>{{ product.product_type.name }}</dd></div>{% endif %}</dl></section>
+  <section id="reviews" class="pd-tab-panel pd-reviews"><div class="pd-reviews-list">
+   <div class="pd-reviews-heading">
+    <div><h2>{% if LANGUAGE_CODE == 'fa' %}نظرات کاربران{% else %}Customer reviews{% endif %}</h2><span class="pd-review-count">{{ reviews|length }} {% if LANGUAGE_CODE == 'fa' %}نظر{% elif reviews|length == 1 %}review{% else %}reviews{% endif %}</span></div>
+    {% if rating_average %}<div class="pd-rating-summary" aria-label="{% if LANGUAGE_CODE == 'fa' %}میانگین امتیاز{% else %}Average rating{% endif %}"><span class="pd-rating-value"><span aria-hidden="true">★</span><strong>{{ rating_average }}</strong><small>/ 5</small></span><span class="pd-rating-caption">{% if LANGUAGE_CODE == 'fa' %}امتیاز کاربران{% else %}Overall rating{% endif %}</span></div>{% endif %}
+   </div>
+   {% for review in reviews %}<article class="pd-review"><div class="pd-review-top"><span class="pd-avatar" aria-hidden="true">{{ review.author.username|slice:':1'|upper }}</span><div><strong>{{ review.author.username }}</strong><time datetime="{{ review.created_at|date:'c' }}">{{ review.created_at|date:'Y/m/d' }}</time></div><span class="pd-review-score"><span aria-hidden="true">★</span> {{ review.stars }} / 5</span></div><p>{{ review.text|linebreaksbr }}</p></article>{% empty %}<div class="pd-empty"><span aria-hidden="true">✦</span><h3>{% if LANGUAGE_CODE == 'fa' %}اولین نظر را شما بنویسید.{% else %}Be the first to share.{% endif %}</h3><p>{% if LANGUAGE_CODE == 'fa' %}تجربهٔ شما می‌تواند به انتخاب دیگران کمک کند.{% else %}Your experience can help someone find their next favorite.{% endif %}</p></div>{% endfor %}</div>
+   <div class="pd-review-form"><h2>{% if LANGUAGE_CODE == 'fa' %}نظر شما چیست؟{% else %}Share your thoughts.{% endif %}</h2>{% if user.is_authenticated %}<p class="pd-muted">{% if LANGUAGE_CODE == 'fa' %}نظر شما به‌صورت عمومی نمایش داده می‌شود.{% else %}Your review will be visible to other visitors.{% endif %}</p><form method="post" action="{{ product.get_absolute_url }}#reviews">{% csrf_token %}{{ comment_form.non_field_errors }}<label for="{{ comment_form.text.id_for_label }}">{% if LANGUAGE_CODE == 'fa' %}نظر شما{% else %}Your review{% endif %}</label>{{ comment_form.text }}{{ comment_form.text.errors }}<label for="{{ comment_form.stars.id_for_label }}">{% if LANGUAGE_CODE == 'fa' %}امتیاز شما{% else %}Your rating{% endif %}</label>{{ comment_form.stars }}{{ comment_form.stars.errors }}<button class="pd-primary" type="submit">{% if LANGUAGE_CODE == 'fa' %}ثبت نظر{% else %}Post review{% endif %}<span aria-hidden="true">↗</span></button></form>{% else %}<p class="pd-muted">{% if LANGUAGE_CODE == 'fa' %}برای نوشتن نظر، وارد حساب خود شوید.{% else %}Sign in to leave a review and share your experience.{% endif %}</p><a class="pd-primary" href="{% url 'account_login' %}?next={{ product.get_absolute_url|urlencode }}%23reviews">{% if LANGUAGE_CODE == 'fa' %}ورود برای ثبت نظر{% else %}Sign in to review{% endif %}<span aria-hidden="true">↗</span></a>{% endif %}</div>
+  </section>
+  {% if related_products %}<section class="pd-related"><div class="pd-related-heading"><div><span class="pd-eyebrow">{% if LANGUAGE_CODE == 'fa' %}انتخاب‌های بیشتر{% else %}KEEP EXPLORING{% endif %}</span><h2>{% if LANGUAGE_CODE == 'fa' %}از همین دسته‌بندی{% else %}More in this collection.{% endif %}</h2></div><a href="{% url 'storefront' %}?category={{ product.category_id }}">{% if LANGUAGE_CODE == 'fa' %}مشاهدهٔ همه{% else %}View all{% endif %} ↗</a></div><div class="pd-related-grid">{% for item in related_products %}<a class="pd-related-card" href="{{ item.get_absolute_url }}"><div class="pd-related-image">{% with image=item.images.first %}{% if image and image.image %}<img src="{{ image.image.url }}" alt="{{ item.name }}" loading="lazy">{% else %}<span aria-hidden="true">◇</span>{% endif %}{% endwith %}</div><small>{{ item.category.name }}</small><h3>{{ item.name }}</h3><strong dir="ltr">$ {{ item.price }}</strong></a>{% endfor %}</div></section>{% endif %}
+ </div>
+</main>
+{% endblock %}
+{% block extra_scripts %}<script src="{% static 'js/product-detail.js' %}" defer></script>{% endblock %}

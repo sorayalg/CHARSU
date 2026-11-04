@@ -10,11 +10,19 @@ class ProductDetailView(DetailView):
     template_name = 'products/product_detail.html'
     context_object_name = 'product'
     slug_field = 'slug'
+    queryset = Product.objects.select_related('category', 'product_type').prefetch_related('images')
 
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context['comment_form'] = CommentForm()
+        context.setdefault('comment_form', CommentForm())
+        reviews = list(self.object.comments.filter(active=True).select_related('author').order_by('-created_at'))
+        context['reviews'] = reviews
+        context['rating_average'] = round(sum(int(review.stars) for review in reviews) / len(reviews), 1) if reviews else None
+        context['attributes'] = self.object.attributevalue_set.select_related('attribute').all()
+        context['related_products'] = Product.objects.filter(
+            category=self.object.category, is_available=True,
+        ).exclude(pk=self.object.pk).prefetch_related('images').order_by('-created_at')[:4]
         return context
 
 
