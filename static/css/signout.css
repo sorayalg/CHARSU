@@ -1,0 +1,35 @@
+.signout-page { padding:30px 0 70px; background:#fff; color:#18191d; font-family:Manrope,IRANSansX,sans-serif; text-align:start; }
+[dir=rtl] .signout-page { font-family:IRANSansX,Manrope,sans-serif; }
+.signout-page * { box-sizing:border-box; }
+.signout-shell { width:min(1280px,calc(100% - 96px)); margin-inline:auto; }
+.signout-breadcrumb { display:flex; align-items:center; gap:14px; font-size:11px; color:#777783; margin-bottom:38px; }
+.signout-page a { text-decoration:none; }
+.signout-breadcrumb a { color:#777783; }
+.signout-breadcrumb [aria-current] { color:#18191d; }
+.signout-card { max-width:820px; margin:0 auto; display:grid; grid-template-columns:.75fr 1.25fr; border:1px solid #eaeaf0; border-radius:24px; overflow:hidden; }
+.signout-art { position:relative; isolation:isolate; overflow:hidden; min-height:385px; display:grid; place-items:center; background:radial-gradient(ellipse at 50% 40%,#a5653735,transparent 65%),#14141b; color:#ffbe85; }
+.signout-orbit { position:absolute; width:220px; height:220px; border:1px solid #ffba7d15; border-radius:50%; box-shadow:0 0 0 38px #ffba7d03,0 0 0 75px #ffba7d02; }
+.signout-icon { display:grid; place-items:center; width:100px; height:100px; border:1px solid #ffc18a30; border-radius:25px; background:linear-gradient(145deg,#3b2b25,#211b20); transform:rotate(-8deg); box-shadow:0 20px 40px #0003; }
+.signout-icon svg { transform:rotate(8deg); }
+.signout-mark { position:absolute; bottom:8px; inset-inline-end:-8px; font:150px/1 Manrope,sans-serif; letter-spacing:-20px; color:#ffffff03; }
+.signout-caption { position:absolute; bottom:30px; font-size:8px; letter-spacing:1.6px; color:#b08c71; direction:ltr; }
+.signout-content { padding:48px 38px 32px; }
+.signout-eyebrow { font-size:9px; letter-spacing:1.6px; color:#a56537; font-weight:600; }
+.signout-page h1 { font-family:inherit; font-size:36px; line-height:1.4; letter-spacing:-1.5px; font-weight:500; text-transform:none; margin:22px 0 12px; }
+.signout-content>p { color:#777783; font-size:12px; line-height:1.9; margin:0 0 30px; max-width:330px; }
+.signout-actions { display:flex; align-items:center; gap:12px; }
+.signout-actions button,.signout-actions>a { display:flex; align-items:center; justify-content:center; gap:25px; min-height:48px; padding:12px 18px; border-radius:10px; font:inherit; font-size:11px; font-weight:600; }
+.signout-actions button { background:linear-gradient(165deg,#ffcd9f,#ffad68 55%,#f99445); color:#2c2119; border:1px solid transparent; cursor:pointer; }
+.signout-actions button:hover { background:#ffc18a; }
+.signout-actions button span { font-size:18px; line-height:1; }
+.signout-actions>a { color:#555560; border:1px solid #eaeaf0; background:#fff; }
+.signout-actions>a:hover { background:#f7f7f9; }
+.signout-note { display:flex; align-items:center; gap:10px; border-top:1px solid #eaeaf0; margin-top:30px; padding-top:20px; color:#8a8690; font-size:10px; }
+.signout-note span { color:#ad673a; font-size:16px; }
+.signout-errors { color:#963e2d; padding:12px; background:#fff5f1; border-radius:10px; margin-bottom:15px; font-size:12px; }
+.signout-page :is(a,button):focus-visible { outline:2px solid #e9a06a; outline-offset:4px; }
+[dir=rtl] .signout-page :is(h1,.signout-eyebrow) { letter-spacing:0; }
+[dir=rtl] .signout-page h1 { font-size:32px; line-height:1.7; }
+@media(max-width:900px) { .signout-shell { width:calc(100% - 48px); } .signout-content { padding:36px 28px; } }
+@media(max-width:600px) { .signout-card { grid-template-columns:1fr; max-width:420px; } .signout-art { min-height:180px; } .signout-caption { bottom:15px; } .signout-icon { width:75px; height:75px; border-radius:20px; } .signout-orbit { width:140px; height:140px; } .signout-mark { font-size:100px; } .signout-content { padding:30px 24px; } .signout-page { padding-bottom:36px; } .signout-actions>* { flex:1; } }
+@media(max-width:380px) { .signout-shell { width:calc(100% - 32px); } .signout-actions { flex-direction:column; align-items:stretch; } }

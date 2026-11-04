@@ -1,148 +1,26 @@
 {% extends '_base.html' %}
-{% load static %}
-{% load i18n %}
-
-{% block title %}
-    {% translate "Log out" %}
-{% endblock title %}
-
+{% load static i18n %}
+{% block title %}{% if LANGUAGE_CODE == 'fa' %}خروج از حساب{% else %}Sign out{% endif %}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/signout.css' %}">{% endblock %}
 {% block content %}
-
-    <style>
-
-        .logout-page-modern {
-            --clr-bg: #FFF8F8;
-            --clr-card: #FFFFFF;
-            --clr-ink: #22262B;
-            --clr-muted: #6B6F76;
-
-            /* Red Theme */
-            --clr-accent: #DC2626;
-            --clr-accent-soft: #FEE2E2;
-
-            --radius-lg: 22px;
-            --radius-md: 14px;
-            --shadow-soft: 0 14px 34px rgba(34, 38, 43, 0.08);
-        }
-
-        .logout-page-modern .page-content-inner {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 60vh;
-        }
-
-        .logout-box {
-            background: var(--clr-card);
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-soft);
-            padding: 50px;
-            max-width: 460px;
-            width: 100%;
-            text-align: center;
-        }
-
-        .logout-box__icon {
-            width: 64px;
-            height: 64px;
-            margin: 0 auto 24px;
-            border-radius: 50%;
-            background: var(--clr-accent-soft);
-            color: var(--clr-accent);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 26px;
-        }
-
-        .logout-box h1 {
-            font-size: 24px;
-            font-weight: 800;
-            color: var(--clr-ink);
-            margin-bottom: 12px;
-        }
-
-        .logout-box p {
-            color: var(--clr-muted);
-            font-size: 15px;
-            line-height: 1.8;
-            margin-bottom: 30px;
-        }
-
-        .logout-box .btn-group-modern {
-            display: flex;
-            gap: 14px;
-            justify-content: center;
-        }
-
-        .logout-page-modern .btn-submit {
-            background: var(--clr-accent);
-            color: #fff;
-            border: none;
-            border-radius: var(--radius-md);
-            padding: 13px 34px;
-            font-weight: 600;
-            transition: transform .15s, box-shadow .15s;
-        }
-
-        .logout-page-modern .btn-submit:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(220, 38, 38, .35);
-            color: #fff;
-        }
-
-        .logout-page-modern .btn-cancel {
-            background: var(--clr-bg);
-            color: var(--clr-ink);
-            border: 1px solid #ECE8E1;
-            border-radius: var(--radius-md);
-            padding: 13px 34px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: background .2s, border-color .2s;
-        }
-
-        .logout-page-modern .btn-cancel:hover {
-            background: #F1ECEC;
-            color: var(--clr-ink);
-        }
-
-        @media (max-width: 480px) {
-            .logout-box {
-                padding: 36px 24px;
-            }
-
-            .logout-box .btn-group-modern {
-                flex-direction: column;
-            }
-        }
-
-    </style>
-
-    <!-- Main Content Wrapper Start -->
-    <div id="content" class="main-content-wrapper logout-page-modern">
-        <div class="page-content-inner pt--20">
-            <div class="container">
-
-                <div class="logout-box">
-                    <div class="logout-box__icon">
-                        <i class="fa fa-sign-out"></i>
-                    </div>
-
-                    <h1>{% trans "Log out" %}</h1>
-                    <p>{% trans "Are you sure you want to log out?" %}</p>
-
-                    <form method="post" action="{% url 'account_logout' %}">
-                        {% csrf_token %}
-                        <div class="btn-group-modern">
-                            <a href="{% url 'storefront' %}" class="btn-cancel">{% trans "Cancel" %}</a>
-                            <button type="submit" class="btn-submit">{% trans "Log out" %}</button>
-                        </div>
-                    </form>
-                </div>
-
-            </div>
-        </div>
-    </div>
-    <!-- Main Content Wrapper End -->
-{% endblock content %}
+<main class="signout-page" id="main">
+  <div class="signout-shell">
+    <nav class="signout-breadcrumb" aria-label="{% if LANGUAGE_CODE == 'fa' %}مسیر صفحه{% else %}Breadcrumb{% endif %}"><a href="{% url 'home' %}">{% if LANGUAGE_CODE == 'fa' %}خانه{% else %}Home{% endif %}</a><span aria-hidden="true">/</span><span aria-current="page">{% if LANGUAGE_CODE == 'fa' %}خروج از حساب{% else %}Sign out{% endif %}</span></nav>
+    <section class="signout-card" aria-labelledby="signout-title">
+      <div class="signout-art" aria-hidden="true"><span class="signout-orbit"></span><span class="signout-mark">C↗</span><div class="signout-icon"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H4V3h5M13 7l5 5-5 5M8 12h13"/></svg></div><span class="signout-caption">CHARSU / SEE YOU SOON</span></div>
+      <div class="signout-content">
+        <span class="signout-eyebrow">CHARSU / {% if LANGUAGE_CODE == 'fa' %}حساب شما{% else %}YOUR ACCOUNT{% endif %}</span>
+        <h1 id="signout-title">{% if LANGUAGE_CODE == 'fa' %}فعلاً خداحافظ؟{% else %}Heading out?{% endif %}</h1>
+        <p>{% if LANGUAGE_CODE == 'fa' %}می‌خواهید از حساب خود خارج شوید؟ هر وقت آماده بودید، دوباره به CHARSU برگردید.{% else %}Ready to sign out of your account? Your next favorite will be here when you’re back.{% endif %}</p>
+        <form method="post" action="{% url 'account_logout' %}">
+          {% csrf_token %}
+          {% if redirect_field_value %}<input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}">{% endif %}
+          {% if form.errors %}<div class="signout-errors" role="alert">{{ form.errors }}</div>{% endif %}
+          <div class="signout-actions"><button type="submit">{% if LANGUAGE_CODE == 'fa' %}خروج از حساب{% else %}Sign out{% endif %}<span aria-hidden="true">↗</span></button><a href="{% url 'storefront' %}">{% if LANGUAGE_CODE == 'fa' %}ادامهٔ خرید{% else %}Keep exploring{% endif %}</a></div>
+        </form>
+        <div class="signout-note"><span aria-hidden="true">↗</span>{% if LANGUAGE_CODE == 'fa' %}تا انتخاب بعدی، همراه شماییم.{% else %}Until your next good find.{% endif %}</div>
+      </div>
+    </section>
+  </div>
+</main>
+{% endblock %}

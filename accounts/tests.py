@@ -36,3 +36,36 @@ class LoginPageTests(TestCase):
         })
         self.assertRedirects(response, '/cart/', fetch_redirect_response=False)
         self.assertEqual(self.client.session['_auth_user_id'], str(self.user.pk))
+
+
+class SignoutPageTests(TestCase):
+    def setUp(self):
+        self.user = get_user_model().objects.create_user(username='signout-shopper')
+        self.client.force_login(self.user)
+
+    def test_signout_uses_new_url_and_get_keeps_session(self):
+        self.assertEqual(reverse('account_logout'), '/accounts/signout/')
+        response = self.client.get(reverse('account_logout'))
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, '_base.html')
+        self.assertContains(response, 'Sign out')
+        self.assertNotContains(response, 'Log out')
+        self.assertContains(response, 'action="/accounts/signout/"')
+        self.assertIn('_auth_user_id', self.client.session)
+
+    def test_signout_requires_csrf_and_post_ends_session(self):
+        from django.test import Client
+        client = Client(enforce_csrf_checks=True)
+        client.force_login(self.user)
+        self.assertEqual(client.post(reverse('account_logout')).status_code, 403)
+        response = self.client.post(reverse('account_logout'))
+        self.assertRedirects(response, reverse('storefront'), fetch_redirect_response=False)
+        self.assertNotIn('_auth_user_id', self.client.session)
+
+    def test_old_url_preserves_method_and_destination(self):
+        response = self.client.get('/accounts/logout/?next=/shop/')
+        self.assertEqual(response.status_code, 307)
+        self.assertEqual(response.url, '/accounts/signout/?next=/shop/')
+        response = self.client.post('/accounts/logout/', follow=True)
+        self.assertEqual(response.status_code, 200)
+        self.assertNotIn('_auth_user_id', self.client.session)
