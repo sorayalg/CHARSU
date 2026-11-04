@@ -1,7 +1,9 @@
 from django.urls import path
 from . import views
 
-urlpatterns = [
+urlpatterns = ([
     path('', views.home, name='home'),
-    path('contactus/', views.contactus, name='contactus'),
-]
+    path('shop/', views.storefront, name='storefront'),
+    path('contactus/',views.contactus, name='contactus' ),
+
+])

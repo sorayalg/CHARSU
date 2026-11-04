@@ -1,10 +1,12 @@
 import React, { useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
-import { t, Header } from './shared';
+import { data, t, Header } from './shared';
 import Journey from './Journey';
+import Shop from './Shop';
 import './style.css';
 function App(){
-  useEffect(()=>{document.title=`Store / ${t.journey}`},[]);
-  return <><a className="skip-link" href="#main">{t.skip}</a><Header dark/><Journey/></>;
+ const shop=data.page==='shop';
+ useEffect(()=>{document.title=`Store / ${shop?t.shop:t.journey}`},[shop]);
+ return <><a className="skip-link" href="#main">{t.skip}</a><Header dark={!shop}/>{shop?<Shop/>:<Journey/>}</>;
 }
 createRoot(document.getElementById('landing-root')).render(<App/>);
