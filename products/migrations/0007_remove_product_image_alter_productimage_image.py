@@ -10,10 +10,6 @@ class Migration(migrations.Migration):
     ]
 
     operations = [
-        migrations.RemoveField(
-            model_name='product',
-            name='image',
-        ),
         migrations.AlterField(
             model_name='productimage',
             name='image',

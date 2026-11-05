@@ -1,0 +1,13 @@
+{% load static %}
+<details class="shared-language-menu shared-header-menu">
+ <summary aria-label="{% if LANGUAGE_CODE == 'fa' %}انتخاب زبان: فارسی{% else %}Choose language: English{% endif %}">
+  <img class="shared-language-flag" src="{% if LANGUAGE_CODE == 'fa' %}{% static 'img/flags/fa.svg' %}{% else %}{% static 'img/flags/en.svg' %}{% endif %}" alt="" width="14" height="14">
+  <span>{% if LANGUAGE_CODE == 'fa' %}FA{% else %}EN{% endif %}</span>
+  <svg class="shared-language-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="7 10 12 15 17 10"/></svg>
+ </summary>
+ <form class="shared-language-options shared-header-popover" action="{% url 'set_language' %}" method="post">
+  {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+  <button name="language" value="en" lang="en" {% if LANGUAGE_CODE != 'fa' %}class="is-selected" aria-current="true"{% endif %}><img src="{% static 'img/flags/en.svg' %}" alt="" width="14" height="14">English<span aria-hidden="true">{% if LANGUAGE_CODE != 'fa' %}✓{% endif %}</span></button>
+  <button name="language" value="fa" lang="fa" {% if LANGUAGE_CODE == 'fa' %}class="is-selected" aria-current="true"{% endif %}><img src="{% static 'img/flags/fa.svg' %}" alt="" width="14" height="14">فارسی<span aria-hidden="true">{% if LANGUAGE_CODE == 'fa' %}✓{% endif %}</span></button>
+ </form>
+</details>

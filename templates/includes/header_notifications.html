@@ -1,0 +1,10 @@
+<details class="shared-header-notifications shared-header-menu">
+ <summary class="shared-header-circle" aria-label="{% if LANGUAGE_CODE == 'fa' %}اعلان‌ها{% else %}Notifications{% endif %}">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4M12 2V1"/></svg>
+  {% if messages %}<span class="shared-unread-dot" aria-hidden="true"></span><span class="shared-visually-hidden">{% if LANGUAGE_CODE == 'fa' %}اعلان جدید{% else %}New notifications{% endif %}</span>{% endif %}
+ </summary>
+ <div class="shared-notification-list shared-header-popover">
+  <strong>{% if LANGUAGE_CODE == 'fa' %}اعلان‌ها{% else %}Notifications{% endif %}</strong>
+  {% for message in messages %}<p class="shared-notification-item">{{ message }}</p>{% empty %}<p class="shared-notification-empty">{% if LANGUAGE_CODE == 'fa' %}اعلان جدیدی ندارید.{% else %}You're all caught up.{% endif %}</p>{% endfor %}
+ </div>
+</details>

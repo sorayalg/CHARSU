@@ -1,13 +1,39 @@
-import React, { useState } from 'react';
-import {data,t,Icon,ProductCard,ProductImage,shopLink,number} from './shared';
-export default function Shop(){
- const [query,setQuery]=useState(data.query||'');
- const featured=data.products[0];
- return <main id="main" className="shop-layout shell"><aside className="category-sidebar" aria-label={t.categoryLabel}><div className="sidebar-title">{t.shop}</div><a className={!data.selectedCategory?'category-link active':'category-link'} href={shopLink({category:'',page:1})}><Icon kind="grid" size={17}/><span>{t.all}</span></a>{data.categories.map((category,index)=><a key={category.id} className={String(category.id)===data.selectedCategory?'category-link active':'category-link'} href={shopLink({category:category.id,page:1})}><Icon kind={['shop','bag','home','spark','box'][index%5]} size={17}/><span>{category.name}</span><Icon kind="chevron" size={13}/></a>)}<a className="sidebar-journey" href={data.homeUrl}><Icon kind="spark" size={25}/><strong>CHARSU Studio</strong><span>{t.back}</span><Icon kind="diagonal" size={16}/></a></aside>
- <div className="shop-content"><section className="search-banner"><div className="search-banner-copy"><span className="eyebrow">{t.catalog}</span><h1>{t.find}<br/><span>{t.pick}</span></h1><p>{t.searchHelp}</p></div><div className="search-art" aria-hidden="true"><div className="search-orbit"/><span className="showcase-bag"><Icon kind="bag" size={65}/></span><span className="showcase-box"><Icon kind="box" size={42}/></span><span className="showcase-spark"><Icon kind="spark" size={28}/></span></div>
- <form className="shop-search" action={data.shopUrl} method="get"><Icon kind="search"/><input type="search" name="q" value={query} onChange={e=>setQuery(e.target.value)} placeholder={t.search} aria-label={t.search}/><select name="category" aria-label={t.categories} defaultValue={data.selectedCategory||''}><option value="">{t.all}</option>{data.categories.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select><input type="hidden" name="sort" value={data.sort}/><button className="primary-button" type="submit">{t.search}<Icon kind="arrow" size={16}/></button></form></section>
- <div className="shop-columns"><div className="catalog-main"><section className="catalog-section" id="catalog"><div className="catalog-heading"><div><span className="eyebrow">{t.latest}</span><h2>{t.recommendations}</h2></div><form action={data.shopUrl} method="get" className="sort-form"><input type="hidden" name="q" value={data.query}/><input type="hidden" name="category" value={data.selectedCategory}/><select name="sort" aria-label={t.sort} defaultValue={data.sort} onChange={e=>e.currentTarget.form.requestSubmit()}><option value="latest">{t.newest}</option><option value="price">{t.low}</option><option value="-price">{t.high}</option></select></form></div><div className="catalog-tabs"><a className={!data.selectedCategory?'selected':''} href={shopLink({category:'',page:1})}>{t.all}</a>{data.categories.slice(0,5).map(c=><a key={c.id} className={String(c.id)===data.selectedCategory?'selected':''} href={shopLink({category:c.id,page:1})}>{c.name}</a>)}<span>{number.format(data.totalProducts)} {t.results}</span></div>
- {data.products.length>0?<div className="catalog-grid">{data.products.map(product=><ProductCard key={product.id} product={product}/>)}</div>:<div className="empty-state"><Icon kind="search" size={32}/><h3>{t.empty}</h3><p>{t.emptyHelp}</p><a className="primary-button" href={data.shopUrl}>{t.reset}</a></div>}
- {data.pagination.pages>1&&<nav className="pagination" aria-label={t.page}>{data.pagination.hasPrevious&&<a href={shopLink({page:data.pagination.current-1})}><Icon kind="back" size={16}/>{t.previous}</a>}<span>{t.page} {number.format(data.pagination.current)} / {number.format(data.pagination.pages)}</span>{data.pagination.hasNext&&<a href={shopLink({page:data.pagination.current+1})}>{t.next}<Icon kind="arrow" size={16}/></a>}</nav>}</section></div>
- <aside className="shop-rail"><div className="quick-links"><span className="eyebrow">{t.shortcuts}</span><a href={data.accountUrl}><Icon kind="user" size={16}/>{data.username||t.login}<Icon kind="diagonal" size={14}/></a><a href={data.cartUrl}><Icon kind="bag" size={16}/>{t.bag}<span>{number.format(data.cartCount)}</span></a><a href={data.contactUrl}><Icon kind="contact" size={16}/>{t.contact}<Icon kind="diagonal" size={14}/></a></div><a className="bag-promo" href={data.cartUrl}><span className="eyebrow">CHARSU / SHOP</span><h3>{t.bag}</h3><p>{t.bagCaption}</p><div className="promo-bag"><Icon kind="bag" size={62}/></div><span className="rail-button">{t.bagLink}<Icon kind="arrow" size={15}/></span></a>{featured&&<a className="spotlight" href={featured.url}><span className="eyebrow">{t.featured}</span><ProductImage product={featured} loading="lazy"/><h3>{featured.name}</h3><span>{t.productDetails}<Icon kind="diagonal" size={15}/></span></a>}</aside></div></div></main>;
+import React from 'react';
+import {data,t,lang,Icon,ProductCard,shopLink,number} from './shared';
+import Filters, {FilterFields} from './Filters';
+
+export default function Shop() {
+ const labels = lang === 'fa'
+  ? {products:'محصولات', newest:'جدیدترین', ratings:'امتیاز', low:'ارزان‌ترین', high:'گران‌ترین'}
+  : {products:'Products', newest:'Newest', ratings:'Ratings', low:'Price ↑', high:'Price ↓'};
+ return <main id="main" className="shop-layout shell shop-streamlined shop-dashboard">
+  <nav className="shop-icon-rail" aria-label={t.menu}>
+   <a href={data.homeUrl} title={t.home} aria-label={t.home}><Icon kind="home"/></a>
+   <a href={data.shopUrl} className="active" title={t.shop} aria-label={t.shop} aria-current="page"><Icon kind="shop"/></a>
+   <a href="#shop-filters" title={t.categories} aria-label={t.categories}><Icon kind="grid"/></a>
+   <a href={data.cartUrl} title={t.bag} aria-label={t.bag}><Icon kind="bag"/></a>
+   <a href={data.contactUrl} title={t.contact} aria-label={t.contact}><Icon kind="contact"/></a>
+  </nav>
+  <Filters/>
+  <div className="shop-content">
+   <section className="catalog-section" id="catalog" aria-label={t.recommendations}>
+    <div className="catalog-heading shop-results-toolbar">
+     <div><h1 id="shop-title">{labels.products}</h1><span className="shop-result-count" aria-live="polite">{number.format(data.totalProducts)} {t.results}</span></div>
+     <form action={data.shopUrl} method="get" className="sort-form catalog-sort">
+      <input type="hidden" name="q" value={data.query}/><FilterFields/>
+      <label htmlFor="catalog-sort">{t.sort}{lang==='en'?':':''}</label>
+      <span className="catalog-sort-control">
+       <span className="catalog-sort-star" aria-hidden="true">★</span>
+       <select id="catalog-sort" name="sort" defaultValue={data.sort} onChange={e => e.currentTarget.form.requestSubmit()}>
+        <option value="latest">{labels.newest}</option><option value="rating">{labels.ratings}</option><option value="price">{labels.low}</option><option value="-price">{labels.high}</option>
+       </select>
+       <Icon kind="chevron" size={11}/>
+      </span>
+     </form>
+    </div>
+    {data.products.length > 0 ? <div className="catalog-grid">{data.products.map(product => <ProductCard key={product.id} product={product}/>)}</div> : <div className="empty-state"><Icon kind="search" size={32}/><h3>{t.empty}</h3><p>{t.emptyHelp}</p><a className="primary-button" href={data.shopUrl}>{t.reset}</a></div>}
+    {data.pagination.pages > 1 && <nav className="pagination" aria-label={t.page}>{data.pagination.hasPrevious && <a href={shopLink({page:data.pagination.current-1})}><Icon kind="back" size={16}/>{t.previous}</a>}<span>{t.page} {number.format(data.pagination.current)} / {number.format(data.pagination.pages)}</span>{data.pagination.hasNext && <a href={shopLink({page:data.pagination.current+1})}>{t.next}<Icon kind="arrow" size={16}/></a>}</nav>}
+   </section>
+  </div>
+ </main>;
 }

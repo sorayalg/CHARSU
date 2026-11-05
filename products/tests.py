@@ -11,7 +11,7 @@ class ProductViewsTest(TestCase):
         self.category = Category.objects.create(
             name="Electronics"
         )
-        self.product = Product.objects.create(
+        self.product = Product.objects.create(stock=20,
             name="Laptop",
             description="Gaming Laptop",
             price=1500,
@@ -63,10 +63,10 @@ class ProductViewsTest(TestCase):
         self.assertContains(response, '/accounts/signin/?next=')
 
     def test_related_products_exclude_other_categories_and_unavailable_items(self):
-        related = Product.objects.create(name='Mouse', price='20', category=self.category)
-        Product.objects.create(name='Hidden', price='20', category=self.category, is_available=False)
+        related = Product.objects.create(stock=20, name='Mouse', price='20', category=self.category)
+        Product.objects.create(stock=20, name='Hidden', price='20', category=self.category, is_available=False)
         other = Category.objects.create(name='Books')
-        Product.objects.create(name='Book', price='10', category=other)
+        Product.objects.create(stock=20, name='Book', price='10', category=other)
         response = self.client.get(self.product.get_absolute_url())
         self.assertEqual(list(response.context['related_products']), [related])
 

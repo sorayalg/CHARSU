@@ -30,8 +30,8 @@ export function ProductImage({product,...props}){
 }
 export function shopLink(changes={}){
   const params=new URLSearchParams();
-  const state={q:data.query||'', category:data.selectedCategory||'', sort:data.sort||'latest',...changes};
-  for(const [key,value]of Object.entries(state))if(value!==''&&value!=null)params.set(key,String(value));
+  const state={q:data.query||'', ...(data.filters || {category:data.selectedCategory||''}), sort:data.sort||'latest',...changes};
+  for(const [key,value]of Object.entries(state))for(const item of Array.isArray(value)?value:[value])if(item!==''&&item!=null)params.append(key,String(item));
   return `${data.shopUrl}?${params}`;
 }
-export function ProductCard({product}){return <article className="catalog-card group"><a className="product-media" href={product.url}><span>{product.category}</span><ProductImage product={product} loading="lazy"/></a><div className="product-card-copy"><a href={product.url}><h3>{product.name}</h3></a><small>{product.category}</small><div className="product-bottom"><strong dir="ltr">{money.format(Number(product.price))}</strong><form method="post" action={product.addUrl}><input type="hidden" name="csrfmiddlewaretoken" value={data.csrfToken}/><input type="hidden" name="quantity" value="1"/><button className="add-button" aria-label={`${t.add}: ${product.name}`} title={t.add}><Icon kind="bag" size={17}/></button></form></div></div></article>;}
+export function ProductCard({product}){return <article className="catalog-card group"><a className="product-media" href={product.url}><span>{product.category}</span><ProductImage product={product} loading="lazy"/></a><div className="product-card-copy"><a href={product.url}><h3>{product.name}</h3></a><small>{product.category}</small><div className="product-bottom"><strong dir="ltr">{money.format(Number(product.price))}</strong><form method="post" action={product.addUrl}><input type="hidden" name="csrfmiddlewaretoken" value={data.csrfToken}/><input type="hidden" name="quantity" value="1"/><button type="submit" className="add-button" aria-label={`${t.add}: ${product.name}`} title={t.add}><Icon kind="bag" size={17}/><span className="product-add-label">{t.add}</span></button></form></div></div></article>;}

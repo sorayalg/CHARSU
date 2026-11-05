@@ -39,7 +39,7 @@ class LandingTests(TestCase):
 
     def test_shared_charsu_identity_on_react_and_legacy_pages(self):
         category = Category.objects.create(name='Books')
-        product = Product.objects.create(name='Notebook', category=category, price='12.50')
+        product = Product.objects.create(stock=20, name='Notebook', category=category, price='12.50')
         urls = [reverse(name) for name in (
             'home', 'storefront', 'contactus',
             'account_login', 'account_signup', 'account_reset_password', 'cart:cart_detail',
@@ -65,9 +65,9 @@ class LandingTests(TestCase):
         parent = Category.objects.create(name='Accessories')
         child = Category.objects.create(name='Headphones', parent=parent)
         other = Category.objects.create(name='Books')
-        Product.objects.create(name='Studio headphones', category=child, price='90')
-        Product.objects.create(name='Travel headphones', category=child, price='50')
-        Product.objects.create(name='Other headphones', category=other, price='10')
+        Product.objects.create(stock=20, name='Studio headphones', category=child, price='90')
+        Product.objects.create(stock=20, name='Travel headphones', category=child, price='50')
+        Product.objects.create(stock=20, name='Other headphones', category=other, price='10')
         response = self.client.get(reverse('storefront'), {'category': parent.pk, 'q': 'headphones', 'sort': 'price'})
         products = response.context['landing_data']['products']
         self.assertEqual([p['name'] for p in products], ['Travel headphones', 'Studio headphones'])
@@ -75,7 +75,7 @@ class LandingTests(TestCase):
     def test_storefront_paginates_and_preserves_real_cart_routes(self):
         category = Category.objects.create(name='Books')
         for index in range(13):
-            Product.objects.create(name=f'Book {index}', category=category, price='12')
+            Product.objects.create(stock=20, name=f'Book {index}', category=category, price='12')
         response = self.client.get(reverse('storefront'), {'page': 2})
         data = response.context['landing_data']
         self.assertEqual(len(data['products']), 1)
@@ -109,8 +109,8 @@ class LandingTests(TestCase):
 
     def test_only_available_products_and_cart_quantity_are_exposed(self):
         category = Category.objects.create(name='Books')
-        product = Product.objects.create(name='Notebook', category=category, price='12.50')
-        Product.objects.create(name='Hidden', category=category, price='20', is_available=False)
+        product = Product.objects.create(stock=20, name='Notebook', category=category, price='12.50')
+        Product.objects.create(stock=20, name='Hidden', category=category, price='20', is_available=False)
         session = self.client.session
         session['cart'] = {str(product.pk): {'quantity': 3}}
         session.save()
@@ -124,7 +124,7 @@ class LandingTests(TestCase):
 
     def test_product_text_cannot_break_out_of_json_script(self):
         category = Category.objects.create(name='Books')
-        Product.objects.create(name='</script><script>alert(1)</script>', slug='safe-product', category=category, price='10')
+        Product.objects.create(stock=20, name='</script><script>alert(1)</script>', slug='safe-product', category=category, price='10')
         response = self.client.get(reverse('home'))
         self.assertNotContains(response, '</script><script>alert(1)</script>')
         self.assertContains(response, r'\u003C/script\u003E')

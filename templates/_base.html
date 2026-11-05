@@ -20,7 +20,7 @@
     {% endblock %}
     <link rel="stylesheet" href="{% static 'fonts/landing-fonts.css' %}">
     <link rel="stylesheet" href="{% static 'css/charsu-brand.css' %}">
-    <link rel="stylesheet" href="{% static 'css/site-header.css' %}">
+    <link rel="stylesheet" href="{% static 'css/site-header.css' %}?v=storefront-layout-1">
     <link rel="icon" type="image/svg+xml" href="{% static 'img/logo/charsu-mark.svg' %}">
     {% block extra_head %}{% endblock %}
     <link rel="stylesheet" href="{% static 'css/forms.css' %}">
@@ -30,6 +30,9 @@
 <body id="page-top" class="charsu-site {% if LANGUAGE_CODE == 'fa' %}rtl{% else %}ltr{% endif %} {% block body_class %}{% endblock %}">
 
 {% include 'includes/site_header.html' %}
+<aside class="shared-account-dock" aria-label="{% if LANGUAGE_CODE == 'fa' %}حساب کاربری{% else %}Your account{% endif %}">
+    {% include 'includes/account_menu.html' %}
+</aside>
 {% block cart_sidebar %}{% include 'cart/cart_sidebar.html' %}{% endblock %}
 {% include 'includes/site_messages.html' %}
 

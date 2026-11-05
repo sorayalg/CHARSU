@@ -10,4 +10,4 @@
   <noscript>{% if landing_language == 'fa' %}<p>برای نمایش صفحه جاوااسکریپت را فعال کنید.</p><a href="{% url 'storefront' %}">مشاهدهٔ فروشگاه</a>{% else %}<p>Enable JavaScript to view this page.</p><a href="{% url 'storefront' %}">Browse the store</a>{% endif %}</noscript>
 {% endblock %}
 {% block legacy_scripts %}{% endblock %}
-{% block extra_scripts %}<script type="module" src="{% static 'landing/app.js' %}?v=shared-layout-1"></script>{% endblock %}
+{% block extra_scripts %}<script type="module" src="{% static 'landing/app.js' %}?v=storefront-layout-1"></script>{% endblock %}

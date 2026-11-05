@@ -4,9 +4,11 @@ from django.urls import reverse
 from django.conf import settings
 from django.middleware.csrf import get_token
 from django.core.paginator import Paginator
+from django.db.models import F, Q
 
 from products.models import Category, Product
 from cart.cart import Cart
+from .catalog_filters import apply_catalog_filters, with_catalog_rating
 
 
 def home(request):
@@ -21,22 +23,24 @@ def _storefront_page(request, page):
     # Start in English unless the visitor explicitly selected Persian.
     language = 'fa' if request.COOKIES.get(settings.LANGUAGE_COOKIE_NAME) == 'fa' else 'en'
     queryset = (
-        Product.objects.filter(is_available=True)
+        Product.objects.filter(is_available=True, stock__gt=0)
         .select_related('category')
         .prefetch_related('images')
         .order_by('-created_at', '-pk')
     )
     query = request.GET.get('q', '').strip()[:200] if page == 'shop' else ''
-    category = request.GET.get('category', '') if page == 'shop' else ''
+    filters, filter_params = {}, []
     sort = request.GET.get('sort', 'latest') if page == 'shop' else 'latest'
+    if sort not in ('latest', 'rating', 'price', '-price'):
+        sort = 'latest'
     if query:
         queryset = queryset.filter(name__icontains=query)
-    if category.isdigit():
-        selected = Category.objects.filter(pk=category).first()
-        if selected:
-            queryset = queryset.filter(category__in=selected.get_descendants(include_self=True))
+    if page == 'shop':
+        queryset, filters, filter_params = apply_catalog_filters(queryset, request.GET)
     if sort in ('price', '-price'):
         queryset = queryset.order_by(sort, 'pk')
+    elif sort == 'rating':
+        queryset = with_catalog_rating(queryset).order_by(F('catalog_rating').desc(nulls_last=True), '-pk')
     pagination = Paginator(queryset, 12).get_page(request.GET.get('page', 1))
     products = pagination.object_list
     items = []
@@ -62,12 +66,16 @@ def _storefront_page(request, page):
         'languageUrl': reverse('set_language'),
         'csrfToken': get_token(request),
         'products': items,
-        'categories': list(Category.objects.filter(products__is_available=True)
+        'categories': list(Category.objects.filter(
+                               Q(products__is_available=True, products__stock__gt=0)
+                               | Q(pk__in=filters.get('category', [])))
                            .order_by('name').values('id', 'name').distinct()),
         'shopUrl': reverse('storefront'),
         'catalogUrl': reverse('storefront'),
         'query': query,
-        'selectedCategory': category,
+        'selectedCategory': next(iter(filters.get('category', [])), ''),
+        'filters': filters,
+        'filterParams': filter_params,
         'sort': sort,
         'totalProducts': pagination.paginator.count,
         'pagination': {
