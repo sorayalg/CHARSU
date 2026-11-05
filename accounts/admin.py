@@ -16,7 +16,7 @@ class CustomUserAdmin(UserAdmin):
         }),
     )
     fieldsets = UserAdmin.fieldsets + (
-        (None, {'fields': ('age',)}),
+        (None, {'fields': ('age', 'phone', 'country', 'city', 'address', 'postal_code', 'avatar')}),
     )
 
     list_display = ('username', 'email', 'age','is_staff')

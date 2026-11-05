@@ -15,7 +15,7 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from allauth.account.views import login as signin, logout as signout
-from accounts.views import legacy_signin, legacy_signout
+from accounts.views import legacy_signin, legacy_signout, profile
 from django.contrib import admin
 from django.urls import path,include
 from django.conf import settings
@@ -29,6 +29,7 @@ urlpatterns = ([
     path('products/', include('products.urls')),
     path('accounts/logout/', legacy_signout),
     path('accounts/login/', legacy_signin),
+    path('accounts/profile/', profile, name='account_profile'),
     path('accounts/', include('allauth.urls')),
     path('accounts/signin/', signin, name='account_login'),
     path('accounts/signout/', signout, name='account_logout'),

@@ -1,0 +1,58 @@
+{% extends '_base.html' %}
+{% load static %}
+{% block title %}{% if LANGUAGE_CODE == 'fa' %}پروفایل من{% else %}My profile{% endif %}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/profile.css' %}?v=edit-profile-1">{% endblock %}
+{% block content %}
+<main class="profile-page" id="main">
+ <div class="profile-layout">
+  <aside class="profile-summary">
+   <span class="profile-eyebrow">CHARSU / {% if LANGUAGE_CODE == 'fa' %}حساب من{% else %}MY ACCOUNT{% endif %}</span>
+   <h1 id="profile-title">{% if LANGUAGE_CODE == 'fa' %}پروفایل من{% else %}My profile{% endif %}</h1>
+   <p>{% if LANGUAGE_CODE == 'fa' %}اطلاعاتت را به‌روز نگه دار و با یک عکس، حس خودت را به پروفایلت بده.{% else %}Keep your details up to date and make your profile your own.{% endif %}</p>
+   <dl class="profile-account-details">
+    <div><dt>{% if LANGUAGE_CODE == 'fa' %}نام کاربری{% else %}Username{% endif %}</dt><dd dir="auto">{{ user.username }}</dd></div>
+    <div><dt>{% if LANGUAGE_CODE == 'fa' %}ایمیل{% else %}Email{% endif %}</dt><dd dir="auto">{{ user.email|default:'—' }}</dd></div>
+   </dl>
+   <nav class="profile-account-links" aria-label="{% if LANGUAGE_CODE == 'fa' %}تنظیمات حساب{% else %}Account settings{% endif %}">
+    <a href="{% url 'account_email' %}">{% if LANGUAGE_CODE == 'fa' %}مدیریت ایمیل{% else %}Manage email{% endif %} <span aria-hidden="true">↗</span></a>
+    <a href="{% url 'account_change_password' %}">{% if LANGUAGE_CODE == 'fa' %}تغییر رمز عبور{% else %}Change password{% endif %} <span aria-hidden="true">↗</span></a>
+    <a href="{% url 'cart:cart_detail' %}">{% if LANGUAGE_CODE == 'fa' %}سبد خرید من{% else %}My cart{% endif %} <span aria-hidden="true">↗</span></a>
+   </nav>
+  </aside>
+  <section class="profile-card" aria-labelledby="profile-title">
+   <form method="post" enctype="multipart/form-data" class="profile-form" data-profile-form>
+    {% csrf_token %}
+    {% if form.errors %}<div class="profile-errors" role="alert"><strong>{% if LANGUAGE_CODE == 'fa' %}لطفاً موارد مشخص‌شده را بررسی کنید.{% else %}Please check the highlighted fields.{% endif %}</strong>{{ form.non_field_errors }}</div>{% endif %}
+    <div class="profile-photo-section">
+     <div class="profile-avatar" data-avatar-preview>
+      <img data-avatar-image src="{{ avatar_url }}" alt="{% if LANGUAGE_CODE == 'fa' %}عکس پروفایل{% else %}Profile photo{% endif %}" {% if not avatar_url %}hidden{% endif %}>
+      <span data-avatar-initial {% if avatar_url %}hidden{% endif %}>{{ user.first_name|default:user.username|slice:':1'|upper }}</span>
+     </div>
+     <div class="profile-photo-copy">
+      <h2>{% if LANGUAGE_CODE == 'fa' %}عکس پروفایل{% else %}Profile photo{% endif %} <small>{% if LANGUAGE_CODE == 'fa' %}اختیاری{% else %}Optional{% endif %}</small></h2>
+      <p id="avatar-help">{% if LANGUAGE_CODE == 'fa' %}JPG، PNG یا WebP؛ حداکثر ۵ مگابایت و ۱۶ مگاپیکسل.{% else %}JPG, PNG or WebP. Up to 5 MB and 16 megapixels.{% endif %}</p>
+      <label for="{{ form.avatar.id_for_label }}" class="profile-upload-label">{{ form.avatar.label }}</label>{{ form.avatar }}
+      {% for error in form.avatar.errors %}<span class="profile-field-error">{{ error }}</span>{% endfor %}
+      {% if avatar_url %}<label class="profile-remove-photo">{{ form.remove_avatar }} {{ form.remove_avatar.label }}</label>{% endif %}
+      <span class="profile-photo-note" role="status">{% if LANGUAGE_CODE == 'fa' %}عکس بعد از ذخیرهٔ تغییرات ثبت می‌شود.{% else %}Your photo is updated when you save changes.{% endif %}</span>
+     </div>
+    </div>
+    <fieldset class="profile-fieldset">
+     <legend>{% if LANGUAGE_CODE == 'fa' %}اطلاعات شخصی{% else %}Personal details{% endif %}</legend>
+     <div class="profile-field-grid">{% for field in form.personal_fields %}{% include 'account/includes/profile_field.html' %}{% endfor %}</div>
+    </fieldset>
+    <fieldset class="profile-fieldset">
+     <legend>{% if LANGUAGE_CODE == 'fa' %}آدرس و اطلاعات تماس{% else %}Address details{% endif %}</legend>
+     <p class="profile-section-note">{% if LANGUAGE_CODE == 'fa' %}تکمیل این اطلاعات اختیاری است؛ هر زمان خواستی می‌توانی آن‌ها را تغییر بدهی.{% else %}These details are optional. You can update them anytime.{% endif %}</p>
+     <div class="profile-field-grid">{% for field in form.address_fields %}{% include 'account/includes/profile_field.html' %}{% endfor %}</div>
+    </fieldset>
+    <div class="profile-actions">
+     <button type="submit" class="profile-save">{% if LANGUAGE_CODE == 'fa' %}ذخیرهٔ تغییرات{% else %}Save changes{% endif %}</button>
+     <a class="profile-store" href="{% url 'storefront' %}">{% if LANGUAGE_CODE == 'fa' %}بازگشت به فروشگاه{% else %}Back to the store{% endif %}</a>
+    </div>
+   </form>
+  </section>
+ </div>
+</main>
+{% endblock %}
+{% block extra_scripts %}<script src="{% static 'js/profile.js' %}?v=1" defer></script>{% endblock %}

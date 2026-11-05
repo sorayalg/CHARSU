@@ -1,0 +1,5 @@
+<div class="profile-field{% if field.name == 'address' %} profile-field-wide{% endif %}{% if field.errors %} has-errors{% endif %}">
+ <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<span aria-hidden="true"> *</span>{% endif %}</label>
+ {{ field }}
+ {% for error in field.errors %}<span class="profile-field-error"{% if forloop.first %} id="{{ field.auto_id }}_error"{% endif %}>{{ error }}</span>{% endfor %}
+</div>
