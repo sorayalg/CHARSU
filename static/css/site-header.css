@@ -117,6 +117,13 @@
 .shared-header-actions .shared-profile>.shared-profile-avatar { width:30px; height:30px; border-radius:9px; background:#f8f5fa; color:#94829f; font-size:10px; }
 .shared-header-cart>span { min-width:13px; height:13px; padding:0 3px; top:-3px; inset-inline-end:-3px; font-size:7px; }
 .shared-header-cart>span:empty { display:none; }
+.shared-cart-summary { display:inline-flex; align-items:center; gap:7px; flex-shrink:0; border-radius:9px; }
+.shared-cart-summary .shared-header-cart { flex-shrink:0; }
+.shared-cart-subtotal { color:#9a785d; font-size:10px; font-weight:500; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.shared-header-cart>[hidden] { display:none; }
+.shared-dark .shared-cart-subtotal { color:#d1a27c; }
+form[data-cart-add][aria-busy=true] button[type=submit] { opacity:.65; cursor:wait; }
+@media(max-width:700px) { .shared-cart-summary { flex-direction:column; gap:2px; } .shared-cart-subtotal { font-size:8px; } }
 .shared-visually-hidden { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 .shared-dark .shared-header-actions .shared-header-circle { color:#aaa0b2; }
 .shared-dark .shared-header-actions .shared-header-circle:hover, .shared-dark .shared-header-actions details[open]>.shared-header-circle { background:#ffad6810; border-color:#ffb57450; color:#ffbb78; }

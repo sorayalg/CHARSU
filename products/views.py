@@ -21,7 +21,7 @@ class ProductDetailView(DetailView):
         context['rating_average'] = round(sum(int(review.stars) for review in reviews) / len(reviews), 1) if reviews else None
         context['attributes'] = self.object.attributevalue_set.select_related('attribute').all()
         context['related_products'] = Product.objects.filter(
-            category=self.object.category, is_available=True,
+            category=self.object.category, is_available=True, stock__gt=0,
         ).exclude(pk=self.object.pk).prefetch_related('images').order_by('-created_at')[:4]
         return context
 

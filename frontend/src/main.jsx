@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
+import '../../static/js/cart-live.js';
 import { data, t } from './shared';
 import Journey from './Journey';
 import Shop from './Shop';

@@ -1,4 +1,5 @@
 from products.models import Product
+from django.core.exceptions import ValidationError
 
 
 class Cart:
@@ -14,12 +15,11 @@ class Cart:
     def add(self, product, quantity=1):
         product_id = str(product.id)
 
-        if product_id not in self.cart:
-            self.cart[product_id] = {
-                "quantity": quantity,
-            }
-        else:
-            self.cart[product_id]["quantity"] += quantity
+        current = self.cart.get(product_id, {}).get('quantity', 0)
+        requested = current + quantity
+        if not isinstance(quantity, int) or quantity < 1 or not product.can_purchase or requested > product.cart_limit:
+            raise ValidationError('Requested quantity is not available for %(product)s.', params={'product': product.name})
+        self.cart[product_id] = {'quantity': requested}
 
         self.save()
 
@@ -40,7 +40,7 @@ class Cart:
 
     def __iter__(self):
         product_ids = self.cart.keys()
-        products = Product.objects.filter(id__in=product_ids)
+        products = Product.objects.filter(id__in=product_ids).select_related('category').prefetch_related('images')
 
         for product in products:
             product_id = str(product.id)
@@ -68,8 +68,7 @@ class Cart:
         product_id = str(product.id)
 
         if product_id in self.cart:
-            self.cart[product_id]["quantity"] += 1
-            self.save()
+            self.add(product, 1)
 
     def decrease(self, product):
         product_id = str(product.id)

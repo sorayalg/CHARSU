@@ -20,14 +20,16 @@
     {% endblock %}
     <link rel="stylesheet" href="{% static 'fonts/landing-fonts.css' %}">
     <link rel="stylesheet" href="{% static 'css/charsu-brand.css' %}">
-    <link rel="stylesheet" href="{% static 'css/site-header.css' %}?v=storefront-layout-1">
+    <link rel="stylesheet" href="{% static 'css/site-header.css' %}?v=cart-mutations-3">
     <link rel="icon" type="image/svg+xml" href="{% static 'img/logo/charsu-mark.svg' %}">
     {% block extra_head %}{% endblock %}
     <link rel="stylesheet" href="{% static 'css/forms.css' %}">
     <link rel="stylesheet" href="{% static 'css/notifications.css' %}">
+    <link rel="stylesheet" href="{% static 'css/purchase-progress.css' %}?v=2">
+    <script src="{% static 'js/purchase-progress.js' %}?v=2" defer></script>
 </head>
 
-<body id="page-top" class="charsu-site {% if LANGUAGE_CODE == 'fa' %}rtl{% else %}ltr{% endif %} {% block body_class %}{% endblock %}">
+<body id="page-top" class="charsu-site {% block purchase_body_class %}{% endblock %} {% if LANGUAGE_CODE == 'fa' %}rtl{% else %}ltr{% endif %} {% block body_class %}{% endblock %}">
 
 {% include 'includes/site_header.html' %}
 <aside class="shared-account-dock" aria-label="{% if LANGUAGE_CODE == 'fa' %}حساب کاربری{% else %}Your account{% endif %}">
@@ -35,6 +37,7 @@
 </aside>
 {% block cart_sidebar %}{% include 'cart/cart_sidebar.html' %}{% endblock %}
 {% include 'includes/site_messages.html' %}
+{% block purchase_progress %}{% endblock %}
 
 {% block content %}
 {% endblock content %}
@@ -69,7 +72,8 @@
 
 {% endblock legacy_scripts %}
 <script src="{% static 'js/site-header.js' %}" defer></script>
-<script src="{% static 'js/notifications.js' %}" defer></script>
+<script src="{% static 'js/notifications.js' %}?v=cart-mutations-3" defer></script>
+<script src="{% static 'js/cart-live.js' %}?v=cart-mutations-3" defer></script>
 {% block extra_scripts %}{% endblock %}
 </body>
 </html>

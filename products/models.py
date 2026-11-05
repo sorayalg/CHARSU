@@ -51,6 +51,14 @@ class Product(models.Model):
     def get_absolute_url(self):
         return reverse ('product_detail', kwargs={'slug': self.slug})
 
+    @property
+    def can_purchase(self):
+        return bool(self.is_available and self.stock and self.stock > 0)
+
+    @property
+    def cart_limit(self):
+        return min(self.stock or 0, 20)
+
     def save(self, *args, **kwargs):
         if not self.slug:
             slug = slugify(self.name)

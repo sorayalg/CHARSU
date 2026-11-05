@@ -1,0 +1,9 @@
+<nav class="purchase-flow {% if current == 4 %}purchase-flow-finished{% endif %}" aria-label="{% if LANGUAGE_CODE == 'fa' %}مراحل خرید{% else %}Purchase progress{% endif %}" data-purchase-step="{{ current }}">
+ <div class="purchase-flow-top"><span>{% if LANGUAGE_CODE == 'fa' %}مسیر خرید شما{% else %}YOUR CHECKOUT JOURNEY{% endif %}</span><span>{% if current == 4 %}{% if LANGUAGE_CODE == 'fa' %}تکمیل شد{% else %}Completed{% endif %}{% else %}{% if LANGUAGE_CODE == 'fa' %}مرحلهٔ {{ current }} از ۴{% else %}Step {{ current }} of 4{% endif %}{% endif %}</span></div>
+ <ol class="purchase-flow-track">
+  {% include 'includes/purchase_step.html' with number=1 %}
+  {% include 'includes/purchase_step.html' with number=2 %}
+  {% include 'includes/purchase_step.html' with number=3 %}
+  {% include 'includes/purchase_step.html' with number=4 %}
+ </ol>
+</nav>

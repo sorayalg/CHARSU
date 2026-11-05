@@ -1,186 +1,48 @@
 {% extends '_base.html' %}
-{% load static %}
-{% load i18n %}
-
-{% block title %}
-    Cart detail
-{% endblock title %}
-
+{% load static i18n %}
+{% block title %}{% if LANGUAGE_CODE == 'fa' %}سبد خرید{% else %}Your cart{% endif %}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/cart.css' %}?v=cart-mutations-3">{% endblock %}
+{% block cart_sidebar %}{% endblock %}
+{% block purchase_body_class %}has-purchase-progress{% endblock %}
+{% block purchase_progress %}{% include 'includes/purchase_progress.html' with current=1 %}{% endblock %}
 {% block content %}
+<main class="cart-page" id="main">
+ <div class="cart-shell">
 
-    <div class="breadcrumb-area bg-color ptb--90" data-bg-color="#f6f6f6">
-        <div class="container">
-            <div class="row">
-                <div class="col-12">
-                    <div class="d-flex justify-content-between align-items-center flex-sm-row flex-column">
-                        <h1 class="page-title">{% trans 'Cart' %}</h1>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="main-content-wrapper">
-        <div class="page-content-inner ptb--80">
-            <div class="container">
-                <div class="row">
-
-                    <div class="col-lg-8 mb-md--50">
-
-                        <div class="cart-form">
-
-                            {% if cart %}
-
-                                <div class="table-content table-responsive">
-                                    <table class="table text-center">
-
-                                        <thead>
-                                        <tr>
-                                            <th></th>
-                                            <th>{% trans 'Product Image' %}</th>
-                                            <th class="text-left">{% trans 'Product Name' %}</th>
-                                            <th>{% trans 'Unit Price' %}</th>
-                                            <th>{% trans 'Quantity' %}</th>
-                                            <th>{% trans 'Total' %}</th>
-                                        </tr>
-                                        </thead>
-
-                                        <tbody>
-
-                                        {% for item in cart %}
-                                            <tr>
-                                                <td class="product-remove text-left">
-                                                    <a href="{% url 'cart:remove_cart' item.product.slug %}">
-                                                        <i class="flaticon flaticon-cross"></i>
-                                                    </a>
-                                                </td>
-
-                                                <td class="product-thumbnail text-left">
-                                                    {% if item.product.images.first %}
-                                                        <img src="{{ item.product.images.first.image.url }}"
-                                                             alt="{{ item.product.name }}">
-                                                    {% else %}
-                                                        <img src="{% static 'img/product/default.jpg' %}"
-                                                             alt="No image">
-                                                    {% endif %}
-                                                </td>
-
-                                                <td class="product-name wide-column">
-                                                    <h3>
-                                                        <a href="{{ item.product.get_absolute_url }}">
-                                                            {{ item.product.name }}
-                                                        </a>
-                                                    </h3>
-                                                </td>
-
-                                                <td class="product-price">
-                                                <span class="money">
-                                                    {{ item.product.price }} $
-                                                </span>
-                                                </td>
-
-                                                <td class="product-quantity">
-
-                                                    <form action="{% url 'cart:decrease_quantity' item.product.slug %}"
-                                                          method="post"
-                                                          style="display:inline;">
-                                                        {% csrf_token %}
-                                                        <button type="submit">-</button>
-                                                    </form>
-
-                                                    <span>{{ item.quantity }}</span>
-
-                                                    <form action="{% url 'cart:increase_quantity' item.product.slug %}"
-                                                          method="post"
-                                                          style="display:inline;">
-                                                        {% csrf_token %}
-                                                        <button type="submit">+</button>
-                                                    </form>
-
-                                                </td>
-
-                                                <td class="product-total-price">
-                                                <span class="money">
-                                                    {{ item.total_price }} $
-                                                </span>
-                                                </td>
-
-                                            </tr>
-                                        {% endfor %}
-
-                                        </tbody>
-
-                                    </table>
-                                </div>
-
-                                <div class="row no-gutters border-top pt--20 mt--20">
-                                    <div class="col-sm-6 text-sm-right">
-
-                                        {#                                        <form action="{% url 'clear_cart' %}" method="post">#}
-                                        {#                                            {% csrf_token %}#}
-                                        {#                                            <button type="submit" class="cart-form__btn">#}
-                                        {#                                                {% trans 'Clear cart' %}#}
-                                        {#                                            </button>#}
-                                        {#                                        </form>#}
-
-                                    </div>
-                                </div>
-
-                            {% else %}
-
-                                <div class="text-center py-5">
-
-                                    <h4>{% trans 'Your cart is empty' %}</h4>
-
-                                    <a href="{% url 'storefront' %}"
-                                       class="btn btn-primary mt-3">
-                                        {% trans 'Go to product list' %}
-                                    </a>
-
-                                </div>
-
-                            {% endif %}
-
-                        </div>
-
-                    </div>
-
-                    <div class="col-lg-4">
-
-                        <div class="cart-collaterals">
-
-                            <div class="cart-totals">
-
-                                <div class="cart-calculator__item order-total">
-
-                                    <div class="cart-calculator__item--head">
-                                        <span>{% trans 'Total amount' %}</span>
-                                    </div>
-
-                                    <div class="cart-calculator__item--value">
-                                    <span class="product-price-wrapper">
-                                        <span class="money">
-                                            {{ cart.get_total_price }} $
-                                        </span>
-                                    </span>
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                        <a href="{% url 'orders:checkout' %}"
-                           class="btn btn-fullwidth btn-bg-red btn-color-white btn-hover-2">
-                            {% trans 'Checkout' %}
-                        </a>
-
-                    </div>
-
-                </div>
-            </div>
-        </div>
-    </div>
-
-{% endblock content %}
+  <header class="cart-heading"><div><span class="cart-eyebrow">CHARSU / {% if LANGUAGE_CODE == 'fa' %}انتخاب‌های شما{% else %}YOUR PICKS{% endif %}</span><h1>{% if LANGUAGE_CODE == 'fa' %}سبد خرید شما.{% else %}Your cart.{% endif %}<span class="cart-count" data-cart-page-count {% if not cart_items %}hidden{% endif %}>{{ cart_quantity }}</span></h1><p>{% if LANGUAGE_CODE == 'fa' %}انتخاب‌هایتان را بررسی کنید و قدم بعدی را بردارید.{% else %}A few good finds. Ready for the next step?{% endif %}</p></div></header>
+  <div data-cart-content>
+  {% if cart_items %}
+  <div class="cart-layout">
+   <section class="cart-products" aria-label="{% if LANGUAGE_CODE == 'fa' %}محصولات سبد خرید{% else %}Cart items{% endif %}">
+    <div class="cart-list-heading"><span>{% if LANGUAGE_CODE == 'fa' %}محصول{% else %}Product{% endif %}</span><span>{% if LANGUAGE_CODE == 'fa' %}جمع{% else %}Subtotal{% endif %}</span></div>
+    {% for item in cart_items %}
+    <article class="cart-item" data-cart-item="{{ item.product.pk }}">
+     <a class="cart-item-image" href="{{ item.product.get_absolute_url }}">{% with image=item.product.images.first %}{% if image and image.image %}<img src="{{ image.image.url }}" alt="{{ item.product.name }}" width="110" height="110" loading="lazy">{% else %}<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="m3 7 9-5 9 5v10l-9 5-9-5V7Zm0 0 9 5 9-5M12 12v10"/></svg><span class="cart-sr">{{ item.product.name }}</span>{% endif %}{% endwith %}</a>
+     <div class="cart-item-details"><a class="cart-category" href="{% url 'storefront' %}?category={{ item.product.category_id }}">{{ item.product.category.name }}</a><h2><a href="{{ item.product.get_absolute_url }}">{{ item.product.name }}</a></h2><span class="cart-unit-price"><bdi data-cart-unit-price>$ {{ item.price }}</bdi> <span>/{% if LANGUAGE_CODE == 'fa' %}عدد{% else %}each{% endif %}</span></span>
+      <div class="cart-item-controls"><div class="cart-quantity" role="group" aria-label="{% if LANGUAGE_CODE == 'fa' %}تعداد{% else %}Quantity{% endif %}: {{ item.product.name }}">
+       <form action="{% url 'cart:decrease_quantity' item.product.slug %}" method="post" data-cart-action="decrease">{% csrf_token %}<button type="submit" {% if item.quantity == 1 %}disabled{% endif %} aria-label="{% if LANGUAGE_CODE == 'fa' %}کاهش تعداد{% else %}Decrease quantity{% endif %}: {{ item.product.name }}">−</button></form><span data-cart-item-quantity aria-label="{% if LANGUAGE_CODE == 'fa' %}تعداد{% else %}Quantity{% endif %}">{{ item.quantity }}</span><form action="{% url 'cart:increase_quantity' item.product.slug %}" method="post" data-cart-action="increase">{% csrf_token %}<button type="submit" {% if item.quantity >= item.product.cart_limit %}disabled{% endif %} aria-label="{% if LANGUAGE_CODE == 'fa' %}افزایش تعداد{% else %}Increase quantity{% endif %}: {{ item.product.name }}">+</button></form></div>
+       <form method="post" action="{% url 'cart:remove_cart' item.product.slug %}" class="cart-remove-form" data-cart-action="remove">{% csrf_token %}<button type="submit" class="cart-remove" aria-label="{% if LANGUAGE_CODE == 'fa' %}حذف{% else %}Remove{% endif %}: {{ item.product.name }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></svg>{% if LANGUAGE_CODE == 'fa' %}حذف{% else %}Remove{% endif %}</button></form>
+      </div>
+     </div>
+     <strong class="cart-line-total"><bdi data-cart-line-total>$ {{ item.total_price }}</bdi></strong>
+    </article>
+    {% endfor %}
+    <a class="cart-continue" href="{% url 'storefront' %}"><span aria-hidden="true">↗</span>{% if LANGUAGE_CODE == 'fa' %}ادامهٔ گشت‌وگذار در فروشگاه{% else %}Keep exploring the store{% endif %}</a>
+   </section>
+   <aside class="cart-summary" aria-labelledby="cart-summary-title"><span class="cart-eyebrow">{% if LANGUAGE_CODE == 'fa' %}قدم بعدی{% else %}THE NEXT STEP{% endif %}</span><h2 id="cart-summary-title">{% if LANGUAGE_CODE == 'fa' %}خلاصهٔ سفارش{% else %}Order summary{% endif %}</h2><dl class="cart-cost-breakdown">
+     <div><dt>{% if LANGUAGE_CODE == 'fa' %}تعداد کالا{% else %}Items{% endif %}</dt><dd data-cart-page-quantity>{{ cart_quantity }}</dd></div>
+     <div><dt>{% if LANGUAGE_CODE == 'fa' %}جمع محصولات{% else %}Items subtotal{% endif %}</dt><dd><bdi data-cart-page-subtotal>$ {{ cart_total }}</bdi></dd></div>
+     <div><dt>{% if LANGUAGE_CODE == 'fa' %}هزینه ارسال{% else %}Shipping{% endif %}</dt><dd data-cart-shipping>{{ shipping_fee_toman }} {% if LANGUAGE_CODE == 'fa' %}تومان{% else %}toman{% endif %}</dd></div>
+    </dl><div class="cart-grand-total"><span>{% if LANGUAGE_CODE == 'fa' %}جمع سبد خرید{% else %}Cart total{% endif %}</span><strong><bdi data-cart-grand-total>$ {{ cart_total_with_shipping }}</bdi></strong></div>
+    {% if user.is_authenticated %}<a class="cart-primary" href="{% url 'orders:checkout' %}">{% if LANGUAGE_CODE == 'fa' %}ادامه و ثبت سفارش{% else %}Continue to checkout{% endif %}<span aria-hidden="true">↗</span></a>{% else %}<a class="cart-primary" href="{% url 'account_login' %}?next={% url 'orders:checkout' %}">{% if LANGUAGE_CODE == 'fa' %}ورود و ادامهٔ خرید{% else %}Sign in to checkout{% endif %}<span aria-hidden="true">↗</span></a><p class="cart-signin-note">{% if LANGUAGE_CODE == 'fa' %}برای ثبت سفارش وارد حساب خود شوید.{% else %}Sign in to your account to place your order.{% endif %}</p>{% endif %}
+    <div class="cart-summary-help"><span aria-hidden="true">?</span><p>{% if LANGUAGE_CODE == 'fa' %}سؤالی دربارهٔ سفارش دارید؟{% else %}A question about your order?{% endif %}<a href="{% url 'contactus' %}">{% if LANGUAGE_CODE == 'fa' %}با CHARSU در تماس باشید{% else %}Talk to CHARSU{% endif %} ↗</a></p></div>
+   </aside>
+  </div>
+  {% else %}
+  {% include 'cart/includes/empty_state.html' %}
+  {% endif %}
+  </div>
+  <template id="cart-empty-template">{% include 'cart/includes/empty_state.html' %}</template>
+ </div>
+</main>
+{% endblock %}

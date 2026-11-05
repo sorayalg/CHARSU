@@ -22,9 +22,15 @@ available. Existing migrations must be valid before migrating a fresh database.
   category sidebar, real search, sorting, pagination, product cards and account/cart
   shortcuts. Search uses `q`; category uses `category`; sort uses `latest`, `price`
   or `-price`. Each page contains at most twelve available products. Descendant
-  categories are included when a parent is selected. Add-to-bag submits to the
-  existing Django cart endpoint with CSRF protection, then follows its normal
-  redirect to the product page.
+  categories are included when a parent is selected. Add-to-bag uses the existing
+  Django cart endpoint with CSRF protection and a JSON response. The shared cart
+  client updates the header quantity and subtotal without navigation and queues
+  mutations to preserve session updates. Native forms retain their redirect
+  fallback when JavaScript is unavailable.
+- `/cart/`: quantity increases, decreases, and removals use the same queued cart
+  client. JSON snapshots update line amounts, item counts, shipping, and the
+  grand total in place. Removing the last item displays the empty state without
+  navigating or reloading the document.
 - Product detail, authentication and checkout pages retain
   their existing templates and behavior.
 
