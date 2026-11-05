@@ -14,10 +14,13 @@ available. Existing migrations must be valid before migrating a fresh database.
 ## Pages
 
 - `/`: a dark SVG shopping story: product selection, packing, delivery and a happy
-  recipient. Mouse/pen movement scrubs the timeline; a labeled range input,
-  numbered stage buttons and play/pause provide touch and keyboard controls.
-  Motion is reduced when `prefers-reduced-motion` is enabled. Nothing plays
-  automatically. The illustration is explanatory, not live delivery tracking.
+  recipient. GSAP ScrollTrigger pins the illustration over 3000px of scrolling,
+  with one-second scrub smoothing. A forward-only playhead preserves the furthest
+  point reached, so scrolling up never reverses the story. Returning above the
+  section resets playback for another forward pass. Each scene has its own
+  fade, slide or zoom transition. Reduced-motion mode uses fades without smoothing.
+  Stage indicators follow the actual timeline. No Play button or slider is shown.
+  The illustration is explanatory, not live delivery tracking.
 - `/shop/`: a separate light catalog inspired by the supplied reference, with a
   category sidebar, real search, sorting, pagination, product cards and account/cart
   shortcuts. Search uses `q`; category uses `category`; sort uses `latest`, `price`
