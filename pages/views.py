@@ -1,4 +1,6 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
+from django.contrib import messages
+from django.contrib.auth.views import redirect_to_login
 from django.templatetags.static import static
 from django.urls import reverse
 from django.conf import settings
@@ -9,6 +11,10 @@ from django.db.models import F, Q
 from products.models import Category, Product
 from cart.cart import Cart
 from .catalog_filters import apply_catalog_filters, with_catalog_rating
+from django.utils.translation import get_language
+from django.views.decorators.http import require_http_methods
+from .ticket_forms import TicketForm
+from .ticket_services import create_ticket
 
 
 def home(request):
@@ -95,5 +101,14 @@ def _storefront_page(request, page):
         'landing_data': data, 'landing_language': language, 'storefront_page': page,
     })
 
+@require_http_methods(['GET', 'POST'])
 def contactus(request):
-    return render(request,'pages/contact.html')
+    form = TicketForm(request.POST if request.method == 'POST' else None)
+    if request.method == 'POST':
+        if not request.user.is_authenticated:
+            return redirect_to_login(request.path)
+        if form.is_valid():
+            ticket = create_ticket(request.user, **form.cleaned_data)
+            messages.success(request, 'تیکت شما ثبت شد.' if get_language() == 'fa' else 'Your ticket has been created.')
+            return redirect(ticket)
+    return render(request, 'pages/contact.html', {'ticket_form': form})

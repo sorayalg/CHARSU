@@ -1,0 +1,10 @@
+{% extends '_base.html' %}
+{% load static %}
+{% block title %}{% if LANGUAGE_CODE == 'fa' %}پشتیبانی | چارسو{% else %}Support | CHARSU{% endif %}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/support.css' %}">{% endblock %}
+{% block content %}
+<main id="main" class="support-shell">
+ <header class="support-heading"><div><span class="support-eyebrow">CHARSU / SUPPORT</span><h1>{% block support_title %}{% endblock %}</h1></div><a class="support-button" href="{% url 'contactus' %}">{% if LANGUAGE_CODE == 'fa' %}تیکت جدید{% else %}New ticket{% endif %} +</a></header>
+ {% block support_content %}{% endblock %}
+</main>
+{% endblock %}

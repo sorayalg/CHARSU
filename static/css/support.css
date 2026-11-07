@@ -1,0 +1,40 @@
+.support-shell { max-width:1100px; margin-inline:auto; padding:24px 12px 48px; color:var(--site-ink,#27232e); text-align:start; }
+.support-heading,.support-meta,.support-ticket-card { display:flex; align-items:center; justify-content:space-between; gap:20px; }
+.support-heading { margin-bottom:20px; }
+.support-heading h1 { font-size:clamp(23px,4vw,34px); margin:12px 0; overflow-wrap:anywhere; }
+.support-eyebrow { color:#986e50; font-size:11px; letter-spacing:2px; }
+.support-button,.support-filters button,.support-meta button { display:inline-flex; align-items:center; justify-content:center; border:1px solid #e0c1a7; border-radius:12px; padding:12px 20px; background:#ffe1c4; color:#633d28; font:inherit; font-size:13px; cursor:pointer; text-decoration:none; gap:12px; }
+.support-button:hover,.support-filters button:hover,.support-meta button:hover { background:#f9cda8; }
+.support-link { display:inline-block; margin-block:8px 20px; color:#80558d; font-size:13px; text-underline-offset:4px; }
+.support-muted,.support-ticket-card time,.support-meta time { color:#7c7385; font-size:12px; line-height:1.9; }
+.support-filters { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-block:24px; }
+.support-filters select { width:auto; max-width:100%; }
+.support-list { display:grid; gap:12px; }
+.support-ticket-card,.support-meta,.support-empty,.support-reply { background:#fff; border:1px solid #e9e3ee; border-radius:18px; padding:24px; }
+.support-ticket-card { color:inherit; text-decoration:none; transition:border-color .2s; }
+.support-ticket-card:hover { border-color:#bf9dc8; }
+.support-ticket-card h2 { font-size:16px; margin:0 0 10px; overflow-wrap:anywhere; }
+.support-reference { font:12px/1.8 ui-monospace,monospace; overflow-wrap:anywhere; text-align:start; color:#807487; }
+.support-status { display:inline-flex; border-radius:20px; padding:6px 12px; font-size:11px; line-height:1.8; background:#f0eaf6; color:#75508a; flex-shrink:0; }
+.support-status-waiting_support { color:#986117; background:#fff3d9; }
+.support-status-waiting_customer { color:#306756; background:#e7f5ed; }
+.support-status-closed { color:#6d6d76; background:#eeeef1; }
+.support-meta { margin-block:6px 24px; flex-wrap:wrap; }
+.support-meta strong { font-size:12px; }
+.support-thread { display:grid; gap:16px; margin-bottom:24px; }
+.support-message { padding:24px; background:#fff; border:1px solid #e9e3ee; border-radius:18px; margin-inline-end:8%; }
+.support-message-staff { background:#f5eff9; border-color:#e3d5ed; margin-inline-end:0; margin-inline-start:8%; }
+.support-message header { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:12px; margin-bottom:18px; }
+.support-message time { color:#807487; font-size:11px; }
+.support-message-body { font-size:14px; line-height:2; overflow-wrap:anywhere; }
+.support-reply label,.support-field label { display:block; font-size:13px; margin-bottom:10px; }
+.support-reply textarea,.support-filters select { display:block; width:100%; border:1px solid #ded7e6; border-radius:12px; padding:12px; background:#fff; color:inherit; font:inherit; }
+.support-reply textarea { resize:vertical; min-height:140px; }
+.support-field { margin-block:18px; }
+.support-field textarea { resize:vertical; }
+.support-signin { padding-block:18px; line-height:2; }
+.support-empty { text-align:center; font-size:14px; color:#7c7385; }
+.support-pagination { display:flex; justify-content:center; gap:24px; padding:24px; font-size:13px; }
+.support-error,.support-field .errorlist,.support-reply .errorlist { color:#a33443; font-size:13px; line-height:1.8; }
+.support-shell :is(a,button,input,select,textarea):focus-visible { outline:2px solid #996ca7; outline-offset:4px; }
+@media(max-width:600px) { .support-heading,.support-ticket-card { align-items:flex-start; flex-direction:column; } .support-meta,.support-ticket-card,.support-reply,.support-message { padding:18px; } .support-status { flex-shrink:1; } .support-heading .support-button { align-self:flex-start; } .support-message,.support-message-staff { margin-inline:0; } }

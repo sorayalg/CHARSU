@@ -1,7 +1,7 @@
 {% extends '_base.html' %}
 {% load static i18n %}
 {% block title %}{% if LANGUAGE_CODE == 'fa' %}تماس با ما{% else %}Contact us{% endif %}{% endblock %}
-{% block extra_head %}<link rel="stylesheet" href="{% static 'css/contact.css' %}">{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/contact.css' %}"><link rel="stylesheet" href="{% static 'css/support.css' %}">{% endblock %}
 {% block content %}
 <main class="contact-page" id="main">
   <div class="contact-shell">
@@ -15,17 +15,19 @@
         <div class="contact-section-top"><span class="contact-index">01 / {% if LANGUAGE_CODE == 'fa' %}پیام شما{% else %}YOUR MESSAGE{% endif %}</span><span class="contact-mini-icon" aria-hidden="true">↗</span></div>
         <h2 id="compose-title">{% if LANGUAGE_CODE == 'fa' %}چطور می‌توانیم کمک کنیم؟{% else %}How can we help?{% endif %}</h2>
         <p class="contact-muted">{% if LANGUAGE_CODE == 'fa' %}از جزئیات بگویید؛ ما گوش می‌دهیم.{% else %}Tell us a little about what you have in mind.{% endif %}</p>
-        <form id="charsu-contact-form" action="mailto:info@charsu.com" method="post" enctype="text/plain">
-          <div class="contact-fields">
-            <div><label for="contact-name">{% if LANGUAGE_CODE == 'fa' %}نام شما{% else %}Your name{% endif %} <span aria-hidden="true">*</span></label><input id="contact-name" name="name" autocomplete="name" required maxlength="120" placeholder="{% if LANGUAGE_CODE == 'fa' %}نام و نام خانوادگی{% else %}First and last name{% endif %}"></div>
-            <div><label for="contact-email">{% if LANGUAGE_CODE == 'fa' %}ایمیل{% else %}Email address{% endif %} <span aria-hidden="true">*</span></label><input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com" dir="ltr"></div>
-          </div>
-          <label for="contact-topic">{% if LANGUAGE_CODE == 'fa' %}موضوع گفت‌وگو{% else %}What’s it about?{% endif %}</label>
-          <select id="contact-topic" name="topic"><option>{% if LANGUAGE_CODE == 'fa' %}سؤال عمومی{% else %}General question{% endif %}</option><option>{% if LANGUAGE_CODE == 'fa' %}سفارش من{% else %}My order{% endif %}</option><option>{% if LANGUAGE_CODE == 'fa' %}اطلاعات محصول{% else %}Product information{% endif %}</option><option>{% if LANGUAGE_CODE == 'fa' %}همکاری با ما{% else %}Working together{% endif %}</option></select>
-          <label for="contact-message">{% if LANGUAGE_CODE == 'fa' %}پیام شما{% else %}Your message{% endif %} <span aria-hidden="true">*</span></label>
-          <textarea id="contact-message" name="message" required maxlength="4000" rows="5" aria-describedby="contact-note" placeholder="{% if LANGUAGE_CODE == 'fa' %}چه کمکی از دست ما برمی‌آید؟{% else %}A few details go a long way…{% endif %}"></textarea>
-          <div class="contact-submit-row"><button type="submit">{% if LANGUAGE_CODE == 'fa' %}نوشتن ایمیل{% else %}Compose email{% endif %}<span aria-hidden="true">↗</span></button><p id="contact-note">{% if LANGUAGE_CODE == 'fa' %}برنامهٔ ایمیل شما با متن پیام باز می‌شود؛ ارسال را آنجا انجام دهید.{% else %}Opens your email app with your message. Send it from there.{% endif %}</p></div>
+        {% if user.is_authenticated %}
+        <a class="support-link" href="{% url 'ticket_list' %}">{% if LANGUAGE_CODE == 'fa' %}مشاهدهٔ تیکت‌های من ←{% else %}View my tickets →{% endif %}</a>
+        <form id="charsu-contact-form" method="post" action="{% url 'contactus' %}">
+          {% csrf_token %}
+          {{ ticket_form.non_field_errors }}
+          {% for field in ticket_form %}
+          <div class="support-field"><label for="{{ field.id_for_label }}">{{ field.label }} <span aria-hidden="true">*</span></label>{{ field }}{{ field.errors }}</div>
+          {% endfor %}
+          <div class="contact-submit-row"><button type="submit">{% if LANGUAGE_CODE == 'fa' %}ثبت تیکت{% else %}Submit ticket{% endif %}<span aria-hidden="true">↗</span></button><p>{% if LANGUAGE_CODE == 'fa' %}شمارهٔ پیگیری و پاسخ‌ها در حساب شما در دسترس خواهند بود.{% else %}Your tracking number and replies will be available in your account.{% endif %}</p></div>
         </form>
+        {% else %}
+        <div class="support-signin"><p>{% if LANGUAGE_CODE == 'fa' %}برای ثبت تیکت و پیگیری پاسخ‌ها، وارد حساب خود شوید.{% else %}Sign in to submit a ticket and follow the conversation.{% endif %}</p><a class="support-button" href="{% url 'account_login' %}?next={{ request.path|urlencode }}">{% if LANGUAGE_CODE == 'fa' %}ورود و ثبت تیکت{% else %}Sign in to contact support{% endif %}</a></div>
+        {% endif %}
       </section>
       <aside class="contact-details" aria-labelledby="contact-details-title">
         <span class="contact-index">02 / {% if LANGUAGE_CODE == 'fa' %}راه‌های ارتباط{% else %}FIND US HERE{% endif %}</span>
@@ -41,16 +43,5 @@
     <section class="contact-shop-note"><div><span class="contact-eyebrow">{% if LANGUAGE_CODE == 'fa' %}چیزهای خوب منتظرند{% else %}SOMETHING GOOD IS WAITING{% endif %}</span><h2>{% if LANGUAGE_CODE == 'fa' %}انتخاب بعدی‌تان را پیدا کنید.{% else %}Find your next favorite.{% endif %}</h2></div><a href="{% url 'storefront' %}">{% if LANGUAGE_CODE == 'fa' %}گشت‌وگذار در فروشگاه{% else %}Explore the store{% endif %}<span aria-hidden="true">↗</span></a></section>
   </div>
 </main>
-<script>
-(() => {
-  const form = document.getElementById('charsu-contact-form');
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const values = new FormData(form);
-    const subject = 'CHARSU / ' + values.get('topic');
-    const body = 'Name: ' + values.get('name') + '\nEmail: ' + values.get('email') + '\n\n' + values.get('message');
-    window.location.href = 'mailto:info@charsu.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-  });
-})();
-</script>
+
 {% endblock %}
