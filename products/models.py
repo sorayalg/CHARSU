@@ -3,6 +3,9 @@ from django.db import models
 from django.urls import reverse
 from django.contrib.auth import get_user_model
 from django.utils.text import slugify
+from django.core.exceptions import ValidationError
+from django.db.models import Case, F, When
+from decimal import Decimal
 
 
 from mptt.models import MPTTModel, TreeForeignKey
@@ -28,7 +31,16 @@ class Category(MPTTModel):
     def __str__(self):
         return self.name
 
+class ProductQuerySet(models.QuerySet):
+    def with_prices(self):
+        return self.annotate(catalog_price=Case(
+            When(discount_price__gt=0, discount_price__lt=F('price'), then=F('discount_price')),
+            default=F('price'), output_field=models.DecimalField(max_digits=10, decimal_places=2),
+        ))
+
+
 class Product(models.Model):
+    objects = ProductQuerySet.as_manager()
     category = models.ForeignKey(Category, on_delete=models.CASCADE, related_name='products')
 
     name = models.CharField(max_length=200)
@@ -50,6 +62,32 @@ class Product(models.Model):
 
     def get_absolute_url(self):
         return reverse ('product_detail', kwargs={'slug': self.slug})
+
+    @property
+    def has_discount(self):
+        return self.discount_price is not None and Decimal('0') < Decimal(str(self.discount_price)) < Decimal(str(self.price))
+
+    @property
+    def effective_price(self):
+        return Decimal(str(self.discount_price if self.has_discount else self.price))
+
+    def clean(self):
+        super().clean()
+        errors = {}
+        values = {}
+        for name in ('price', 'discount_price'):
+            try:
+                values[name] = self._meta.get_field(name).to_python(getattr(self, name))
+            except ValidationError as exc:
+                errors[name] = exc.messages
+                values[name] = None
+        price, discount_price = values['price'], values['discount_price']
+        if price is not None and price <= 0:
+            errors['price'] = 'Price must be greater than zero. / قیمت باید بیشتر از صفر باشد.'
+        if discount_price is not None and price is not None and not 0 < discount_price < price:
+            errors['discount_price'] = 'Discount price must be greater than zero and lower than the regular price. / قیمت تخفیف باید بیشتر از صفر و کمتر از قیمت اصلی باشد.'
+        if errors:
+            raise ValidationError(errors)
 
     @property
     def can_purchase(self):

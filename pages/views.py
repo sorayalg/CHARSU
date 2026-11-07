@@ -30,7 +30,7 @@ def _storefront_page(request, page):
     # Start in English unless the visitor explicitly selected Persian.
     language = 'fa' if request.COOKIES.get(settings.LANGUAGE_COOKIE_NAME) == 'fa' else 'en'
     queryset = (
-        Product.objects.filter(is_available=True, stock__gt=0)
+        Product.objects.with_prices().filter(is_available=True, stock__gt=0)
         .select_related('category')
         .prefetch_related('images')
         .order_by('-created_at', '-pk')
@@ -45,7 +45,7 @@ def _storefront_page(request, page):
     if page == 'shop':
         queryset, filters, filter_params = apply_catalog_filters(queryset, request.GET)
     if sort in ('price', '-price'):
-        queryset = queryset.order_by(sort, 'pk')
+        queryset = queryset.order_by('catalog_price' if sort == 'price' else '-catalog_price', 'pk')
     elif sort == 'rating':
         queryset = with_catalog_rating(queryset).order_by(F('catalog_rating').desc(nulls_last=True), '-pk')
     pagination = Paginator(queryset, 12).get_page(request.GET.get('page', 1))
@@ -56,7 +56,8 @@ def _storefront_page(request, page):
         items.append({
             'id': product.pk,
             'name': product.name,
-            'price': str(product.price),
+            'price': str(product.effective_price),
+            'originalPrice': str(product.price) if product.has_discount else None,
             'categoryId': product.category_id,
             'category': product.category.name,
             'image': image.image.url if image and image.image else static('img/product/default.jpg'),

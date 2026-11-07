@@ -37,6 +37,7 @@ def with_catalog_rating(queryset):
 
 
 def apply_catalog_filters(queryset, params):
+    queryset = queryset.with_prices()
     category_ids = list(dict.fromkeys(
         int(value) for value in params.getlist('category')
         if value.isascii() and value.isdigit() and len(value) <= 9
@@ -61,15 +62,15 @@ def apply_catalog_filters(queryset, params):
         condition = Q()
         for key in selected['price']:
             minimum, maximum = PRICE_RANGES[key]
-            band = Q(price__gte=minimum)
+            band = Q(catalog_price__gte=minimum)
             if maximum is not None:
-                band &= Q(price__lt=maximum)
+                band &= Q(catalog_price__lt=maximum)
             condition |= band
         queryset = queryset.filter(condition)
     if selected['min_price']:
-        queryset = queryset.filter(price__gte=selected['min_price'])
+        queryset = queryset.filter(catalog_price__gte=selected['min_price'])
     if selected['max_price']:
-        queryset = queryset.filter(price__lte=selected['max_price'])
+        queryset = queryset.filter(catalog_price__lte=selected['max_price'])
     if selected['color']:
         names = Q(attribute__name__iexact='color') | Q(attribute__name__iexact='colour') | Q(attribute__name='رنگ')
         values = Q()
