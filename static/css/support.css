@@ -5,6 +5,10 @@
 .support-eyebrow { color:#986e50; font-size:11px; letter-spacing:2px; }
 .support-button,.support-filters button,.support-meta button { display:inline-flex; align-items:center; justify-content:center; border:1px solid #e0c1a7; border-radius:12px; padding:12px 20px; background:#ffe1c4; color:#633d28; font:inherit; font-size:13px; cursor:pointer; text-decoration:none; gap:12px; }
 .support-button:hover,.support-filters button:hover,.support-meta button:hover { background:#f9cda8; }
+.support-heading .support-new-ticket-button { align-self:center; flex-shrink:0; min-height:44px; padding:8px 14px; gap:10px; border:1px solid #ddcfe8; border-radius:13px; background:linear-gradient(135deg,#fff,#f6f0fa); color:#75508d; font-size:13px; font-weight:600; line-height:1.5; white-space:nowrap; box-shadow:0 3px 10px #68418508; transition:background .18s,border-color .18s,box-shadow .18s; }
+.support-heading .support-new-ticket-button:hover { border-color:#b698ca; background:#f0e7f7; box-shadow:0 4px 14px #68418514; }
+.support-new-ticket-icon { display:grid; place-items:center; width:27px; height:27px; border-radius:9px; background:linear-gradient(145deg,#a17cc0,#7c559b); color:#fff; }
+.support-new-ticket-icon svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; }
 .support-link { display:inline-block; margin-block:8px 20px; color:#80558d; font-size:13px; text-underline-offset:4px; }
 .support-muted,.support-ticket-card time,.support-meta time { color:#7c7385; font-size:12px; line-height:1.9; }
 .support-filters { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-block:24px; }
