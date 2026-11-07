@@ -1,0 +1,24 @@
+{% extends 'admin/base_site.html' %}
+{% load i18n %}
+{% block breadcrumbs %}
+<div class="breadcrumbs"><a href="{% url 'admin:index' %}">{% translate 'Home' %}</a> &rsaquo; <a href="{% url 'admin:products_product_changelist' %}">{{ opts.verbose_name_plural|capfirst }}</a> &rsaquo; {{ title }}</div>
+{% endblock %}
+{% block content %}
+<div style="max-width:900px">
+ <p><strong>{{ selected_count }}</strong> products selected / محصول انتخاب شده</p>
+ <p>Replaces existing product discounts using each product's regular price. Running this again does not stack discounts.<br>تخفیف‌های قبلی محصولات انتخاب‌شده جایگزین می‌شوند. مبنای محاسبه قیمت اصلی است و اجرای مجدد باعث تخفیف مضاعف نمی‌شود.</p>
+ <p>For example, 10% changes a $100 product to $90. Enter 0 to clear discounts.<br>مثلاً با ۱۰٪ تخفیف، قیمت ۱۰۰ دلار به ۹۰ دلار می‌رسد. برای حذف تخفیف، صفر وارد کنید.</p>
+ <form method="post">{% csrf_token %}
+  {{ form.as_p }}
+  <input type="hidden" name="action" value="percentage_discount">
+  <input type="hidden" name="select_across" value="{{ select_across }}">
+  {% for selected_id in selected_ids %}<input type="hidden" name="{{ selection_name }}" value="{{ selected_id }}">{% endfor %}
+  <h2>Selected products (first 5) / نمونهٔ محصولات انتخاب‌شده</h2>
+  <table><thead><tr><th>Product / محصول</th><th>Regular price / قیمت اصلی</th><th>Current purchase price / قیمت خرید فعلی</th></tr></thead><tbody>
+   {% for product in preview_products %}<tr><td>{{ product.name }}</td><td dir="ltr">$ {{ product.price }}</td><td dir="ltr">$ {{ product.effective_price }}</td></tr>{% endfor %}
+  </tbody></table>
+  <p>Existing orders keep their recorded prices. Very small prices that cannot support this percentage after rounding are skipped.<br>قیمت سفارش‌های قبلی تغییر نمی‌کند. تخفیف‌هایی که بعد از گردکردن قابل اعمال نباشند، رد می‌شوند.</p>
+  <div class="submit-row"><input type="submit" name="apply_discount" value="Apply discount / اعمال تخفیف" class="default"><a href="{{ request.get_full_path }}" class="closelink">Cancel / انصراف</a></div>
+ </form>
+</div>
+{% endblock %}
