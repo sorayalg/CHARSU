@@ -15,7 +15,7 @@ from pathlib import Path
 
 from environs import Env
 env = Env()
-env.read_env()
+env.read_env(Path(__file__).resolve().parent.parent / '.env')
 
 
 
@@ -35,9 +35,13 @@ DEBUG = env.bool('DEBUG')
 
 ALLOWED_HOSTS = env.list('ALLOWED_HOSTS')
 
-ZARINPAL_MERCHANT_ID = env.str("ZARINPAL_MERCHANT_ID")
+ZARINPAL_MERCHANT_ID = env.str("ZARINPAL_MERCHANT_ID", "")
 ZARINPAL_SANDBOX = env.bool("ZARINPAL_SANDBOX", True)
-USD_TO_TOMAN_RATE = 170000
+ZARINPAL_TEST_MERCHANT_ID = env.str('ZARINPAL_TEST_MERCHANT_ID', ZARINPAL_MERCHANT_ID if ZARINPAL_SANDBOX else '')
+ZARINPAL_LIVE_MERCHANT_ID = env.str('ZARINPAL_LIVE_MERCHANT_ID', ZARINPAL_MERCHANT_ID if not ZARINPAL_SANDBOX else '')
+ZARINPAL_LIVE_ENABLED = env.bool('ZARINPAL_LIVE_ENABLED', False)
+USD_TO_TOMAN_RATE = env.decimal('USD_TO_TOMAN_RATE', '170000')
+PAYMENT_TIMEOUT = 10
 SHIPPING_FEE_TOMAN = env.int('SHIPPING_FEE_TOMAN', 100000)
 
 # Application definition

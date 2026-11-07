@@ -1,1 +1,9 @@
 /venv
+.env
+.env.*
+!.env.example
+.git
+.codex
+.agents
+__pycache__
+*.log
