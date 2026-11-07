@@ -1,5 +1,5 @@
 import React from 'react';
-import { data, lang, Icon, ProductImage, money } from './shared';
+import { data, lang, Icon, ProductImage, ProductPrice } from './shared';
 
 export function StoreIntroduction() {
  const categories = data.categories.slice(0, 3).map(category => category.name);
@@ -22,7 +22,7 @@ export default function LandingProducts() {
   <div className="landing-products-grid">
    {products.map(product => <article className="landing-product" key={product.id}>
     <a className="landing-product-image" href={product.url}><ProductImage product={product} loading="lazy"/></a>
-    <div className="landing-product-copy"><span>{product.category}</span><h3><a href={product.url}>{product.name}</a></h3><div><strong dir="ltr">{money.format(Number(product.price))}</strong><a className="landing-product-details" href={product.url} aria-label={`${lang === 'fa' ? 'مشاهده محصول' : 'View product'}: ${product.name}`}><Icon kind="diagonal" size={19}/></a></div></div>
+    <div className="landing-product-copy"><span>{product.category}</span><h3><a href={product.url}>{product.name}</a></h3><div><ProductPrice product={product}/><a className="landing-product-details" href={product.url} aria-label={`${lang === 'fa' ? 'مشاهده محصول' : 'View product'}: ${product.name}`}><Icon kind="diagonal" size={19}/></a></div></div>
    </article>)}
   </div>
  </section>;

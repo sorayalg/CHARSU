@@ -23,6 +23,11 @@
       if (!item) { row.remove(); return; }
       row.querySelector('[data-cart-item-quantity]').textContent = numbers.format(item.quantity);
       row.querySelector('[data-cart-unit-price]').textContent = money.format(Number(item.price));
+      const original = row.querySelector('[data-cart-original-price]');
+      if (original) {
+        original.hidden = item.original_price == null;
+        original.textContent = item.original_price == null ? '' : money.format(Number(item.original_price));
+      }
       row.querySelector('[data-cart-line-total]').textContent = money.format(Number(item.total));
       const busy = row.getAttribute('aria-busy') === 'true';
       row.querySelector('[data-cart-action="increase"] button').disabled = busy || !item.available || item.quantity >= item.limit;

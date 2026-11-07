@@ -1,0 +1,11 @@
+.product-price { display:inline-flex; flex-direction:column; align-items:flex-start; gap:4px; line-height:1.5; vertical-align:middle; }
+.pricing-original,.product-price del { font-size:11px; font-weight:400; color:#93869d; text-decoration:line-through; text-decoration-thickness:1px; white-space:nowrap; }
+.product-price .price-current { font-weight:700; }
+.pd-price-row .product-price { flex-shrink:0; }
+.pd-price-row .pricing-original { font-size:14px; }
+.cart-unit-price { flex-wrap:wrap; }
+.cart-unit-price .pricing-original { margin-inline-end:6px; }
+.pricing-original[hidden] { display:none; }
+.checkout-items .product-price { align-items:flex-end; }
+.checkout-items li>.product-price { flex-shrink:0; font-size:11px; }
+.checkout-items .pricing-original { font-size:10px; }

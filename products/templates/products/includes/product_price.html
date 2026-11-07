@@ -1,0 +1,4 @@
+<span class="product-price" dir="ltr">
+ {% if priced_product.has_discount %}<del class="pricing-original" aria-label="{% if LANGUAGE_CODE == 'fa' %}قیمت اصلی{% else %}Regular price{% endif %}">$ {{ priced_product.price }}</del>{% endif %}
+ <strong class="{{ price_class }} price-current" aria-label="{% if LANGUAGE_CODE == 'fa' %}قیمت خرید{% else %}Purchase price{% endif %}">$ {{ priced_product.effective_price }}</strong>
+</span>

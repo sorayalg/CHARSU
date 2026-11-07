@@ -28,6 +28,7 @@
     <link rel="stylesheet" href="{% static 'css/purchase-progress.css' %}?v=2">
     <script src="{% static 'js/purchase-progress.js' %}?v=3" defer></script>
     <link rel="stylesheet" href="{% static 'css/site-layout.css' %}?v=shared-shell-1">
+    <link rel="stylesheet" href="{% static 'css/discounts.css' %}">
 </head>
 
 <body id="page-top" class="charsu-site {% block purchase_body_class %}{% endblock %} {% if LANGUAGE_CODE == 'fa' %}rtl{% else %}ltr{% endif %} {% block body_class %}{% endblock %}">
@@ -80,7 +81,7 @@
 {% endblock legacy_scripts %}
 <script src="{% static 'js/site-header.js' %}" defer></script>
 <script src="{% static 'js/notifications.js' %}?v=cart-mutations-3" defer></script>
-<script src="{% static 'js/cart-live.js' %}?v=cart-mutations-3" defer></script>
+<script src="{% static 'js/cart-live.js' %}?v=product-discounts-1" defer></script>
 {% block extra_scripts %}{% endblock %}
 </body>
 </html>

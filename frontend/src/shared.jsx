@@ -36,4 +36,10 @@ export function shopLink(changes={}){
   for(const [key,value]of Object.entries(state))for(const item of Array.isArray(value)?value:[value])if(item!==''&&item!=null)params.append(key,String(item));
   return `${data.shopUrl}?${params}`;
 }
-export function ProductCard({product}){return <article className="catalog-card group"><a className="product-media" href={product.url}><span>{product.category}</span><ProductImage product={product} loading="lazy"/></a><div className="product-card-copy"><a href={product.url}><h3>{product.name}</h3></a><small>{product.category}</small><div className="product-bottom"><strong dir="ltr">{money.format(Number(product.price))}</strong><form data-cart-add="" method="post" action={product.addUrl}><input type="hidden" name="csrfmiddlewaretoken" value={data.csrfToken}/><input type="hidden" name="quantity" value="1"/><button type="submit" className="add-button" aria-label={`${t.add}: ${product.name}`} title={t.add}><Icon kind="bag" size={17}/><span className="product-add-label">{t.add}</span></button></form></div></div></article>;}
+export function ProductPrice({product}) {
+ return <span className="product-price" dir="ltr">
+  {product.originalPrice && <del className="pricing-original" aria-label={lang === 'fa' ? 'قیمت اصلی' : 'Regular price'}>{money.format(Number(product.originalPrice))}</del>}
+  <strong className="price-current">{money.format(Number(product.price))}</strong>
+ </span>;
+}
+export function ProductCard({product}){return <article className="catalog-card group"><a className="product-media" href={product.url}><span>{product.category}</span><ProductImage product={product} loading="lazy"/></a><div className="product-card-copy"><a href={product.url}><h3>{product.name}</h3></a><small>{product.category}</small><div className="product-bottom"><ProductPrice product={product}/><form data-cart-add="" method="post" action={product.addUrl}><input type="hidden" name="csrfmiddlewaretoken" value={data.csrfToken}/><input type="hidden" name="quantity" value="1"/><button type="submit" className="add-button" aria-label={`${t.add}: ${product.name}`} title={t.add}><Icon kind="bag" size={17}/><span className="product-add-label">{t.add}</span></button></form></div></div></article>;}
