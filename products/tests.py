@@ -11,7 +11,7 @@ class ProductViewsTest(TestCase):
         self.category = Category.objects.create(
             name="Electronics"
         )
-        self.product = Product.objects.create(stock=20,
+        self.product = Product.objects.create(stock=20, 
             name="Laptop",
             description="Gaming Laptop",
             price=1500,
