@@ -40,6 +40,31 @@ class TicketTests(TestCase):
                 self.assertTrue(response.context['ticket_form'].errors)
         self.assertEqual(Ticket.objects.count(), 1)
 
+    def test_contact_shows_five_latest_tickets_and_total_for_current_customer_only(self):
+        foreign = create_ticket(self.other, subject='Private foreign ticket', category='general', body='Private')
+        own = [create_ticket(self.customer, subject=f'Contact ticket {i}', category='general', body='Help') for i in range(6)]
+        response = self.client.get(reverse('contactus'))
+        self.assertEqual(response.context['ticket_count'], 7)
+        self.assertEqual(list(response.context['recent_tickets']), list(reversed(own[1:])))
+        self.assertContains(response, reverse('ticket_list'))
+        self.assertContains(response, own[-1].get_absolute_url())
+        self.assertNotContains(response, foreign.subject)
+        self.assertNotContains(response, own[0].subject)
+        self.assertNotContains(response, self.ticket.subject)
+        update_ticket(self.ticket.pk, self.staff, staff=True, body='New support reply')
+        response = self.client.get(reverse('contactus'))
+        self.assertEqual(response.context['recent_tickets'][0], self.ticket)
+        self.assertContains(response, 'Waiting for your reply')
+
+    def test_contact_history_has_empty_state_and_does_not_leak_to_guests(self):
+        self.client.force_login(self.other)
+        response = self.client.get(reverse('contactus'))
+        self.assertContains(response, "You haven't submitted a ticket yet.")
+        self.client.logout()
+        response = self.client.get(reverse('contactus'))
+        self.assertNotContains(response, 'my-tickets-title')
+        self.assertNotContains(response, self.ticket.subject)
+
     def test_anonymous_users_can_read_contact_but_cannot_create_or_read_tickets(self):
         self.client.logout()
         self.assertContains(self.client.get(reverse('contactus')), 'Sign in to contact support')

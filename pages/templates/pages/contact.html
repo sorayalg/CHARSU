@@ -10,6 +10,22 @@
       <div><span class="contact-eyebrow">CHARSU / {% if LANGUAGE_CODE == 'fa' %}در ارتباط باشیم{% else %}LET’S TALK{% endif %}</span><h1>{% if LANGUAGE_CODE == 'fa' %}یک گفت‌وگوی خوب،<br><em>از همین‌جا شروع می‌شود.</em>{% else %}Good conversations.<br><em>Start right here.</em>{% endif %}</h1></div>
       <p>{% if LANGUAGE_CODE == 'fa' %}دربارهٔ محصولات، سفارش یا تجربهٔ خریدتان سؤالی دارید؟ خوشحال می‌شویم از شما بشنویم.{% else %}A question about a product, your order, or your next find? We’d love to hear from you.{% endif %}</p>
     </header>
+    {% if user.is_authenticated %}
+    <section class="contact-ticket-history" aria-labelledby="my-tickets-title">
+      <div class="support-heading">
+        <div><span class="contact-eyebrow">{% if LANGUAGE_CODE == 'fa' %}پیگیری درخواست‌ها{% else %}YOUR CONVERSATIONS{% endif %}</span><h2 id="my-tickets-title">{% if LANGUAGE_CODE == 'fa' %}تیکت‌های من{% else %}My tickets{% endif %} <span class="support-ticket-count">{{ ticket_count }}</span></h2></div>
+        <a class="support-button" href="{% url 'ticket_list' %}">{% if LANGUAGE_CODE == 'fa' %}مشاهدهٔ همه{% else %}View all tickets{% endif %} ↗</a>
+      </div>
+      <p class="support-muted">{% if LANGUAGE_CODE == 'fa' %}۵ تیکت اخیر شما؛ برای مشاهدهٔ پاسخ‌ها و ادامهٔ گفتگو، تیکت را انتخاب کنید.{% else %}Your five most recently updated tickets. Select one to read replies and continue the conversation.{% endif %}</p>
+      <div class="support-list">
+        {% for ticket in recent_tickets %}
+          {% include 'pages/tickets/card.html' %}
+        {% empty %}
+          <div class="support-empty"><p>{% if LANGUAGE_CODE == 'fa' %}هنوز تیکتی ثبت نکرده‌اید. از فرم پایین اولین تیکت خود را ارسال کنید.{% else %}You haven't submitted a ticket yet. Send your first message using the form below.{% endif %}</p></div>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
     <div class="contact-layout">
       <section class="contact-compose" aria-labelledby="compose-title">
         <div class="contact-section-top"><span class="contact-index">01 / {% if LANGUAGE_CODE == 'fa' %}پیام شما{% else %}YOUR MESSAGE{% endif %}</span><span class="contact-mini-icon" aria-hidden="true">↗</span></div>

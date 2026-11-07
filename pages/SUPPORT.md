@@ -4,6 +4,8 @@ Customers sign in at `/contactus/` to submit a subject, category and message.
 Successful submissions redirect to a private conversation with a UUID tracking
 reference. `/support/` lists the signed-in customer's tickets, with status
 filtering and pagination. The account menu also links to this page.
+The contact page shows the customer's five most recently updated tickets,
+their statuses and total ticket count, with a link to the complete list.
 
 ## Conversation states
 

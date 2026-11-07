@@ -1,0 +1,8 @@
+<a class="support-ticket-card" href="{{ ticket.get_absolute_url }}">
+ <div>
+  <h2 dir="auto">{{ ticket.subject }}</h2>
+  <p class="support-reference" dir="ltr">{{ ticket.reference }}</p>
+  <time datetime="{{ ticket.updated_at|date:'c' }}">{% if LANGUAGE_CODE == 'fa' %}آخرین به‌روزرسانی:{% else %}Last updated:{% endif %} {{ ticket.updated_at|date:'Y/m/d H:i' }}</time>
+ </div>
+ {% include 'pages/tickets/status.html' %}
+</a>
