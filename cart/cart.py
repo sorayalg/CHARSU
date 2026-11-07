@@ -49,8 +49,10 @@ class Cart:
             yield {
                 "product": product,
                 "quantity": item["quantity"],
-                "price": product.price,
-                "total_price": product.price * item["quantity"],
+                "price": product.effective_price,
+                "original_price": product.price if product.has_discount else None,
+                "original_total": product.price * item["quantity"] if product.has_discount else None,
+                "total_price": product.effective_price * item["quantity"],
             }
     def __len__(self):
         return sum(item["quantity"] for item in self.cart.values())
@@ -60,7 +62,7 @@ class Cart:
         products = Product.objects.filter(id__in=product_ids)
 
         return sum(
-            product.price * self.cart[str(product.id)]["quantity"]
+            product.effective_price * self.cart[str(product.id)]["quantity"]
             for product in products
         )
 

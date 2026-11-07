@@ -148,7 +148,7 @@ class LiveCartTests(TestCase):
         self.assertEqual(cart['total'], '26.00')
         self.assertEqual(cart['shipping_fee_toman'], 100000)
         self.assertEqual(cart['items'], [{
-            'id': self.product.pk, 'quantity': 2, 'price': '12.50', 'total': '25.00',
+            'id': self.product.pk, 'quantity': 2, 'price': '12.50', 'original_price': None, 'total': '25.00',
             'limit': 4, 'available': True,
         }])
         response = self.client.post(reverse('cart:decrease_quantity', args=[self.product.slug]), HTTP_ACCEPT='application/json')

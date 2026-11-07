@@ -58,7 +58,10 @@ def checkout(request):
                         product = products[item['product'].pk]
                         if not isinstance(item['quantity'], int) or not 1 <= item['quantity'] <= 20:
                             raise ValidationError('Invalid item quantity. Please review your cart.')
-                        item.update(product=product, price=product.price, total_price=product.price * item['quantity'])
+                        item.update(product=product, price=product.effective_price,
+                                    original_price=product.price if product.has_discount else None,
+                                    original_total=product.price * item['quantity'] if product.has_discount else None,
+                                    total_price=product.effective_price * item['quantity'])
                     order.subtotal = sum(item['total_price'] for item in items)
                     order.total_price = order.subtotal + order.shipping_cost - order.discount
                     order.save()

@@ -28,6 +28,7 @@ def _cart_response(cart, ok, message, status=200, detailed=False):
                 'id': item['product'].pk,
                 'quantity': item['quantity'],
                 'price': format(item['price'], '.2f'),
+                'original_price': format(item['original_price'], '.2f') if item['original_price'] is not None else None,
                 'total': format(item['total_price'], '.2f'),
                 'limit': item['product'].cart_limit,
                 'available': item['product'].can_purchase,
