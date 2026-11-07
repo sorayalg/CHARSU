@@ -7,13 +7,6 @@ export default function Shop() {
   ? {products:'محصولات', newest:'جدیدترین', ratings:'امتیاز', low:'ارزان‌ترین', high:'گران‌ترین'}
   : {products:'Products', newest:'Newest', ratings:'Ratings', low:'Price ↑', high:'Price ↓'};
  return <main id="main" className="shop-layout shell shop-streamlined shop-dashboard">
-  <nav className="shop-icon-rail" aria-label={t.menu}>
-   <a href={data.homeUrl} title={t.home} aria-label={t.home}><Icon kind="home"/></a>
-   <a href={data.shopUrl} className="active" title={t.shop} aria-label={t.shop} aria-current="page"><Icon kind="shop"/></a>
-   <a href="#shop-filters" title={t.categories} aria-label={t.categories}><Icon kind="grid"/></a>
-   <a href={data.cartUrl} title={t.bag} aria-label={t.bag}><Icon kind="bag"/></a>
-   <a href={data.contactUrl} title={t.contact} aria-label={t.contact}><Icon kind="contact"/></a>
-  </nav>
   <Filters/>
   <div className="shop-content">
    <section className="catalog-section" id="catalog" aria-label={t.recommendations}>

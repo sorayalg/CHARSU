@@ -88,7 +88,7 @@ export default function Journey(){
      setProgress(furthest);
     },
     scrollTrigger:{
-     trigger:section,start:'top top',end:'+=3000',scrub:reduced?true:1,
+     trigger:section,start:()=>window.matchMedia('(max-width:700px)').matches?'top 82px':'top 16px',end:'+=3000',scrub:reduced?true:1,
      pin:true,anticipatePin:1,invalidateOnRefresh:true,
      onLeaveBack:self=>{
       // Finish the old scrub before resetting so it cannot restore stale progress.

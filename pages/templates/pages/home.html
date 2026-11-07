@@ -1,7 +1,7 @@
 {% extends '_base.html' %}
 {% load static %}
 {% block title %}{% if landing_language == 'fa' %}CHARSU — {% if storefront_page == 'shop' %}فروشگاه{% else %}از سبد خرید تا در خانه{% endif %}{% else %}CHARSU — {% if storefront_page == 'shop' %}Store{% else %}From cart to doorstep{% endif %}{% endif %}{% endblock %}
-{% block page_styles %}<link rel="stylesheet" href="{% static 'landing/style.css' %}?v=gsap-journey-6">{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="{% static 'landing/style.css' %}?v=shared-shell-8">{% endblock %}
 {% block body_class %}{% if storefront_page == 'shop' %}shop-page{% else %}landing-page{% endif %}{% endblock %}
 {% block cart_sidebar %}{% endblock %}
 {% block content %}
@@ -10,4 +10,4 @@
   <noscript>{% if landing_language == 'fa' %}<p>برای نمایش صفحه جاوااسکریپت را فعال کنید.</p><a href="{% url 'storefront' %}">مشاهدهٔ فروشگاه</a>{% else %}<p>Enable JavaScript to view this page.</p><a href="{% url 'storefront' %}">Browse the store</a>{% endif %}</noscript>
 {% endblock %}
 {% block legacy_scripts %}{% endblock %}
-{% block extra_scripts %}<script type="module" src="{% static 'landing/app.js' %}?v=gsap-journey-6"></script>{% endblock %}
+{% block extra_scripts %}<script type="module" src="{% static 'landing/app.js' %}?v=shared-shell-8"></script>{% endblock %}

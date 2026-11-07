@@ -62,3 +62,13 @@ Tailwind scans only frontend source files. No images, fonts or JS require a CDN.
 Use `npm.cmd run dev` to rebuild on source changes, then refresh Django. Generated
 assets are included in `static/landing/`. Build before deployment and run Django's
 `collectstatic` as usual. No separate frontend server is needed.
+
+## Shared page layout
+
+`templates/_base.html` places every page inside a shared workspace. The navigation
+rail lives in its own column; its sticky parent ends before the footer. On mobile
+it becomes a horizontal navigation bar. Account controls remain inside this rail.
+The shop does not render a second navigation. `static/css/site-layout.css` owns
+shared widths, gutters, cards, responsive page layouts and account settings styles.
+Keep the workspace and content ancestors free of overflow scrolling and transforms
+so the rail and the GSAP landing pin keep their document-relative boundaries.
