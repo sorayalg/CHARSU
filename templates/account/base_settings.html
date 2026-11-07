@@ -1,0 +1,7 @@
+{% extends '_base.html' %}
+{% block page_content %}
+<main class="account-settings-page" id="main"><section class="site-settings-card">
+ <span class="profile-eyebrow">CHARSU / {% if LANGUAGE_CODE == 'fa' %}حساب شما{% else %}YOUR ACCOUNT{% endif %}</span>
+ {% block content %}{% endblock %}
+</section></main>
+{% endblock %}

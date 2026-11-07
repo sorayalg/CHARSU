@@ -1,0 +1,8 @@
+{% extends '_base.html' %}
+{% block title %}{% block head_title %}{% endblock %}{% endblock %}
+{% block page_content %}
+<main class="account-settings-page" id="main"><section class="site-settings-card">
+ {% block content %}{% endblock %}
+</section></main>
+{% endblock %}
+{% block extra_scripts %}{% block extra_body %}{% endblock %}{% endblock %}
