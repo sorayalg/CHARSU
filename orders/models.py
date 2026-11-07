@@ -20,6 +20,15 @@ class Order(models.Model):
         related_name="orders"
     )
 
+    payment_provider = models.CharField(max_length=20, default='zarinpal', choices=[
+        ('zarinpal', 'Zarinpal (test)'), ('zarinpal_live', 'Zarinpal (live)'),
+    ])
+    stock_reserved = models.BooleanField(default=False, editable=False)
+    shipping_method = models.CharField(max_length=100, default='Standard delivery')
+    shipping_fee_toman = models.PositiveBigIntegerField(default=0, editable=False)
+    tracking_code = models.CharField(max_length=100, blank=True)
+    shipped_at = models.DateTimeField(null=True, blank=True)
+
     # Customer information at purchase time
     first_name = models.CharField(max_length=100)
     last_name = models.CharField(max_length=100)
