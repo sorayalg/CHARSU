@@ -12,7 +12,7 @@
 .contact-page h1 { font-family:inherit; font-size:clamp(32px,3.8vw,54px); line-height:1.22; letter-spacing:-2px; font-weight:500; margin:18px 0 0; text-transform:none; }
 .contact-page h1 em { color:#ad673a; font-style:normal; }
 .contact-heading>p { max-width:295px; font-size:13px; line-height:1.9; color:var(--contact-muted); margin:0 0 5px; }
-.contact-layout { display:grid; grid-template-columns:1.4fr 1fr; gap:24px; padding-bottom:40px; align-items:stretch; }
+.contact-layout { display:grid; grid-template-columns:minmax(0,1fr); gap:24px; padding-bottom:40px; align-items:stretch; }
 .contact-compose { border:1px solid var(--contact-line); border-radius:22px; padding:32px 36px; background:#fff; }
 .contact-section-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; }
 .contact-index { color:#8a8690; font-size:9px; }
@@ -51,6 +51,6 @@
 [dir=rtl] .contact-page :is(h1,h2,.contact-eyebrow,.contact-index) { letter-spacing:0; }
 [dir=rtl] .contact-page h1 { line-height:1.6; font-size:clamp(29px,3.2vw,46px); }
 [dir=rtl] .contact-details h2 { line-height:1.65; font-size:29px; }
-@media(max-width:1000px) { .contact-shell { width:calc(100% - 48px); } .contact-compose,.contact-details { padding:28px 24px; } .contact-layout { gap:18px; grid-template-columns:1.2fr 1fr; } .contact-submit-row { align-items:start; flex-direction:column; gap:12px; } .contact-heading { gap:25px; } }
+@media(max-width:1000px) { .contact-shell { width:calc(100% - 48px); } .contact-compose,.contact-details { padding:28px 24px; } .contact-layout { gap:18px; grid-template-columns:minmax(0,1fr); } .contact-submit-row { align-items:start; flex-direction:column; gap:12px; } .contact-heading { gap:25px; } }
 @media(max-width:700px) { .contact-heading { display:block; padding:35px 0 28px; } .contact-heading>p { margin-top:22px; max-width:380px; } .contact-layout { grid-template-columns:1fr; } .contact-details h2 br { display:none; } .contact-details h2 { font-size:28px; } .contact-fields { grid-template-columns:1fr; gap:0; } .contact-shop-note { align-items:start; flex-direction:column; padding-bottom:34px; } .contact-shop-note h2 { font-size:22px; } .contact-submit-row { flex-direction:row; align-items:center; } }
 @media(max-width:400px) { .contact-shell { width:calc(100% - 32px); } .contact-compose,.contact-details { padding:24px 20px; } .contact-submit-row { flex-direction:column; align-items:start; } .contact-page h1 { letter-spacing:-1px; } }

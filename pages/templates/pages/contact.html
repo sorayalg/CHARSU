@@ -1,7 +1,7 @@
 {% extends '_base.html' %}
 {% load static i18n %}
 {% block title %}{% if LANGUAGE_CODE == 'fa' %}تماس با ما{% else %}Contact us{% endif %}{% endblock %}
-{% block extra_head %}<link rel="stylesheet" href="{% static 'css/contact.css' %}"><link rel="stylesheet" href="{% static 'css/support.css' %}">{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/contact.css' %}?v=tickets-only-1"><link rel="stylesheet" href="{% static 'css/support.css' %}">{% endblock %}
 {% block content %}
 <main class="contact-page" id="main">
   <div class="contact-shell">
@@ -45,16 +45,6 @@
         <div class="support-signin"><p>{% if LANGUAGE_CODE == 'fa' %}برای ثبت تیکت و پیگیری پاسخ‌ها، وارد حساب خود شوید.{% else %}Sign in to submit a ticket and follow the conversation.{% endif %}</p><a class="support-button" href="{% url 'account_login' %}?next={{ request.path|urlencode }}">{% if LANGUAGE_CODE == 'fa' %}ورود و ثبت تیکت{% else %}Sign in to contact support{% endif %}</a></div>
         {% endif %}
       </section>
-      <aside class="contact-details" aria-labelledby="contact-details-title">
-        <span class="contact-index">02 / {% if LANGUAGE_CODE == 'fa' %}راه‌های ارتباط{% else %}FIND US HERE{% endif %}</span>
-        <h2 id="contact-details-title">{% if LANGUAGE_CODE == 'fa' %}پشت هر خرید،<br>یک تیم همراه شماست.{% else %}Real people.<br>Here for you.{% endif %}</h2>
-        <p class="contact-details-intro">{% if LANGUAGE_CODE == 'fa' %}هر راهی که برایتان راحت‌تر است انتخاب کنید.{% else %}Reach out in the way that feels right for you.{% endif %}</p>
-        <div class="contact-channel"><span class="contact-channel-icon" aria-hidden="true">@</span><div><h3>{% if LANGUAGE_CODE == 'fa' %}برایمان بنویسید{% else %}Drop us a line{% endif %}</h3><a href="mailto:info@charsu.com" dir="ltr">info@charsu.com <span aria-hidden="true">↗</span></a></div></div>
-        <div class="contact-channel"><span class="contact-channel-icon" aria-hidden="true">↗</span><div><h3>{% if LANGUAGE_CODE == 'fa' %}تماس تلفنی{% else %}Give us a call{% endif %}</h3><a href="tel:+98912345678" dir="ltr">+98 912 345 678 <span aria-hidden="true">↗</span></a></div></div>
-        <div class="contact-channel"><span class="contact-channel-icon" aria-hidden="true">↗</span><div><h3>{% if LANGUAGE_CODE == 'fa' %}نشانی ما{% else %}Where we are{% endif %}</h3><p>{% if LANGUAGE_CODE == 'fa' %}ایران، خیابان آرژانتین{% else %}Argentina street, Iran{% endif %}</p></div></div>
-        <a class="contact-instagram" href="https://instagram.com/charsu.shop"><span>Instagram <small dir="ltr">@charsu.shop</small></span><span aria-hidden="true">↗</span></a>
-        <span class="contact-watermark" aria-hidden="true">C↗</span>
-      </aside>
     </div>
     <section class="contact-shop-note"><div><span class="contact-eyebrow">{% if LANGUAGE_CODE == 'fa' %}چیزهای خوب منتظرند{% else %}SOMETHING GOOD IS WAITING{% endif %}</span><h2>{% if LANGUAGE_CODE == 'fa' %}انتخاب بعدی‌تان را پیدا کنید.{% else %}Find your next favorite.{% endif %}</h2></div><a href="{% url 'storefront' %}">{% if LANGUAGE_CODE == 'fa' %}گشت‌وگذار در فروشگاه{% else %}Explore the store{% endif %}<span aria-hidden="true">↗</span></a></section>
   </div>
