@@ -6,7 +6,7 @@ from django.contrib.admin.helpers import ACTION_CHECKBOX_NAME
 from django.db import transaction
 from django.template.response import TemplateResponse
 
-from .admin_forms import PercentageDiscountForm
+from .admin_forms import PercentageDiscountForm, ProductPricingAdminForm, current_discount_percentage
 from .pricing import apply_percentage_discount
 
 @admin.register(Category)
@@ -25,12 +25,29 @@ class AttributeValueInline(admin.TabularInline):
 
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
-    list_display = ('name','product_type','category','price','discount_price','effective_price','stock','is_available')
-    list_editable = ('stock', 'is_available')
+    form = ProductPricingAdminForm
+    list_display = ('name','product_type','category','price','discount_price','discount_percentage','effective_price','stock','is_available')
+    list_editable = ('price', 'discount_price', 'stock', 'is_available')
+    readonly_fields = ('effective_price',)
+    fields = ('name', 'slug', 'category', 'product_type', 'description', 'price',
+              'discount_price', 'discount_percentage', 'effective_price', 'stock', 'is_available')
     search_fields = ('name',)
     list_filter = ('category',)
     inlines = [ProductImageInline , AttributeValueInline]
     actions = ['percentage_discount']
+
+    @admin.display(description='Discount % / درصد تخفیف')
+    def discount_percentage(self, obj):
+        value = current_discount_percentage(obj)
+        return f'{value}%' if value is not None else '—'
+
+    @admin.display(description='Purchase price / قیمت خرید')
+    def effective_price(self, obj):
+        return obj.effective_price if obj is not None and obj.price is not None else '—'
+
+    def get_changelist_form(self, request, **kwargs):
+        kwargs.setdefault('form', ProductPricingAdminForm)
+        return super().get_changelist_form(request, **kwargs)
 
     @admin.action(description='Apply percentage discount / اعمال تخفیف درصدی', permissions=['change'])
     @transaction.atomic

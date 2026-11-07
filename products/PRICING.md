@@ -6,6 +6,15 @@ Product validation rejects zero/negative prices and discounts equal to or above
 the regular price. For legacy records written without validation, invalid
 discounts are ignored and the regular price is used.
 
+The product list and individual product form both allow editing the regular
+price, sale price and **Discount % / درصد تخفیف**. On the product list, click
+**Save** after editing a row. Changing the percentage calculates the sale price
+from the regular price. Changing only the sale price preserves the entered
+amount and updates the displayed percentage on reload. The percentage is derived
+from stored prices and rounded to two decimal places, not stored separately.
+Enter `0` in the percentage field or clear the sale price to remove a discount.
+If both values are edited, they must agree; conflicting edits show a form error.
+
 ## Percentage discounts in the admin
 
 1. Open Products in `/admin/`. Select products with the checkboxes.
