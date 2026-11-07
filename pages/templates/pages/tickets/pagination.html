@@ -1,0 +1,7 @@
+{% if page_obj.has_other_pages %}
+<nav class="support-pagination" aria-label="{% if LANGUAGE_CODE == 'fa' %}صفحه‌بندی{% else %}Pagination{% endif %}">
+ {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}&amp;status={{ selected_status|urlencode }}&amp;sort={{ selected_sort|urlencode }}">{% if LANGUAGE_CODE == 'fa' %}قبلی{% else %}Previous{% endif %}</a>{% endif %}
+ <span>{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+ {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}&amp;status={{ selected_status|urlencode }}&amp;sort={{ selected_sort|urlencode }}">{% if LANGUAGE_CODE == 'fa' %}بعدی{% else %}Next{% endif %}</a>{% endif %}
+</nav>
+{% endif %}

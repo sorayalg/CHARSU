@@ -4,8 +4,14 @@ Customers sign in at `/contactus/` to submit a subject, category and message.
 Successful submissions redirect to a private conversation with a UUID tracking
 reference. `/support/` lists the signed-in customer's tickets, with status
 filtering and pagination. The account menu also links to this page.
-The contact page shows the customer's five most recently updated tickets,
-their statuses and total ticket count, with a link to the complete list.
+The contact page shows five tickets per page, with a link to the complete list.
+Both lists show status totals, clickable status filters and sorting by recent
+activity, newest creation or oldest creation. Filters and sorting are preserved
+when moving between pages. Counts always cover only the current customer's
+tickets. Cards show the ticket number, category, status, message count and
+relative time of the last activity; the full UUID remains on the detail page.
+The new-ticket form is collapsible and opens automatically on validation errors
+or when following the New ticket link.
 
 ## Conversation states
 

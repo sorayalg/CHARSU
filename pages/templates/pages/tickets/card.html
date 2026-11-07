@@ -1,8 +1,31 @@
-<a class="support-ticket-card" href="{{ ticket.get_absolute_url }}">
- <div>
-  <h2 dir="auto">{{ ticket.subject }}</h2>
-  <p class="support-reference" dir="ltr">{{ ticket.reference }}</p>
-  <time datetime="{{ ticket.updated_at|date:'c' }}">{% if LANGUAGE_CODE == 'fa' %}آخرین به‌روزرسانی:{% else %}Last updated:{% endif %} {{ ticket.updated_at|date:'Y/m/d H:i' }}</time>
+{% load ticket_ui %}
+<a class="support-ticket-card support-ticket-{{ ticket.status }}" href="{{ ticket.get_absolute_url }}">
+ <div class="support-card-strip">
+  {% if ticket.status == 'closed' %}
+   <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+   <span>{% if LANGUAGE_CODE == 'fa' %}تیکت بسته شده — برای ادامهٔ گفتگو آن را بازگشایی کنید{% else %}Ticket closed — reopen to continue the conversation{% endif %}</span>
+  {% elif ticket.status == 'waiting_customer' %}
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+   <span>{% if LANGUAGE_CODE == 'fa' %}پشتیبانی پاسخ داده — منتظر پاسخ شما هستیم{% else %}Support has replied — waiting for your response{% endif %}</span>
+  {% else %}
+   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+   <span>{% if LANGUAGE_CODE == 'fa' %}درخواست شما ثبت شده — در صف بررسی پشتیبانی{% else %}Your request is in the support queue{% endif %}</span>
+  {% endif %}
  </div>
- {% include 'pages/tickets/status.html' %}
+ <div class="support-card-content">
+  <span class="support-card-number" dir="ltr">#{{ ticket.pk }}</span>
+  <div class="support-card-copy">
+   <h2 dir="auto">{{ ticket.subject }}</h2>
+   <div class="support-card-tags">
+    {% include 'pages/tickets/status.html' %}
+    <span class="support-category">{% if LANGUAGE_CODE == 'fa' %}{% if ticket.category == 'order' %}سفارش{% elif ticket.category == 'payment' %}پرداخت{% elif ticket.category == 'product' %}محصول{% else %}عمومی{% endif %}{% else %}{{ ticket.category|capfirst }}{% endif %}</span>
+    {% if ticket.priority == 'high' %}<span class="support-priority">{% if LANGUAGE_CODE == 'fa' %}فوری{% else %}High priority{% endif %}</span>{% endif %}
+   </div>
+   <div class="support-card-meta">
+    <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><time datetime="{{ ticket.updated_at|date:'c' }}" title="{{ ticket.updated_at|date:'Y/m/d H:i' }}">{{ ticket.updated_at|ticket_age }}</time></span>
+    <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H8l-4 4V4Z"/></svg>{{ ticket.message_count }} {% if LANGUAGE_CODE == 'fa' %}پیام{% else %}messages{% endif %}</span>
+   </div>
+  </div>
+  <span class="support-card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span>
+ </div>
 </a>

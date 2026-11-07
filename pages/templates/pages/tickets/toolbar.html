@@ -1,0 +1,15 @@
+<div class="support-toolbar">
+ <nav class="support-tabs" aria-label="{% if LANGUAGE_CODE == 'fa' %}فیلتر وضعیت تیکت{% else %}Filter tickets by status{% endif %}">
+  {% for tab in status_tabs %}<a class="support-tab support-tab-{{ tab.value|default:'all' }} {% if selected_status == tab.value %}is-selected{% endif %}" href="?status={{ tab.value|urlencode }}&amp;sort={{ selected_sort|urlencode }}" {% if selected_status == tab.value %}aria-current="true"{% endif %}><span>{{ tab.label }}</span><strong>{{ tab.count }}</strong></a>{% endfor %}
+ </nav>
+ <form class="support-sort" method="get">
+  <input type="hidden" name="status" value="{{ selected_status }}">
+  <label for="support-sort">{% if LANGUAGE_CODE == 'fa' %}ترتیب:{% else %}Sort:{% endif %}</label>
+  <select id="support-sort" name="sort">
+   <option value="updated" {% if selected_sort == 'updated' %}selected{% endif %}>{% if LANGUAGE_CODE == 'fa' %}آخرین فعالیت{% else %}Recently updated{% endif %}</option>
+   <option value="newest" {% if selected_sort == 'newest' %}selected{% endif %}>{% if LANGUAGE_CODE == 'fa' %}جدیدترین اول{% else %}Newest first{% endif %}</option>
+   <option value="oldest" {% if selected_sort == 'oldest' %}selected{% endif %}>{% if LANGUAGE_CODE == 'fa' %}قدیمی‌ترین اول{% else %}Oldest first{% endif %}</option>
+  </select>
+  <button type="submit">{% if LANGUAGE_CODE == 'fa' %}اعمال{% else %}Apply{% endif %}</button>
+ </form>
+</div>

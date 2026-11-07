@@ -2,11 +2,11 @@
 {% block support_title %}{% if LANGUAGE_CODE == 'fa' %}تیکت‌های من{% else %}My tickets{% endif %}{% endblock %}
 {% block support_content %}
 <p class="support-muted">{% if LANGUAGE_CODE == 'fa' %}پاسخ‌های پشتیبانی و وضعیت درخواست‌های خود را اینجا دنبال کنید.{% else %}Follow support replies and the progress of your requests here.{% endif %}</p>
-<form class="support-filters" method="get"><label for="ticket-status">{% if LANGUAGE_CODE == 'fa' %}وضعیت{% else %}Status{% endif %}</label><select id="ticket-status" name="status"><option value="">{% if LANGUAGE_CODE == 'fa' %}همهٔ تیکت‌ها{% else %}All tickets{% endif %}</option>{% for value,label in statuses %}<option value="{{ value }}" {% if selected_status == value %}selected{% endif %}>{% if LANGUAGE_CODE == 'fa' %}{% if value == 'open' %}باز{% elif value == 'waiting_support' %}در انتظار پاسخ پشتیبانی{% elif value == 'waiting_customer' %}در انتظار پاسخ شما{% else %}بسته{% endif %}{% else %}{{ label }}{% endif %}</option>{% endfor %}</select><button type="submit">{% if LANGUAGE_CODE == 'fa' %}نمایش{% else %}Apply{% endif %}</button></form>
+{% include 'pages/tickets/toolbar.html' %}
 <div class="support-list">
 {% for ticket in page_obj %}
  {% include 'pages/tickets/card.html' %}
 {% empty %}<div class="support-empty"><h2>{% if LANGUAGE_CODE == 'fa' %}تیکتی یافت نشد.{% else %}No tickets found.{% endif %}</h2><p>{% if LANGUAGE_CODE == 'fa' %}برای شروع گفتگو، یک تیکت جدید ثبت کنید.{% else %}Create a new ticket to start a conversation.{% endif %}</p></div>{% endfor %}
 </div>
-{% if page_obj.has_other_pages %}<nav class="support-pagination" aria-label="{% if LANGUAGE_CODE == 'fa' %}صفحه‌بندی{% else %}Pagination{% endif %}">{% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}&amp;status={{ selected_status|urlencode }}">{% if LANGUAGE_CODE == 'fa' %}قبلی{% else %}Previous{% endif %}</a>{% endif %}<span>{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>{% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}&amp;status={{ selected_status|urlencode }}">{% if LANGUAGE_CODE == 'fa' %}بعدی{% else %}Next{% endif %}</a>{% endif %}</nav>{% endif %}
+{% include 'pages/tickets/pagination.html' %}
 {% endblock %}
