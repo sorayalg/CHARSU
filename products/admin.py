@@ -5,6 +5,8 @@ from django.contrib import messages
 from django.contrib.admin.helpers import ACTION_CHECKBOX_NAME
 from django.db import transaction
 from django.template.response import TemplateResponse
+from django.core.exceptions import PermissionDenied
+from django.http import HttpResponseRedirect
 
 from .admin_forms import PercentageDiscountForm, ProductPricingAdminForm, current_discount_percentage
 from .pricing import apply_percentage_discount
@@ -25,6 +27,7 @@ class AttributeValueInline(admin.TabularInline):
 
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
+    change_list_template = 'admin/products/product/change_list.html'
     form = ProductPricingAdminForm
     list_display = ('name','product_type','category','price','discount_price','discount_percentage','effective_price','stock','is_available')
     list_editable = ('price', 'discount_price', 'stock', 'is_available')
@@ -49,18 +52,37 @@ class ProductAdmin(admin.ModelAdmin):
         kwargs.setdefault('form', ProductPricingAdminForm)
         return super().get_changelist_form(request, **kwargs)
 
+    @transaction.atomic
+    def apply_discount_and_log(self, request, queryset, percentage):
+        updated, skipped = apply_percentage_discount(queryset, percentage)
+        for product in updated:
+            self.log_change(request, product, f'Applied a {percentage}% discount from the regular price; 0 removes discount.')
+        self.message_user(request, f'{len(updated)} products updated. / تخفیف {len(updated)} محصول به‌روز شد.', messages.SUCCESS)
+        if skipped:
+            self.message_user(request, f'{skipped} products skipped: discount cannot be represented as a positive amount below the regular price. / تخفیف {skipped} محصول به دلیل محدودیت گردکردن مبلغ یا قیمت نامعتبر اعمال نشد.', messages.WARNING)
+
+    def changelist_view(self, request, extra_context=None):
+        applying = request.method == 'POST' and '_apply_global_discount' in request.POST
+        can_change = self.has_change_permission(request)
+        if applying and not can_change:
+            raise PermissionDenied
+        form = PercentageDiscountForm(request.POST if applying else None)
+        if applying and form.is_valid():
+            self.apply_discount_and_log(request, self.get_queryset(request), form.cleaned_data['percentage'])
+            return HttpResponseRedirect(request.get_full_path())
+        context = {**(extra_context or {}), 'global_discount_form': form,
+                   'can_apply_global_discount': can_change}
+        if can_change:
+            context['global_discount_product_count'] = self.get_queryset(request).count()
+        return super().changelist_view(request, extra_context=context)
+
     @admin.action(description='Apply percentage discount / اعمال تخفیف درصدی', permissions=['change'])
     @transaction.atomic
     def percentage_discount(self, request, queryset):
         form = PercentageDiscountForm(request.POST if 'apply_discount' in request.POST else None)
         if 'apply_discount' in request.POST and form.is_valid():
             percentage = form.cleaned_data['percentage']
-            updated, skipped = apply_percentage_discount(queryset, percentage)
-            for product in updated:
-                self.log_change(request, product, f'Applied a {percentage}% discount from the regular price; 0 removes discount.')
-            self.message_user(request, f'{len(updated)} products updated. / تخفیف {len(updated)} محصول به‌روز شد.', messages.SUCCESS)
-            if skipped:
-                self.message_user(request, f'{skipped} products skipped: discount cannot be represented as a positive amount below the regular price. / تخفیف {skipped} محصول به دلیل محدودیت گردکردن مبلغ یا قیمت نامعتبر اعمال نشد.', messages.WARNING)
+            self.apply_discount_and_log(request, queryset, percentage)
             return None
         return TemplateResponse(request, 'admin/products/percentage_discount.html', {
             **self.admin_site.each_context(request),

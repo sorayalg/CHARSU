@@ -1,0 +1,24 @@
+{% extends 'admin/change_list.html' %}
+{% load static %}
+{% block extrastyle %}
+ {{ block.super }}
+ <link rel="stylesheet" href="{% static 'css/admin-product-discounts.css' %}">
+{% endblock %}
+{% block search %}
+ {% if can_apply_global_discount %}
+ <section class="global-discount-panel" aria-labelledby="global-discount-title">
+  <h2 id="global-discount-title">تخفیف برای همهٔ محصولات / Catalog-wide discount</h2>
+  <p>{{ global_discount_product_count }} محصول — این درصد روی همهٔ محصولات اعمال می‌شود، حتی محصولات خارج از صفحه یا فیلتر فعلی.<br>Applies to all {{ global_discount_product_count }} products, regardless of the current page or filters.</p>
+  <form method="post" class="global-discount-form">{% csrf_token %}
+   <input type="hidden" name="_apply_global_discount" value="1">
+   {{ global_discount_form.non_field_errors }}
+   <label for="{{ global_discount_form.percentage.id_for_label }}">درصد تخفیف / Discount %</label>
+   {{ global_discount_form.percentage }}
+   <button type="submit" class="default">اعمال روی همه / Apply to all</button>
+   {{ global_discount_form.percentage.errors }}
+  </form>
+  <p class="help">۱۰ یعنی ۱۰٪ تخفیف از قیمت اصلی؛ صفر یعنی حذف تخفیف همهٔ محصولات. تخفیف قبلی جایگزین می‌شود.<br>10 means 10% off regular prices; 0 removes all discounts. Existing discounts are replaced.</p>
+ </section>
+ {% endif %}
+ {{ block.super }}
+{% endblock %}

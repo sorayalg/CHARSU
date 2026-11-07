@@ -1,0 +1,10 @@
+.global-discount-panel { margin:0 0 20px; padding:20px; border:1px solid var(--hairline-color); border-radius:10px; background:var(--body-bg); }
+.global-discount-panel h2 { margin:0 0 12px; padding:0; color:var(--body-fg); background:none; font-size:16px; }
+.global-discount-panel p { line-height:1.8; }
+.global-discount-form { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-block:14px; }
+.global-discount-form label { font-weight:600; }
+.global-discount-form input[type=number] { width:110px; min-height:38px; box-sizing:border-box; padding:8px 10px; border:1px solid var(--border-color); border-radius:6px; font-size:15px; }
+.global-discount-form button { padding:10px 18px; border:0; border-radius:6px; background:var(--default-button-bg); color:var(--button-fg); cursor:pointer; font-size:13px; }
+.global-discount-form button:hover { background:var(--default-button-hover-bg); }
+.global-discount-form .errorlist { flex-basis:100%; margin:0; }
+.global-discount-panel .help { margin-bottom:0; }

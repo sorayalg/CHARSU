@@ -123,3 +123,49 @@ class BulkDiscountTests(TestCase):
         response = client.post(self.url, {'action': 'percentage_discount', '_selected_action': self.first.pk,
                                          'percentage': '10', 'apply_discount': 'Apply discount'})
         self.assertEqual(response.status_code, 403)
+
+    def test_changelist_has_global_percentage_field_without_product_selection(self):
+        response = self.client.get(self.url)
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, 'admin/products/product/change_list.html')
+        self.assertContains(response, 'name="_apply_global_discount"')
+        self.assertEqual(response.context['global_discount_product_count'], 3)
+        self.first.refresh_from_db()
+        self.assertEqual(self.first.discount_price, Decimal('50'))
+
+    def test_global_field_applies_to_every_product_despite_filters_and_pagination(self):
+        from unittest.mock import patch
+        from django.contrib import admin
+
+        with patch.object(admin.site._registry[Product], 'list_per_page', 1):
+            url = f'{self.url}?category__id__exact={self.category.pk}'
+            response = self.client.post(url, {'_apply_global_discount': '1', 'percentage': '10'})
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(list(Product.objects.order_by('pk').values_list('discount_price', flat=True)),
+                         [Decimal('90'), Decimal('17.99'), Decimal('180')])
+        self.assertEqual(LogEntry.objects.count(), 3)
+        self.client.post(self.url, {'_apply_global_discount': '1', 'percentage': '10'})
+        self.assertEqual(LogEntry.objects.count(), 3)
+
+    def test_global_field_zero_removes_all_discounts(self):
+        self.client.post(self.url, {'_apply_global_discount': '1', 'percentage': '0'})
+        self.assertFalse(Product.objects.exclude(discount_price=None).exists())
+
+    def test_global_field_invalid_percentage_preserves_prices(self):
+        response = self.client.post(self.url, {'_apply_global_discount': '1', 'percentage': '100'})
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.context['global_discount_form'].errors)
+        self.first.refresh_from_db()
+        self.assertEqual(self.first.discount_price, Decimal('50'))
+        self.assertFalse(LogEntry.objects.exists())
+
+    def test_global_field_requires_change_permission_and_csrf(self):
+        staff = get_user_model().objects.create_user('view-global-prices', is_staff=True)
+        staff.user_permissions.add(Permission.objects.get(codename='view_product'))
+        self.client.force_login(staff)
+        response = self.client.get(self.url)
+        self.assertNotContains(response, 'name="_apply_global_discount"')
+        self.assertEqual(self.client.post(self.url, {'_apply_global_discount': '1', 'percentage': '10'}).status_code, 403)
+        client = Client(enforce_csrf_checks=True)
+        client.force_login(self.staff)
+        self.assertEqual(client.post(self.url, {'_apply_global_discount': '1', 'percentage': '10'}).status_code, 403)

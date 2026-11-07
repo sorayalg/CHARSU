@@ -17,6 +17,15 @@ If both values are edited, they must agree; conflicting edits show a form error.
 
 ## Percentage discounts in the admin
 
+For the whole catalog, use the **Catalog-wide discount / تخفیف برای همهٔ محصولات**
+box above the product list. Enter `10` and click **Apply to all / اعمال روی همه**.
+No checkbox selection is required. This box applies to all existing products,
+including products outside the current page or active search/category filters.
+Enter `0` to remove all discounts. The field uses regular prices, replaces
+existing discounts and records each change in the product's admin history.
+
+To target selected products instead, use the existing action:
+
 1. Open Products in `/admin/`. Select products with the checkboxes.
 2. To discount the whole catalog, clear filters/search, select the top checkbox,
    then click **Select all ... products** in Django's selection banner. The top
