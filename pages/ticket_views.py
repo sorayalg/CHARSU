@@ -1,7 +1,6 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
-from django.core.paginator import Paginator
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.translation import get_language
 from django.views.decorators.http import require_http_methods
@@ -9,23 +8,13 @@ from django.views.decorators.http import require_http_methods
 from .models import Ticket
 from .ticket_forms import TicketReplyForm
 from .ticket_services import update_ticket
+from .ticket_queries import customer_ticket_context
 
 
 @login_required
 @require_http_methods(['GET'])
 def ticket_list(request):
-    tickets = Ticket.objects.filter(user=request.user)
-    status = request.GET.get('status', '')
-    if status in Ticket.Status.values:
-        tickets = tickets.filter(status=status)
-    else:
-        status = ''
-    fa = get_language() == 'fa'
-    statuses = [(value, label.split(' / ')[1 if fa else 0]) for value, label in Ticket.Status.choices]
-    return render(request, 'pages/tickets/list.html', {
-        'page_obj': Paginator(tickets, 15).get_page(request.GET.get('page')),
-        'selected_status': status, 'statuses': statuses,
-    })
+    return render(request, 'pages/tickets/list.html', customer_ticket_context(request))
 
 
 @login_required

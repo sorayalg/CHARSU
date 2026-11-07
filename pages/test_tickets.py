@@ -161,6 +161,33 @@ class TicketTests(TestCase):
         self.assertEqual(len(response.context['page_obj']), 15)
         self.assertEqual(response.context['page_obj'].paginator.count, 17)
 
+    def test_dashboard_counts_and_message_totals_are_scoped_to_customer(self):
+        create_ticket(self.other, subject='Another customer', category='general', body='Private')
+        update_ticket(self.ticket.pk, self.staff, staff=True, body='A support reply')
+        for name in ('contactus', 'ticket_list'):
+            response = self.client.get(reverse(name), {'status': 'waiting_customer'})
+            counts = {tab['value']: tab['count'] for tab in response.context['status_tabs']}
+            self.assertEqual(counts[''], 1)
+            self.assertEqual(counts['waiting_customer'], 1)
+            self.assertEqual(counts['waiting_support'], 0)
+            self.assertEqual(response.context['page_obj'][0].message_count, 2)
+            self.assertContains(response, '2 messages')
+            self.assertNotContains(response, 'Another customer')
+
+    def test_dashboard_sorting_and_filtering_work_on_contact_and_full_list(self):
+        newer = create_ticket(self.customer, subject='Newer ticket', category='general', body='Question')
+        update_ticket(self.ticket.pk, self.staff, staff=True, body='Recent activity')
+        for name in ('contactus', 'ticket_list'):
+            for sort, expected in [('newest', newer), ('oldest', self.ticket), ('updated', self.ticket), ('invalid', self.ticket)]:
+                with self.subTest(page=name, sort=sort):
+                    response = self.client.get(reverse(name), {'sort': sort})
+                    self.assertEqual(response.context['page_obj'][0], expected)
+            response = self.client.get(reverse(name), {'sort': 'oldest', 'status': 'waiting_support'})
+            self.assertEqual(list(response.context['page_obj']), [newer])
+            self.assertContains(response, 'status=waiting_support&amp;sort=oldest')
+        response = self.client.post(reverse('contactus'), {'subject': '', 'category': 'general', 'body': ''})
+        self.assertContains(response, 'id="new-ticket" open')
+
     def admin_post(self, **overrides):
         url = reverse('admin:pages_ticket_change', args=[self.ticket.pk])
         response = self.client.get(url)

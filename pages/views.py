@@ -15,7 +15,7 @@ from django.utils.translation import get_language
 from django.views.decorators.http import require_http_methods
 from .ticket_forms import TicketForm
 from .ticket_services import create_ticket
-from .models import Ticket
+from .ticket_queries import customer_ticket_context
 
 
 def home(request):
@@ -112,7 +112,8 @@ def contactus(request):
             ticket = create_ticket(request.user, **form.cleaned_data)
             messages.success(request, 'تیکت شما ثبت شد.' if get_language() == 'fa' else 'Your ticket has been created.')
             return redirect(ticket)
-    tickets = Ticket.objects.filter(user=request.user) if request.user.is_authenticated else Ticket.objects.none()
-    return render(request, 'pages/contact.html', {
-        'ticket_form': form, 'recent_tickets': tickets[:5], 'ticket_count': tickets.count(),
-    })
+    context = {'ticket_form': form}
+    if request.user.is_authenticated:
+        context.update(customer_ticket_context(request, page_size=5))
+        context['recent_tickets'] = context['page_obj']
+    return render(request, 'pages/contact.html', context)
