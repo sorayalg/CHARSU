@@ -1,6 +1,15 @@
 (() => {
   const progress = document.querySelector('.purchase-flow');
   if (!progress) return;
+  if (progress.closest('.site-content')) {
+    const measure = () => document.body.style.setProperty(
+      '--purchase-flow-height', `${progress.getBoundingClientRect().height}px`,
+    );
+    measure();
+    window.addEventListener('resize', measure);
+    if ('ResizeObserver' in window) new ResizeObserver(measure).observe(progress);
+    return;
+  }
   const slot = document.createElement('div');
   slot.className = 'purchase-flow-slot';
   progress.before(slot);
