@@ -1,0 +1,7 @@
+<section class="order-shipping" aria-label="{% if LANGUAGE_CODE == 'fa' %}اطلاعات ارسال{% else %}Delivery information{% endif %}">
+ <h3>{% if LANGUAGE_CODE == 'fa' %}اطلاعات ارسال{% else %}Delivery information{% endif %}</h3>
+ <p>{% if order.shipping_method == 'Standard delivery' %}{% if LANGUAGE_CODE == 'fa' %}ارسال استاندارد{% else %}Standard delivery{% endif %}{% else %}{{ order.shipping_method }}{% endif %} · {{ order.shipping_fee_toman }} {% if LANGUAGE_CODE == 'fa' %}تومان{% else %}toman{% endif %}</p>
+ <p>{{ order.first_name }} {{ order.last_name }} · {{ order.phone }}</p>
+ <p>{{ order.country }}، {{ order.city }}، {{ order.address }} · {{ order.postal_code }}</p>
+ {% if order.tracking_code %}<p>{% if LANGUAGE_CODE == 'fa' %}کد رهگیری{% else %}Tracking code{% endif %}: <bdi>{{ order.tracking_code }}</bdi>{% if order.shipped_at %} · <time datetime="{{ order.shipped_at|date:'c' }}">{{ order.shipped_at|date:'Y/m/d' }}</time>{% endif %}</p>{% endif %}
+</section>

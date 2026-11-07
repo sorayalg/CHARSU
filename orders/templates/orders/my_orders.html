@@ -1,0 +1,24 @@
+{% extends '_base.html' %}
+{% load static %}
+{% block title %}{% if LANGUAGE_CODE == 'fa' %}سفارشات من{% else %}My orders{% endif %}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/my-orders.css' %}">{% endblock %}
+{% block cart_sidebar %}{% endblock %}
+{% block content %}
+<main class="my-orders" id="main">
+ <div class="my-orders-shell">
+  <h1>{% if LANGUAGE_CODE == 'fa' %}سفارشات من{% else %}My orders{% endif %}</h1>
+  {% for order in page_obj %}
+  <article class="my-order" aria-labelledby="order-{{ order.pk }}">
+   <header><h2 id="order-{{ order.pk }}">{% if LANGUAGE_CODE == 'fa' %}سفارش{% else %}Order{% endif %} #{{ order.pk }}</h2><time datetime="{{ order.created_at|date:'c' }}">{{ order.created_at|date:'Y/m/d' }}</time><span class="my-order-status">{{ order.get_status_display }}</span></header>
+   <ul>{% for item in order.items.all %}<li><a href="{{ item.product.get_absolute_url }}">{{ item.product.name }}</a><span>{{ item.quantity }} × <bdi>$ {{ item.unit_price }}</bdi></span></li>{% endfor %}</ul>
+   {% include 'orders/includes/shipping_details.html' %}
+   <footer><strong>{% if LANGUAGE_CODE == 'fa' %}مبلغ کل{% else %}Total{% endif %}: <bdi>$ {{ order.total_price }}</bdi></strong>
+    {% if order.is_paid %}<a class="my-order-action" href="{% url 'payments:payment_success' order.pk %}">{% if LANGUAGE_CODE == 'fa' %}مشاهده رسید{% else %}View receipt{% endif %} ↗</a>{% elif order.status == 'pending' %}<a class="my-order-action" href="{% url 'payments:payment_request' order.pk %}">{% if LANGUAGE_CODE == 'fa' %}ادامه پرداخت{% else %}Continue payment{% endif %} ↗</a>{% endif %}
+   </footer>
+   {% if not order.is_paid and order.status == 'pending' %}<form class="order-cancel" method="post" action="{% url 'orders:cancel_my_order' order.pk %}">{% csrf_token %}<button type="submit">{% if LANGUAGE_CODE == 'fa' %}لغو سفارش و آزادسازی موجودی{% else %}Cancel order and release stock{% endif %}</button></form>{% endif %}
+  </article>
+  {% empty %}<section class="my-order"><p>{% if LANGUAGE_CODE == 'fa' %}هنوز سفارشی ثبت نکرده‌اید.{% else %}You haven't placed any orders yet.{% endif %}</p><a class="my-order-action" href="{% url 'storefront' %}">{% if LANGUAGE_CODE == 'fa' %}مشاهده فروشگاه{% else %}Explore the store{% endif %} ↗</a></section>{% endfor %}
+  {% if page_obj.has_other_pages %}<nav class="my-orders-pagination" aria-label="{% if LANGUAGE_CODE == 'fa' %}صفحه‌های سفارشات{% else %}Orders pages{% endif %}">{% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">{% if LANGUAGE_CODE == 'fa' %}قبلی{% else %}Previous{% endif %}</a>{% endif %}<span>{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>{% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">{% if LANGUAGE_CODE == 'fa' %}بعدی{% else %}Next{% endif %}</a>{% endif %}</nav>{% endif %}
+ </div>
+</main>
+{% endblock %}

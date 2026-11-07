@@ -1,0 +1,25 @@
+.my-orders { padding:48px 24px 64px; background:#fafafb; color:#18191d; font-family:Manrope,IRANSansX,sans-serif; text-align:start; }
+.my-orders-shell { max-width:960px; margin:auto; }
+.my-orders h1 { font:600 30px/1.5 Manrope,IRANSansX,sans-serif; text-transform:none; margin:0 0 28px; }
+.my-order { border:1px solid #eaeaf0; border-radius:18px; background:#fff; padding:24px; margin-bottom:20px; }
+.my-order header,.my-order footer { display:flex; align-items:center; flex-wrap:wrap; gap:16px; }
+.my-order h2 { font:600 16px/1.5 Manrope,IRANSansX,sans-serif; text-transform:none; margin:0; }
+.my-order time { color:#77717e; font-size:12px; }
+.my-order-status { margin-inline-start:auto; padding:6px 12px; background:#fff1e5; color:#935a30; border-radius:20px; font-size:12px; }
+.my-order ul { list-style:none; padding:12px 0; margin:16px 0; border-block:1px solid #efedf2; }
+.my-order li { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:8px 0; font-size:13px; }
+.my-order li a { color:inherit; overflow-wrap:anywhere; }
+.my-order li span { color:#77717e; }
+.my-order footer { justify-content:space-between; font-size:14px; }
+.my-order-action { display:inline-flex; padding:12px 18px; background:#ffbe85; color:#2c2119; border-radius:10px; font-size:12px; font-weight:600; text-decoration:none; }
+.my-order-action:hover { background:#ffcd9f; color:#2c2119; }
+.my-orders a:focus-visible { outline:2px solid #a56537; outline-offset:4px; }
+.my-orders-pagination { display:flex; justify-content:center; gap:24px; padding:16px; font-size:13px; }
+.my-orders-pagination a { color:#935a30; }
+@media(max-width:480px) { .my-orders { padding:32px 16px; } .my-order { padding:18px; } }
+
+.order-shipping { padding:18px 0; border-top:1px solid #eaeaf0; margin-bottom:18px; text-align:start; }
+.order-shipping h3 { font-family:inherit; font-size:14px; font-weight:600; text-transform:none; margin:0 0 12px; }
+.order-shipping p { font-size:12px; line-height:1.9; margin:5px 0; overflow-wrap:anywhere; }
+.order-cancel { margin-top:18px; }
+.order-cancel button { border:1px solid #e5d5cd; border-radius:8px; padding:10px 14px; background:transparent; color:#985d45; font:inherit; font-size:12px; cursor:pointer; }

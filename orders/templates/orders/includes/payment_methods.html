@@ -1,0 +1,13 @@
+<div class="checkout-gateways">
+ {% for option in form.payment_options %}
+ <label class="checkout-gateway checkout-gateway-choice {% if not option.enabled %}checkout-gateway-disabled{% endif %}" for="payment-method-{{ option.id }}">
+  <input type="radio" name="payment_provider" value="{{ option.id }}" id="payment-method-{{ option.id }}" {% if form.payment_provider.value == option.id %}checked{% endif %} {% if option.enabled %}required{% else %}disabled{% endif %}>
+  <span class="checkout-gateway-content"><strong>{% if LANGUAGE_CODE == 'fa' %}زرین‌پال{% else %}Zarinpal{% endif %}
+   <small class="{% if option.id == 'zarinpal_live' %}payment-mode-live{% endif %}">{% if option.id == 'zarinpal_live' %}{% if LANGUAGE_CODE == 'fa' %}واقعی{% else %}Live{% endif %}{% else %}{% if LANGUAGE_CODE == 'fa' %}آزمایشی{% else %}Test mode{% endif %}{% endif %}</small></strong>
+   <span>{% if option.id == 'zarinpal' %}{% if LANGUAGE_CODE == 'fa' %}درگاه آزمایشی ایرانی؛ بدون برداشت واقعی وجه{% else %}Iranian test gateway · No real charge{% endif %}{% elif option.id == 'zarinpal_live' %}{% if LANGUAGE_CODE == 'fa' %}درگاه پرداخت ایرانی · عملیات واقعی{% else %}Iranian payment gateway · Real transactions{% endif %}{% endif %}</span>
+   {% if not option.enabled %}<span class="checkout-gateway-unavailable">{% if LANGUAGE_CODE == 'fa' %}فعلاً فعال نیست{% else %}Currently unavailable{% endif %}</span>{% endif %}
+  </span>
+ </label>
+ {% endfor %}
+ {{ form.payment_provider.errors }}
+</div>

@@ -1,0 +1,5 @@
+<div class="checkout-field {% if field.name == 'address' %}checkout-field-wide{% endif %}">
+ <label for="{{ field.id_for_label }}">{% if LANGUAGE_CODE == 'fa' %}{% if field.name == 'first_name' %}نام{% elif field.name == 'last_name' %}نام خانوادگی{% elif field.name == 'email' %}ایمیل{% elif field.name == 'phone' %}شماره تماس{% elif field.name == 'country' %}کشور{% elif field.name == 'city' %}شهر{% elif field.name == 'address' %}نشانی کامل{% elif field.name == 'postal_code' %}کد پستی{% endif %}{% else %}{{ field.label }}{% endif %}{% if field.field.required %}<span aria-hidden="true"> *</span>{% endif %}</label>
+ {{ field }}
+ {% if field.errors %}<div class="checkout-field-errors" id="{{ field.auto_id }}_error">{{ field.errors }}</div>{% endif %}
+</div>
