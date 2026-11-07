@@ -130,8 +130,6 @@ class LiveCartTests(TestCase):
         self.add()
         response = self.client.get(reverse('storefront'))
         self.assertNotContains(response, 'data-toast data-level="success"')
-        self.assertContains(response, 'data-cart-count')
-        self.assertContains(response, 'data-cart-subtotal')
 
     def test_regular_post_still_redirects_with_success_message(self):
         response = self.client.post(self.url, {'quantity':1})

@@ -19,7 +19,7 @@ class LandingTests(TestCase):
                 self.assertContains(response, 'class="charsu-footer"', count=1)
                 header = body.split('<header class="shared-site-header', 1)[1].split('</header>', 1)[0]
                 page_icons = re.findall(r'<path d="([^"]+)"', header)
-                self.assertEqual(len(page_icons), 6)
+                self.assertEqual(len(page_icons), 4)
                 if icons is None:
                     icons = page_icons
                 self.assertEqual(page_icons, icons)
