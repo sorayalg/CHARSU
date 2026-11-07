@@ -1,0 +1,19 @@
+{% extends '_base.html' %}
+{% load static i18n %}
+{% block title %}{% if LANGUAGE_CODE == 'fa' %}پرداخت سفارش{% else %}Order payment{% endif %}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/signout.css' %}"><link rel="stylesheet" href="{% static 'css/payment.css' %}">{% endblock %}
+{% block cart_sidebar %}{% endblock %}
+{% block purchase_body_class %}has-purchase-progress{% endblock %}
+{% block purchase_progress %}{% include 'includes/purchase_progress.html' with current=3 %}{% endblock %}
+{% block content %}
+<main class="signout-page" id="main"><div class="signout-shell"><section class="payment-card">
+ <span class="signout-eyebrow">CHARSU / {% if LANGUAGE_CODE == 'fa' %}سفارش{% else %}ORDER{% endif %} #{{ order.pk }}</span>
+ <h1>{% if cancelled %}{% if LANGUAGE_CODE == 'fa' %}پرداخت ناتمام ماند.{% else %}Payment wasn’t completed.{% endif %}{% elif payment_error_stage == 'start' %}{% if LANGUAGE_CODE == 'fa' %}اتصال به درگاه برقرار نشد.{% else %}We couldn’t open the gateway.{% endif %}{% elif payment_error %}{% if LANGUAGE_CODE == 'fa' %}پرداخت نیاز به بررسی دارد.{% else %}Let’s check your payment.{% endif %}{% else %}{% if LANGUAGE_CODE == 'fa' %}سفارش آمادهٔ پرداخت است.{% else %}Your order is ready.{% endif %}{% endif %}</h1>
+ <p class="payment-description">{% if LANGUAGE_CODE == 'fa' %}سفارش شما ذخیره شده است. برای ادامهٔ پرداخت یا بررسی وضعیت آن از دکمه‌های زیر استفاده کنید.{% else %}Your order has been saved. Continue to the payment provider, or check the status of an earlier payment.{% endif %}</p>
+ {% include 'payments/includes/payment_error.html' %}
+ <dl class="payment-details"><div><dt>{% if LANGUAGE_CODE == 'fa' %}مبلغ سفارش{% else %}Order total{% endif %}</dt><dd><bdi>$ {{ order.total_price }}</bdi></dd></div><div><dt>{% if LANGUAGE_CODE == 'fa' %}روش پرداخت{% else %}Payment method{% endif %}</dt><dd>{{ order.get_payment_provider_display }}</dd></div><div><dt>{% if LANGUAGE_CODE == 'fa' %}مبلغ درگاه{% else %}Gateway amount{% endif %}</dt><dd><bdi>{{ gateway_amount }} {{ gateway_currency }}</bdi></dd></div></dl>
+ {% if payment_test %}<p class="payment-test-note">{% if LANGUAGE_CODE == 'fa' %}آزمایشی — این پرداخت برداشت واقعی ندارد.{% else %}Test mode — no real money is charged.{% endif %}</p>{% else %}<p class="payment-live-note">{% if LANGUAGE_CODE == 'fa' %}درگاه واقعی — ادامهٔ این مرحله می‌تواند به برداشت واقعی وجه منجر شود.{% else %}Live gateway — continuing can result in a real charge.{% endif %}</p>{% endif %}
+ <div class="payment-actions"><form action="{% url 'payments:payment_request' order.pk %}" method="post">{% csrf_token %}<button class="payment-primary" type="submit">{% if LANGUAGE_CODE == 'fa' %}ادامهٔ پرداخت{% else %}Continue payment{% endif %} ↗</button></form>{% if attempt.external_id %}<form action="{% url 'payments:payment_check' order.pk %}" method="post">{% csrf_token %}<button class="payment-secondary" type="submit">{% if LANGUAGE_CODE == 'fa' %}بررسی وضعیت پرداخت{% else %}Check payment status{% endif %}</button></form>{% endif %}</div>
+ <a class="payment-shop-link" href="{% url 'storefront' %}">{% if LANGUAGE_CODE == 'fa' %}بازگشت به فروشگاه{% else %}Back to the store{% endif %}</a>
+</section></div></main>
+{% endblock %}

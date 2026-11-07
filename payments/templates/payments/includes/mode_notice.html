@@ -1,0 +1,1 @@
+{% if payment_test %}<p class="payment-test-note">{% if LANGUAGE_CODE == 'fa' %}آزمایشی — این پرداخت برداشت واقعی ندارد.{% else %}Test mode — no real money is charged.{% endif %}</p>{% else %}<p class="payment-live-note">{% if LANGUAGE_CODE == 'fa' %}درگاه واقعی — عملیات پرداخت واقعی{% else %}Live gateway — real payment transactions{% endif %}</p>{% endif %}

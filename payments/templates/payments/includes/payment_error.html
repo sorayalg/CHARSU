@@ -1,0 +1,11 @@
+{% if payment_error %}
+<div class="payment-error" role="alert">
+ {% if payment_error_stage == 'start' %}
+  {% if LANGUAGE_CODE == 'fa' %}اتصال به درگاه برقرار نشد. سفارش شما ذخیره شده است؛ برای تلاش دوباره روی «ادامهٔ پرداخت» بزنید.{% else %}We couldn’t open the payment gateway. Your order is saved. Select “Continue payment” to try again.{% endif %}
+ {% elif payment_test %}
+  {% if LANGUAGE_CODE == 'fa' %}پرداخت آزمایشی هنوز تأیید نشده است. می‌توانید وضعیت آن را بررسی کنید یا دوباره وارد درگاه آزمایشی شوید. برداشت واقعی وجه انجام نمی‌شود.{% else %}Your test payment hasn’t been confirmed yet. Check its status or continue to the test gateway. No real money is charged.{% endif %}
+ {% else %}
+  {% if LANGUAGE_CODE == 'fa' %}هنوز تأیید پرداخت دریافت نشده است. اگر مبلغ از حسابتان کسر شده، ابتدا وضعیت پرداخت را بررسی کنید.{% else %}Payment has not been confirmed. If you were charged, check the payment status before trying again.{% endif %}
+ {% endif %}
+</div>
+{% endif %}
