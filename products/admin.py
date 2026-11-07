@@ -18,7 +18,8 @@ class AttributeValueInline(admin.TabularInline):
 
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
-    list_display = ('name','product_type','category','price',)
+    list_display = ('name','product_type','category','price','stock','is_available')
+    list_editable = ('stock', 'is_available')
     search_fields = ('name',)
     list_filter = ('category',)
     inlines = [ProductImageInline , AttributeValueInline]
