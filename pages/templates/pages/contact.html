@@ -8,7 +8,7 @@
     <nav class="contact-breadcrumb" aria-label="{% if LANGUAGE_CODE == 'fa' %}مسیر صفحه{% else %}Breadcrumb{% endif %}"><a href="{% url 'home' %}">{% if LANGUAGE_CODE == 'fa' %}خانه{% else %}Home{% endif %}</a><span aria-hidden="true">/</span><span aria-current="page">{% if LANGUAGE_CODE == 'fa' %}تماس با ما{% else %}Contact{% endif %}</span></nav>
     {% if user.is_authenticated %}
     <header class="support-heading support-contact-heading">
-      <div><h1>{% if LANGUAGE_CODE == 'fa' %}پشتیبانی و تیکت‌ها{% else %}Your support desk{% endif %}</h1><p class="support-muted">{% if LANGUAGE_CODE == 'fa' %}گفتگوها، پاسخ‌ها و درخواست‌های شما؛ همه در یک‌جا.{% else %}Your conversations, replies and requests, all in one place.{% endif %}</p></div>
+      <div><h1>{% if LANGUAGE_CODE == 'fa' %}پشتیبانی و تیکت‌ها{% else %}Your support desk{% endif %}</h1></div>
       <button class="support-button support-new-ticket-button" type="button" data-open-ticket aria-controls="new-ticket" aria-expanded="{% if ticket_form.is_bound %}true{% else %}false{% endif %}">{% include 'pages/tickets/new_ticket_label.html' %}</button>
     </header>
     {% else %}
@@ -18,10 +18,7 @@
     </header>
     {% endif %}
     {% if user.is_authenticated %}
-    <section class="contact-ticket-history" aria-labelledby="my-tickets-title">
-      <div class="support-heading">
-        <div><span class="contact-eyebrow">{% if LANGUAGE_CODE == 'fa' %}پیگیری درخواست‌ها{% else %}YOUR CONVERSATIONS{% endif %}</span><h2 id="my-tickets-title">{% if LANGUAGE_CODE == 'fa' %}تیکت‌های من{% else %}My tickets{% endif %} <span class="support-ticket-count">{{ ticket_count }}</span></h2></div>
-      </div>
+    <section class="contact-ticket-history" aria-label="{% if LANGUAGE_CODE == 'fa' %}تیکت‌های پشتیبانی{% else %}Support tickets{% endif %}">
       {% include 'pages/tickets/toolbar.html' %}
       <div class="support-list">
         {% for ticket in recent_tickets %}
