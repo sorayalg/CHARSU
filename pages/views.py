@@ -58,6 +58,8 @@ def _storefront_page(request, page):
             'name': product.name,
             'price': str(product.effective_price),
             'originalPrice': str(product.price) if product.has_discount else None,
+            'discountPercent': int((product.price - product.effective_price) * 100 / product.price) if product.has_discount else None,
+            'savings': str(product.price - product.effective_price) if product.has_discount else None,
             'categoryId': product.category_id,
             'category': product.category.name,
             'image': image.image.url if image and image.image else static('img/product/default.jpg'),

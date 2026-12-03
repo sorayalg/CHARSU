@@ -33,6 +33,16 @@ SECRET_KEY = env.str('SECRET_KEY')
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = env.bool('DEBUG')
 
+# Opt in explicitly when deploying behind HTTPS; the Compose file is for local development.
+PRODUCTION = env.bool('PRODUCTION', False)
+if PRODUCTION:
+    if DEBUG:
+        raise ValueError('DEBUG must be disabled in production.')
+    SECURE_SSL_REDIRECT = True
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_HSTS_SECONDS = 31536000
+
 ALLOWED_HOSTS = env.list('ALLOWED_HOSTS')
 
 ZARINPAL_MERCHANT_ID = env.str("ZARINPAL_MERCHANT_ID", "")
@@ -184,7 +194,13 @@ AUTHENTICATION_BACKENDS = [
     'allauth.account.auth_backends.AuthenticationBackend',
 ]
 
-EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+EMAIL_BACKEND = ('django.core.mail.backends.smtp.EmailBackend' if PRODUCTION
+                 else 'django.core.mail.backends.console.EmailBackend')
+EMAIL_HOST = env.str('EMAIL_HOST', 'localhost')
+EMAIL_PORT = env.int('EMAIL_PORT', 25)
+EMAIL_HOST_USER = env.str('EMAIL_HOST_USER', '')
+EMAIL_HOST_PASSWORD = env.str('EMAIL_HOST_PASSWORD', '')
+EMAIL_USE_TLS = env.bool('EMAIL_USE_TLS', False)
 
 LOGIN_URL = 'account_login'
 LOGIN_REDIRECT_URL = 'storefront'

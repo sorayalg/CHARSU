@@ -1,13 +1,17 @@
 {% extends '_base.html' %}
 {% load static %}
 {% block title %}{% if landing_language == 'fa' %}CHARSU — {% if storefront_page == 'shop' %}فروشگاه{% else %}از سبد خرید تا در خانه{% endif %}{% else %}CHARSU — {% if storefront_page == 'shop' %}Store{% else %}From cart to doorstep{% endif %}{% endif %}{% endblock %}
-{% block page_styles %}<link rel="stylesheet" href="{% static 'landing/style.css' %}?v=product-discounts-1">{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="{% static 'landing/style.css' %}?v=hero-layout-2">{% endblock %}
 {% block body_class %}{% if storefront_page == 'shop' %}shop-page{% else %}landing-page{% endif %}{% endblock %}
 {% block cart_sidebar %}{% endblock %}
 {% block content %}
   {{ landing_data|json_script:"landing-data" }}
-  <div id="landing-root"></div>
+  <div id="landing-root"
+       data-cinematic-desktop="{% static 'cinematic/shoe-desktop.glb' %}"
+       data-cinematic-mobile="{% static 'cinematic/shoe-mobile.glb' %}"
+       data-cinematic-poster="{% static 'cinematic/shoe-poster.webp' %}"
+       data-cinematic-credit="{% static 'cinematic/ATTRIBUTION.md' %}"></div>
   <noscript>{% if landing_language == 'fa' %}<p>برای نمایش صفحه جاوااسکریپت را فعال کنید.</p><a href="{% url 'storefront' %}">مشاهدهٔ فروشگاه</a>{% else %}<p>Enable JavaScript to view this page.</p><a href="{% url 'storefront' %}">Browse the store</a>{% endif %}</noscript>
 {% endblock %}
 {% block legacy_scripts %}{% endblock %}
-{% block extra_scripts %}<script type="module" src="{% static 'landing/app.js' %}?v=product-discounts-1"></script>{% endblock %}
+{% block extra_scripts %}<script type="module" src="{% static 'landing/app.js' %}?v=hero-layout-2"></script>{% endblock %}

@@ -1,10 +1,14 @@
 from decimal import Decimal
 from unittest.mock import patch
+from datetime import timedelta
+from io import StringIO
 
 from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
 from django.test import TestCase, TransactionTestCase, override_settings, skipUnlessDBFeature
 from django.urls import reverse
+from django.core.management import call_command
+from django.utils import timezone
 
 from cart.cart import Cart
 from payments.models import PaymentAttempt
@@ -43,6 +47,30 @@ class InventoryTests(TestCase):
         cancel_order(self.order.pk, self.user)
         self.product.refresh_from_db()
         self.assertEqual(self.product.stock, 1)
+
+    def test_expiry_only_releases_old_orders_without_external_attempts(self):
+        reserve_order(self.order)
+        Order.objects.filter(pk=self.order.pk).update(created_at=timezone.now() - timedelta(hours=25))
+        out = StringIO()
+        call_command('expire_reservations', stdout=out)
+        self.order.refresh_from_db()
+        self.product.refresh_from_db()
+        self.assertEqual(self.order.status, Order.Status.CANCELED)
+        self.assertEqual(self.product.stock, 1)
+        self.assertIn('Cancelled 1', out.getvalue())
+
+    def test_expiry_retains_orders_with_external_attempts(self):
+        reserve_order(self.order)
+        Order.objects.filter(pk=self.order.pk).update(created_at=timezone.now() - timedelta(hours=25))
+        PaymentAttempt.objects.create(order=self.order, provider='zarinpal', amount=1000,
+                                      currency='IRR', external_id='unresolved')
+        out = StringIO()
+        call_command('expire_reservations', stdout=out)
+        self.order.refresh_from_db()
+        self.product.refresh_from_db()
+        self.assertEqual(self.order.status, Order.Status.PENDING)
+        self.assertEqual(self.product.stock, 0)
+        self.assertIn('1 require payment reconciliation', out.getvalue())
 
     def test_unresolved_gateway_payment_keeps_stock_reserved(self):
         reserve_order(self.order)

@@ -50,6 +50,8 @@ class ZarinpalGateway:
 
     def merchant_id(self):
         if self.test_mode:
+            if settings.ZARINPAL_LIVE_ENABLED:
+                raise PaymentError('Test payments are disabled when live payments are enabled.')
             merchant = settings.ZARINPAL_TEST_MERCHANT_ID
         else:
             merchant = settings.ZARINPAL_LIVE_MERCHANT_ID if settings.ZARINPAL_LIVE_ENABLED else ''
@@ -103,7 +105,7 @@ GATEWAYS = {
 
 def provider_options():
     options = [
-        {'id': 'zarinpal', 'label': 'Zarinpal (test)', 'enabled': bool(settings.ZARINPAL_TEST_MERCHANT_ID)},
+        {'id': 'zarinpal', 'label': 'Zarinpal (test)', 'enabled': bool(settings.ZARINPAL_TEST_MERCHANT_ID and not settings.ZARINPAL_LIVE_ENABLED)},
         {'id': 'zarinpal_live', 'label': 'Zarinpal (live)', 'enabled': bool(settings.ZARINPAL_LIVE_ENABLED and settings.ZARINPAL_LIVE_MERCHANT_ID)},
     ]
     return [option for option in options if not option['id'].endswith('_live') or option['enabled']]

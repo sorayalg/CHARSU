@@ -1,4 +1,6 @@
 /venv
+/node_modules
+/.npm-cache
 .env
 .env.*
 !.env.example
@@ -7,3 +9,8 @@
 .agents
 __pycache__
 *.log
+media
+db.sqlite3
+.idea
+*.pem
+*.key

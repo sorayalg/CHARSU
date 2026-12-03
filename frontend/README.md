@@ -5,6 +5,7 @@ Run from the repository root with Node.js 22.18+ and the existing Django environ
 ```powershell
 npm.cmd install
 npm.cmd run build
+$env:DEBUG = 'True'
 .\venv\Scripts\python.exe manage.py runserver
 ```
 
@@ -13,14 +14,14 @@ available. Existing migrations must be valid before migrating a fresh database.
 
 ## Pages
 
-- `/`: a dark SVG shopping story: product selection, packing, delivery and a happy
-  recipient. GSAP ScrollTrigger pins the illustration over 3000px of scrolling,
-  with one-second scrub smoothing. A forward-only playhead preserves the furthest
-  point reached, so scrolling up never reverses the story. Returning above the
-  section resets playback for another forward pass. Each scene has its own
-  fade, slide or zoom transition. Reduced-motion mode uses fades without smoothing.
-  Stage indicators follow the actual timeline. No Play button or slider is shown.
-  The illustration is explanatory, not live delivery tracking.
+- `/`: a colorful Three.js shopping story with procedural sneakers, perfume,
+  headphones, a watch, a gift, a shopping bag and a delivery van. A GSAP timeline
+  packs the products, loads the van, drives away and reveals the CHARSU identity.
+  Pointer movement starts the story; idle visitors start automatically after
+  2.6 seconds. Play, Pause, Resume and Replay work with keyboard and touch.
+  Reduced motion and unavailable/lost WebGL use a static CSS shopping illustration.
+  The story does not pin scrolling or mutate the real cart. Product links remain
+  below the hero. Three.js loads only on the homepage and only when motion is allowed.
 - `/shop/`: a separate light catalog inspired by the supplied reference, with a
   category sidebar, real search, sorting, pagination, product cards and account/cart
   shortcuts. Search uses `q`; category uses `category`; sort uses `latest`, `price`
@@ -45,7 +46,11 @@ are shown. Prices follow the existing cart's USD denomination.
 
 ## Source
 
-- `frontend/src/Journey.jsx`: original SVG illustrations and timeline interaction.
+- `frontend/src/Journey.jsx`: homepage composition and real product section.
+- `frontend/src/hero/ShoppingHero.jsx`: hero lifecycle, fallback and controls.
+- `frontend/src/hero/models.js`: original procedural geometry and materials.
+- `frontend/src/hero/scene.js`: lighting, GSAP timeline, interaction and cleanup.
+- `frontend/src/hero/hero.css`: responsive hero and static fallback illustration.
 - `frontend/src/Shop.jsx`: catalog and search interface.
 - `frontend/src/shared.jsx`: bilingual labels, logo, icons, header and cards.
 - `frontend/src/style.css`: Tailwind theme, shared components and scene animations.
@@ -71,4 +76,36 @@ it becomes a horizontal navigation bar. Account controls remain inside this rail
 The shop does not render a second navigation. `static/css/site-layout.css` owns
 shared widths, gutters, cards, responsive page layouts and account settings styles.
 Keep the workspace and content ancestors free of overflow scrolling and transforms
-so the rail and the GSAP landing pin keep their document-relative boundaries.
+so the rail keeps its document-relative boundaries. The hero does not pin scrolling.
+
+## Hero verification and deployment
+
+```powershell
+npm.cmd run build
+node --test frontend/tests/cart-live.test.mjs
+node frontend/tests/hero-browser.test.mjs
+.\venv\Scripts\python.exe manage.py check --settings=config.test_settings
+.\venv\Scripts\python.exe manage.py test pages.tests cart.tests --settings=config.test_settings --noinput
+```
+
+The browser test starts a temporary Django server on port 8766 with a shared
+in-memory database and headless Edge on debugging port 9242. Set `CHARSU_BROWSER`
+to override the browser executable. Screenshots go into ignored `.npm-cache/`.
+It checks real WebGL rendering, pointer and idle playback, controls, reduced-motion
+changes, context loss, product preservation, static HTTP responses, RTL, overflow,
+and that `/shop/` never requests the Three.js scene chunk.
+
+Docker builds the frontend in a Node 24 stage before copying assets into Python.
+The development Compose bind mount overrides image files: run `npm.cmd ci` and
+`npm.cmd run build` locally before `docker compose up --build`. Keep every generated
+`static/landing/*.js` chunk alongside `app.js`; deploy them together and retain old
+hashed chunks during rolling releases. No CDN, model downloads or decoder packages
+are required. The Three.js scene chunk is approximately 222 KB gzipped.
+
+Production static hosting remains an environment task: this repository currently
+has no `STATIC_ROOT` and Compose uses Django's development server. Configure a
+separate collection directory and a production static server before deployment.
+This hero does not introduce backend migrations or change commerce endpoints.
+Procedural geometry favors fast loading over detailed sculpted product models;
+the fallback uses CSS artwork, and hardware-specific performance still needs
+testing on physical phones and Safari.

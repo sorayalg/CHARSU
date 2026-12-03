@@ -8,12 +8,14 @@
   },
   "scripts": {
     "build": "vite build --configLoader native",
-    "dev": "vite build --configLoader native --watch"
+    "dev": "vite build --configLoader native --watch",
+    "test:cinematic": "node frontend/tests/hero-browser.test.mjs --cinematic"
   },
   "dependencies": {
     "gsap": "^3.15.1",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.4",

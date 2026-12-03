@@ -2,6 +2,10 @@
 
 A bilingual Django storefront with a React and Tailwind frontend.
 
+This repository is a portfolio demonstration, not a production-ready shop.
+Use test credentials only. Do not expose the development server or database
+to the public; real payments and deployment require a security review.
+
 ## Experience
 
 - Dark interactive landing: selection, packing, delivery and receipt.

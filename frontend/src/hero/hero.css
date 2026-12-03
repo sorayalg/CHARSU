@@ -1,0 +1,170 @@
+﻿/* Homepage-only composition; the shared store shell keeps ownership of navigation. */
+.ch-landing {
+  color: #f5f3fa;
+  padding-bottom: 12px;
+  isolation: isolate;
+}
+.ch-hero {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: 28px;
+  min-width: 0;
+  padding: 28px;
+  border: 1px solid #ffffff12;
+  border-radius: 24px;
+  background: #15161e;
+  overflow: hidden;
+}
+.ch-copy { min-width: 0; padding: 12px 0 12px 6px; }
+.ch-eyebrow {
+  display: block;
+  color: #b8a9c7;
+  font-size: 10px;
+  line-height: 1.8;
+  letter-spacing: 1.5px;
+}
+.ch-copy h1 {
+  color: #f7f4fb;
+  font: 650 clamp(30px, 3.1vw, 46px)/1.16 Manrope, sans-serif;
+  letter-spacing: -1.8px;
+  text-align: left;
+  margin: 20px 0 16px;
+}
+.ch-copy h1 > span { color: #ff7d91; }
+.ch-copy > p { margin: 0 0 24px; color: #b3aabc; font-size: 13px; line-height: 1.9; }
+.ch-cta {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: #ff7d91;
+  color: #281d2d !important;
+  font-size: 12px;
+  font-weight: 700;
+}
+.ch-cta:hover { background: #ff9baa; }
+.ch-note { display: block; margin-top: 18px; color: #95899f; font-size: 10px; line-height: 1.8; }
+.ch-visual {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+  height: 460px;
+  border: 1px solid #ffffff35;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at 70% 30%, #f4dafa, transparent 70%), linear-gradient(135deg, #fff7f1, #e9e8ff);
+  direction: ltr;
+  overflow: hidden;
+}
+.ch-scene { position: absolute; inset: 30px 0 66px; touch-action: pan-y; }
+.ch-scene canvas { display: block; width: 100%; height: 100%; max-width: 100%; outline: none; }
+.ch-bottom {
+  position: absolute;
+  inset-inline: 16px;
+  bottom: 0;
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid #54406618;
+  color: #665171;
+  font-size: 11px;
+  font-weight: 600;
+}
+.ch-controls { display: flex; gap: 6px; flex-shrink: 0; }
+.ch-controls button {
+  min-height: 34px;
+  border: 1px solid #68537435;
+  background: #ffffff9c;
+  color: #493650;
+  padding: 7px 11px;
+  border-radius: 9px;
+  font: 600 11px/1.5 Manrope, IRANSansX, sans-serif;
+}
+.ch-controls button:hover { background: #fff; }
+.ch-controls button:disabled { opacity: .4; cursor: default; }
+.ch-hint {
+  position: absolute;
+  top: 14px;
+  inset-inline: 12px;
+  margin: 0;
+  text-align: center;
+  font-size: 10px;
+  line-height: 1.6;
+  color: #826e90;
+  pointer-events: none;
+}
+.ch-touch-hint { display: none; }
+@media (hover: none) { .ch-pointer-hint { display: none; } .ch-touch-hint { display: inline; } }
+.ch-signature { position: absolute; top: 36%; left: 8%; right: 8%; text-align: center; opacity: 0; transform: translateY(15px); pointer-events: none; }
+.ch-signature.is-visible { opacity: 1; transform: none; }
+.ch-signature img { width: min(240px, 75%); height: auto; margin: auto; }
+.ch-signature p { font: 500 11px/1.8 Manrope, sans-serif; color: #75637e; margin: 16px 0 0; }
+.ch-poster { position: absolute; inset: 34px 0 74px; overflow: hidden; }
+.ch-poster-bag {
+  position: absolute; top: 24%; left: 33%; width: 34%; height: 45%;
+  border-radius: 8px 8px 18px 18px;
+  background: linear-gradient(120deg, #ff8c78, #f35768 65%, #c94872);
+  transform: rotate(-9deg); display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  font: 800 clamp(15px, 1.8vw, 24px) Manrope, sans-serif;
+  color: #fff5e9; box-shadow: 14px 24px 30px #ae6b8a30;
+}
+.ch-poster-bag i { position: absolute; width: 50%; height: 44%; top: -28%; border: 6px solid #50364c; border-bottom: 0; border-radius: 60px 60px 0 0; }
+.ch-poster-bag small { font-size: 5px; letter-spacing: 1.5px; margin-top: 8px; }
+.ch-poster ~ .ch-signature { top: auto; bottom: 76px; }
+.ch-poster ~ .ch-signature img { width: 100px; }
+.ch-poster ~ .ch-signature p { font-size: 9px; margin-top: 7px; }
+.ch-orbit { position: absolute; font-size: 56px; font-weight: 700; text-shadow: 8px 12px 15px #816b9620; }
+.ch-orbit-one { top: 12%; left: 14%; color: #7b75e3; transform: rotate(-15deg); }
+.ch-orbit-two { top: 10%; right: 10%; color: #f7aa30; transform: rotate(15deg); }
+.ch-orbit-three { bottom: 20%; right: 10%; color: #46ad8e; }
+.ch-landing .landing-products { margin-top: 32px; padding: 28px 0 0; border-top: 1px solid #ffffff12; }
+.ch-landing .landing-products-heading { align-items: end; gap: 16px; margin-bottom: 22px; }
+.ch-landing .landing-products-heading h2 { color: #f5f3fa; font-size: 24px; margin: 8px 0; }
+.ch-landing .landing-products-heading p { color: #a99db6; line-height: 1.8; }
+.ch-landing .landing-products-heading .eyebrow { color: #d4a8ba; letter-spacing: 1px; }
+.ch-landing .landing-products-heading > a { color: #ff9baa; }
+.ch-landing .landing-product { border: 1px solid #ffffff12; background: #15161e; border-radius: 16px; overflow: hidden; }
+.ch-landing .landing-product-image { background: #eeeaf2; }
+.ch-landing .landing-product-copy > span { color: #b5a5c2; }
+.ch-landing .landing-product-copy h3 { color: #f5f3fa; }
+.ch-landing .landing-product-copy strong { color: #ffd2dc; }
+@media (max-width: 1100px) {
+  .ch-hero { gap: 20px; padding: 22px; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
+  .ch-copy h1 { font-size: 32px; letter-spacing: -1.5px; }
+  .ch-visual { height: 400px; }
+  .ch-bottom { flex-wrap: wrap; justify-content: center; gap: 6px 12px; padding-block: 10px; }
+  .ch-bottom > [role=status] { text-align: center; }
+  .ch-scene { bottom: 90px; }
+}
+@media (max-width: 760px) {
+  .ch-hero { grid-template-columns: minmax(0, 1fr); padding: 20px; gap: 22px; }
+  .ch-copy { padding: 0; text-align: center; }
+  .ch-copy h1 { text-align: center; font-size: 34px; }
+  .ch-copy > p { margin-bottom: 18px; }
+  .ch-note { display: none; }
+  .ch-visual { height: 370px; max-width: 560px; margin-inline: auto; }
+  .ch-bottom { flex-wrap: nowrap; justify-content: space-between; padding-block: 0; }
+  .ch-scene { bottom: 66px; }
+}
+@media (max-width: 450px) {
+  .ch-hero { padding: 20px 12px 12px; border-radius: 18px; gap: 20px; }
+  .ch-copy h1 { font-size: 30px; line-height: 1.12; margin: 14px 0; }
+  .ch-eyebrow { font-size: 9px; letter-spacing: 1px; }
+  .ch-copy > p { font-size: 12px; margin-bottom: 16px; }
+  .ch-cta { min-height: 44px; padding: 10px 18px; }
+  .ch-visual { height: 330px; border-radius: 13px; }
+  .ch-bottom { inset-inline: 10px; font-size: 9px; }
+  .ch-controls { gap: 4px; }
+  .ch-controls button { font-size: 10px; padding-inline: 8px; }
+  .ch-hint { font-size: 9px; }
+  .ch-orbit { font-size: 42px; }
+  .ch-signature p { font-size: 10px; }
+  .ch-landing .landing-products { margin-top: 24px; padding-top: 24px; }
+  .ch-landing .landing-products-heading h2 { font-size: 21px; }
+}

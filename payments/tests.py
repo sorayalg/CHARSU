@@ -194,17 +194,22 @@ class LivePaymentTests(PaymentCase):
         self.order.payment_provider = provider
         self.order.save()
 
-    def test_checkout_lists_both_zarinpal_modes(self):
+    def test_checkout_excludes_test_mode_when_live_enabled(self):
         from orders.forms import OrderForm
         form = OrderForm()
         choices = dict(form.fields['payment_provider'].choices)
-        self.assertIn('zarinpal', choices)
+        self.assertNotIn('zarinpal', choices)
         self.assertIn('zarinpal_live', choices)
         from django.template.loader import render_to_string
         html = render_to_string('orders/includes/payment_methods.html', {'form': form, 'LANGUAGE_CODE': 'en'})
         self.assertIn('Iranian payment gateway', html)
         self.assertIn('Real transactions', html)
-        self.assertIn('Test mode', html)
+        self.assertIn('Currently unavailable', html)
+
+    def test_test_gateway_cannot_start_when_live_enabled(self):
+        from .services import get_gateway
+        with self.assertRaises(PaymentError):
+            get_gateway('zarinpal').merchant_id()
 
     def test_live_modes_are_disabled_without_configuration(self):
         from orders.forms import OrderForm

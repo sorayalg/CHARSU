@@ -17,6 +17,7 @@ Configure `ZARINPAL_TEST_MERCHANT_ID` for the sandbox. Checkout labels it **Test
 For real Iranian payments configure `ZARINPAL_LIVE_ENABLED=True` and
 `ZARINPAL_LIVE_MERCHANT_ID`. The live option is labelled **Iranian payment gateway ?
 Real transactions**. It appears when configured.
+Enabling live payments disables the sandbox, including for existing test orders.
 
 Callbacks are `/payments/callback/` for test and `/payments/callback/live/` for live.
 Live payments require an HTTPS website; localhost HTTP is for test mode.

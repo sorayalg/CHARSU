@@ -31,6 +31,7 @@ def snapshot(name,response,language):
  def javascript(m):
   href=m.group(2);filename=root/urlsplit(href).path.lstrip('/')
   if not filename.is_file() or href.split('?')[0].endswith(('/vendor.js','/main.js')):return ''
+  if 'module' in m.group(1):return '<script type="module" src="'+filename.as_uri()+'"></script>'
   return '<script'+(' type="module"' if 'module' in m.group(1) else '')+'>'+filename.read_text(encoding='utf-8')+'</script>'
  html=re.sub(r'<script([^>]*?)src="([^"]+)"[^>]*>.*?</script>',javascript,html,flags=re.S)
  html=html.replace('"/static/','"'+(root/'static').as_uri()+'/')

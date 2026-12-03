@@ -36,10 +36,33 @@ export function shopLink(changes={}){
   for(const [key,value]of Object.entries(state))for(const item of Array.isArray(value)?value:[value])if(item!==''&&item!=null)params.append(key,String(item));
   return `${data.shopUrl}?${params}`;
 }
-export function ProductPrice({product}) {
- return <span className="product-price" dir="ltr">
+export function ProductPrice({product, showSavings=false}) {
+ return <span className={`product-price${product.originalPrice ? ' is-on-sale' : ''}`} dir="ltr">
   {product.originalPrice && <del className="pricing-original" aria-label={lang === 'fa' ? 'قیمت اصلی' : 'Regular price'}>{money.format(Number(product.originalPrice))}</del>}
   <strong className="price-current">{money.format(Number(product.price))}</strong>
+  {showSavings && product.savings && <span className="product-save" dir={lang === 'fa' ? 'rtl' : 'ltr'}>{lang === 'fa' ? `${money.format(Number(product.savings))} صرفه‌جویی` : `Save ${money.format(Number(product.savings))}`}</span>}
  </span>;
 }
-export function ProductCard({product}){return <article className="catalog-card group"><a className="product-media" href={product.url}><span>{product.category}</span><ProductImage product={product} loading="lazy"/></a><div className="product-card-copy"><a href={product.url}><h3>{product.name}</h3></a><small>{product.category}</small><div className="product-bottom"><ProductPrice product={product}/><form data-cart-add="" method="post" action={product.addUrl}><input type="hidden" name="csrfmiddlewaretoken" value={data.csrfToken}/><input type="hidden" name="quantity" value="1"/><button type="submit" className="add-button" aria-label={`${t.add}: ${product.name}`} title={t.add}><Icon kind="bag" size={17}/><span className="product-add-label">{t.add}</span></button></form></div></div></article>;}
+export function ProductCard({product}) {
+ const onSale = Boolean(product.originalPrice);
+ const offer = product.discountPercent > 0
+  ? (lang === 'fa' ? `${number.format(product.discountPercent)}٪ تخفیف` : `${number.format(product.discountPercent)}% OFF`)
+  : (lang === 'fa' ? 'تخفیف ویژه' : 'SALE');
+ return <article className={`catalog-card group${onSale ? ' catalog-card-on-sale' : ''}`}>
+  <a className="product-media" href={product.url}>
+   <span className="product-category-label">{product.category}</span>
+   {onSale && <span className="product-sale-badge"><Icon kind="spark" size={13}/>{offer}</span>}
+   <ProductImage product={product} loading="lazy"/>
+  </a>
+  <div className="product-card-copy">
+   <a href={product.url}><h3>{product.name}</h3></a><small>{product.category}</small>
+   <div className="product-bottom">
+    <ProductPrice product={product} showSavings/>
+    <form data-cart-add="" method="post" action={product.addUrl}>
+     <input type="hidden" name="csrfmiddlewaretoken" value={data.csrfToken}/><input type="hidden" name="quantity" value="1"/>
+     <button type="submit" className="add-button" aria-label={`${t.add}: ${product.name}`} title={t.add}><Icon kind="bag" size={17}/><span className="product-add-label">{t.add}</span></button>
+    </form>
+   </div>
+  </div>
+ </article>;
+}

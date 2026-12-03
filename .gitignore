@@ -1,6 +1,11 @@
 venv/
 node_modules/
+.npm-cache/
 .env
+.env.*
+!.env.example
+*.pem
+*.key
 env/
 
 --pycache--/
