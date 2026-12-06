@@ -167,3 +167,11 @@ of `python manage.py expire_reservations` (see the orders guide).
 ## Author
 
 **Soraya Lajmiri**
+
+## Copyright and usage
+
+Copyright © 2026 Soraya Lajmiri. All rights reserved.
+
+Published for portfolio presentation and academic review.
+Reuse requires prior written permission. See [LICENSE](LICENSE).
+Third-party components retain their respective licenses.
