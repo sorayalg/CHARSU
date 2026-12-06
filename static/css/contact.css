@@ -1,5 +1,5 @@
-.contact-page { --contact-ink:#18191d; --contact-muted:#777783; --contact-line:#eaeaf0; background:#fff; color:var(--contact-ink); font-family:Manrope,IRANSansX,sans-serif; text-align:start; padding:30px 0 0; }
-[dir=rtl] .contact-page { font-family:IRANSansX,Manrope,sans-serif; }
+.contact-page { --contact-ink:#18191d; --contact-muted:#777783; --contact-line:#eaeaf0; background:#fff; color:var(--contact-ink); font-family:Manrope,Tahoma,sans-serif; text-align:start; padding:30px 0 0; }
+[dir=rtl] .contact-page { font-family:Tahoma,Manrope,sans-serif; }
 .contact-page * { box-sizing:border-box; }
 .contact-shell { width:min(1280px,calc(100% - 96px)); margin-inline:auto; }
 .contact-page a { text-decoration:none; }

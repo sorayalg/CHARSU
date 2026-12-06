@@ -4,7 +4,7 @@ body.charsu-site {
  --site-muted:#887d92; --site-line:#e9e3ee; --site-accent:#edaa72;
  --site-radius:22px; --site-shadow:0 10px 36px #30203d05;
  margin:0; background:var(--site-canvas); color:var(--site-ink);
- font-family:Manrope,IRANSansX,sans-serif; overflow-x:clip; overflow-y:visible;
+ font-family:Manrope,Tahoma,sans-serif; overflow-x:clip; overflow-y:visible;
 }
 .site-workspace,.site-workspace * { box-sizing:border-box; }
 .site-workspace {
@@ -65,16 +65,16 @@ body.charsu-site {
 [dir=rtl] .shared-catalog-search { direction:rtl; }
 .account-settings-page { padding:12px 0 32px; }
 .site-settings-card { max-width:700px; margin-inline:auto; padding:36px; border:1px solid var(--site-line); border-radius:var(--site-radius); background:#fff; box-shadow:var(--site-shadow); font-size:13px; line-height:1.9; }
-.site-settings-card h1 { margin:0 0 16px; font:600 30px/1.5 Manrope,IRANSansX,sans-serif; text-transform:none; color:var(--site-ink); }
+.site-settings-card h1 { margin:0 0 16px; font:600 30px/1.5 Manrope,Tahoma,sans-serif; text-transform:none; color:var(--site-ink); }
 .site-settings-card>.profile-eyebrow { display:block; margin-bottom:18px; color:#ab856a; font-size:10px; letter-spacing:1px; }
 .site-settings-card>p { color:var(--site-muted); }
 .site-settings-card .site-account-action { display:inline-flex; padding:12px 20px; border-radius:12px; background:#ffe0c4; color:#795235; font-size:12px; margin-top:12px; }
-.site-settings-card h2 { margin:28px 0 16px; font:600 18px/1.5 Manrope,IRANSansX,sans-serif; text-transform:none; }
+.site-settings-card h2 { margin:28px 0 16px; font:600 18px/1.5 Manrope,Tahoma,sans-serif; text-transform:none; }
 .site-settings-card form { margin-block:24px; }
 .site-settings-card form>div { margin-bottom:18px; }
 .site-settings-card label { font-size:12px; font-weight:500; }
 .site-settings-card fieldset { min-width:0; border:0; padding:0; margin:0; }
-.site-settings-card button { margin:8px 4px 0; padding:11px 17px; border:1px solid #edc5a5; border-radius:11px; background:#ffe0c4; color:#795235; font:500 12px/1.6 Manrope,IRANSansX,sans-serif; cursor:pointer; }
+.site-settings-card button { margin:8px 4px 0; padding:11px 17px; border:1px solid #edc5a5; border-radius:11px; background:#ffe0c4; color:#795235; font:500 12px/1.6 Manrope,Tahoma,sans-serif; cursor:pointer; }
 .site-settings-card a { color:#9464a5; text-decoration:none; }
 .site-settings-card .errorlist { padding:12px 24px; border-radius:10px; background:#fff3f0; color:#aa5747; font-size:12px; }
 .site-settings-card [type=radio],.site-settings-card [type=checkbox] { margin-inline-end:8px; }

@@ -61,7 +61,7 @@ and `charsu-logo-dark.svg` (dark surfaces), plus `charsu-mark.svg` as the favico
 A single server-rendered `templates/includes/site_footer.html` is used by the React
 pages and the legacy Django base template; its namespaced styles live in
 `static/css/charsu-brand.css`. Local fonts are
-Manrope (license at `static/fonts/manrope/OFL.txt`) and the project's IRANSansX.
+Manrope (license at `static/fonts/manrope/OFL.txt`); Persian uses system Tahoma/sans-serif.
 Tailwind scans only frontend source files. No images, fonts or JS require a CDN.
 
 Use `npm.cmd run dev` to rebuild on source changes, then refresh Django. Generated
@@ -102,9 +102,8 @@ The development Compose bind mount overrides image files: run `npm.cmd ci` and
 hashed chunks during rolling releases. No CDN, model downloads or decoder packages
 are required. The Three.js scene chunk is approximately 222 KB gzipped.
 
-Production static hosting remains an environment task: this repository currently
-has no `STATIC_ROOT` and Compose uses Django's development server. Configure a
-separate collection directory and a production static server before deployment.
+Production static hosting remains an environment task: `STATIC_ROOT` is `staticfiles/`; Compose uses Django's development server. Configure a
+production static server before deployment.
 This hero does not introduce backend migrations or change commerce endpoints.
 Procedural geometry favors fast loading over detailed sculpted product models;
 the fallback uses CSS artwork, and hardware-specific performance still needs

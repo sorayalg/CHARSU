@@ -1,8 +1,8 @@
 .shared-header-shell { width:min(1460px,calc(100% - 96px)); margin-inline:auto; }
 .shared-site-header * { box-sizing:border-box; }
 .shared-site-header svg { flex-shrink:0; display:block; }
-.shared-site-header { position:relative; z-index:30; background:#fff; border-bottom:1px solid #eaeaf0; font-family:Manrope,IRANSansX,sans-serif; color:#18191d; }
-[dir=rtl] .shared-site-header { font-family:IRANSansX,Manrope,sans-serif; }
+.shared-site-header { position:relative; z-index:30; background:#fff; border-bottom:1px solid #eaeaf0; font-family:Manrope,Tahoma,sans-serif; color:#18191d; }
+[dir=rtl] .shared-site-header { font-family:Tahoma,Manrope,sans-serif; }
 .shared-header-inner { display:flex; align-items:center; justify-content:space-between; gap:24px; min-height:92px; }
 .shared-site-header a { color:inherit; text-decoration:none; }
 .shared-brand { display:inline-flex; flex-shrink:0; }
@@ -15,7 +15,7 @@
 .shared-header-actions { display:flex; align-items:center; gap:9px; }
 .shared-language { margin:0; }
 .shared-language button { display:flex; align-items:center; gap:7px; min-height:40px; padding:8px; border:0; background:transparent; font:inherit; font-size:11px; color:inherit; cursor:pointer; }
-.shared-language [lang=fa] { font-family:IRANSansX,sans-serif; }
+.shared-language [lang=fa] { font-family:Tahoma,sans-serif; }
 .shared-language i { font-size:17px; }
 .shared-header-circle { display:grid; place-items:center; width:40px; height:40px; border:1px solid #eaeaf0; border-radius:50%; cursor:pointer; font-size:16px; }
 .shared-header-circle:hover { border-color:#ffad68; color:#ad673a; }
@@ -143,9 +143,9 @@ form[data-cart-add][aria-busy=true] button[type=submit] { opacity:.65; cursor:wa
 @media(max-width:360px) { .shared-header-inner { column-gap:8px; } .shared-brand img, .shop-page .shared-brand img { width:110px; } .shared-header-actions { gap:4px; } }
 
 /* The account sits at the lower left and opens upward, like the reference rail. */
-.shared-account-dock { position:fixed; z-index:60; left:24px; bottom:max(24px,env(safe-area-inset-bottom)); color:#84758e; font-family:Manrope,IRANSansX,sans-serif; }
+.shared-account-dock { position:fixed; z-index:60; left:24px; bottom:max(24px,env(safe-area-inset-bottom)); color:#84758e; font-family:Manrope,Tahoma,sans-serif; }
 .shared-account-dock, .shared-account-dock * { box-sizing:border-box; }
-[dir=rtl] .shared-account-dock { font-family:IRANSansX,Manrope,sans-serif; }
+[dir=rtl] .shared-account-dock { font-family:Tahoma,Manrope,sans-serif; }
 .shop-page .shared-account-dock { left:max(35px,calc((100vw - 1600px) / 2 + 11px)); }
 .shared-account-dock summary { display:grid; place-items:center; width:36px; height:36px; min-height:36px; padding:0; border:1px solid #e8e1ed; border-radius:10px; background:#fff; color:#8e7a9b; cursor:pointer; box-shadow:0 3px 12px #25182f08; }
 .shared-account-dock summary:hover, .shared-account-dock details[open]>summary { border-color:#f0c6a3; background:#fff4eb; color:#a57048; }

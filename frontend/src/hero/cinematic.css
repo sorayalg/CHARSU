@@ -9,7 +9,7 @@
 .ch-cinema-edition { position:absolute; top:18px; left:18px; color:#665271; font:600 9px/1.8 Manrope,sans-serif; letter-spacing:1.6px; pointer-events:none; }
 .ch-cinema-poster { position:absolute; inset:0 0 58px; width:100%; height:calc(100% - 58px); object-fit:cover; }
 .ch-cinema-finishes { grid-column:2; display:flex; justify-content:center; flex-wrap:wrap; gap:8px; }
-.ch-cinema-finishes button { display:inline-flex; align-items:center; gap:8px; padding:9px 13px; border:1px solid #ffffff15; border-radius:30px; color:#b4a6c0; background:transparent; font:500 11px/1.6 Manrope,IRANSansX,sans-serif; }
+.ch-cinema-finishes button { display:inline-flex; align-items:center; gap:8px; padding:9px 13px; border:1px solid #ffffff15; border-radius:30px; color:#b4a6c0; background:transparent; font:500 11px/1.6 Manrope,Tahoma,sans-serif; }
 .ch-cinema-finishes button[aria-pressed=true] { color:#fff1f6; border-color:#ff9ab465; background:#ff95ad0d; }
 .ch-cinema-finishes button:disabled { opacity:.5; cursor:default; }
 .ch-cinema-finishes i { display:block; width:13px; height:13px; border-radius:50%; border:1px solid #ffffff25; }

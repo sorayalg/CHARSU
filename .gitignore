@@ -8,7 +8,7 @@ node_modules/
 *.key
 env/
 
---pycache--/
+__pycache__/
 *.pyc
 *.pyo
 *.pyd

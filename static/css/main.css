@@ -91,10 +91,9 @@ INDEX:
     Default Secondary Color:    #ff6a00
     Default Border Color:       #a6a6a6
     Default Text Color:         #2c2e3d
-    Default Body Font:          'IRANSansX', sans-serif;
+    Default Body Font:          'Tahoma', sans-serif;
 
 */
-@import url("https://fonts.googleapis.com/css?family=IRANSansX:300,400,500,600,700,800,900|Roboto:300,400,500,700,900|Open+Sans:400,600,700");
 
 /*****************************
 00. Global CSS
@@ -133,7 +132,7 @@ html {
 
 body {
   font-size: 16px;
-  font-family: "IRANSansX", sans-serif;
+  font-family: "Tahoma", sans-serif;
   color: #666666;
   line-height: 1.75;
   font-weight: 400;
@@ -148,7 +147,7 @@ h4,
 h5,
 h6 {
   font-weight: 700;
-  font-family: "IRANSansX", sans-serif;
+  font-family: "Tahoma", sans-serif;
   color: #111111;
 }
 
@@ -4832,7 +4831,7 @@ textarea,
   padding: 0 40px 0 20px;
   width: 100%;
   opacity: 1;
-  font-family: "IRANSansX", sans-serif;
+  font-family: "Tahoma", sans-serif;
 }
 
 .mobile-menu .mean-bar .mean-nav>ul li ul {
@@ -4877,7 +4876,7 @@ textarea,
 .mobile-menu .mean-bar .mean-nav>ul li ul.megamenu li a.megamenu-title {
   padding: 15px 40px 15px 30px;
   text-transform: uppercase;
-  font-family: "IRANSansX", sans-serif;
+  font-family: "Tahoma", sans-serif;
 }
 
 .mobile-menu .mean-bar .mean-nav>ul li ul.sub-menu li a {

@@ -83,7 +83,7 @@
   color: #493650;
   padding: 7px 11px;
   border-radius: 9px;
-  font: 600 11px/1.5 Manrope, IRANSansX, sans-serif;
+  font: 600 11px/1.5 Manrope, Tahoma, sans-serif;
 }
 .ch-controls button:hover { background: #fff; }
 .ch-controls button:disabled { opacity: .4; cursor: default; }

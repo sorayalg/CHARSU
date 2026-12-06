@@ -1,9 +1,9 @@
 /* Shared CHARSU identity and footer: loaded by both Django and React pages. */
 .charsu-header-logo { display: block; width: 166px; height: 40px; max-width: 100%; object-fit: contain; }
 .charsu-header-brand { margin-inline-end: 24px; }
-.charsu-footer { position: relative; isolation: isolate; margin-top: 0; overflow: hidden; border-top: 1px solid #ffffff10; background: #111216; color: #f4f0e9; font-family: Manrope, IRANSansX, sans-serif; font-size: 14px; line-height: 1.6; text-align: start; }
+.charsu-footer { position: relative; isolation: isolate; margin-top: 0; overflow: hidden; border-top: 1px solid #ffffff10; background: #111216; color: #f4f0e9; font-family: Manrope, Tahoma, sans-serif; font-size: 14px; line-height: 1.6; text-align: start; }
 .charsu-footer::before { content: ''; position: absolute; z-index: -1; top: -180px; inset-inline-start: -120px; width: 550px; height: 400px; background: radial-gradient(ellipse, #a35a2420, transparent 65%); pointer-events: none; }
-.charsu-footer[dir=rtl] { font-family: IRANSansX, Manrope, sans-serif; }
+.charsu-footer[dir=rtl] { font-family: Tahoma, Manrope, sans-serif; }
 .charsu-footer__inner { width: min(1460px, calc(100% - 96px)); margin-inline: auto; }
 .charsu-footer__main { display: grid; grid-template-columns: 1.6fr .8fr .85fr 1.1fr; gap: 55px; padding-block: 66px 54px; }
 .charsu-footer a, .charsu-footer a:visited { text-decoration: none; transition: color .2s, background .2s; }

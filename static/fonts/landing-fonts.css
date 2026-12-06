@@ -4,16 +4,4 @@
   font-weight: 200 800;
   font-display: swap;
 }
-@font-face {
-  font-family: IRANSansX;
-  src: url('./iransansx/woff2/IRANSansX-Regular.woff2') format('woff2');
-  font-weight: 400 500;
-  font-display: swap;
-}
-@font-face {
-  font-family: IRANSansX;
-  src: url('./iransansx/woff2/IRANSansX-Bold.woff2') format('woff2');
-  font-weight: 600 800;
-  font-display: swap;
-}
-
+/* Persian text uses the device's Tahoma/sans-serif fallback. */

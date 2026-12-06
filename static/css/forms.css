@@ -18,7 +18,7 @@ body.charsu-site :is(input:not([type=hidden],[type=checkbox],[type=radio],[type=
   border-radius:var(--field-radius);
   background:var(--field-background);
   color:var(--field-ink);
-  font-family:Manrope,IRANSansX,sans-serif;
+  font-family:Manrope,Tahoma,sans-serif;
   font-size:12px;
   font-weight:400;
   line-height:1.6;
@@ -26,7 +26,7 @@ body.charsu-site :is(input:not([type=hidden],[type=checkbox],[type=radio],[type=
   box-shadow:none;
   transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background-color .18s ease;
 }
-body.charsu-site[dir=rtl] :is(input,textarea,select),html[dir=rtl] body.charsu-site :is(input,textarea,select) { font-family:IRANSansX,Manrope,sans-serif; }
+body.charsu-site[dir=rtl] :is(input,textarea,select),html[dir=rtl] body.charsu-site :is(input,textarea,select) { font-family:Tahoma,Manrope,sans-serif; }
 body.charsu-site :is(input,textarea)::placeholder { color:var(--field-muted); opacity:1; }
 body.charsu-site textarea:not([hidden]) { height:auto; min-height:135px; resize:vertical; }
 body.charsu-site select:not([hidden]) { padding-inline-end:30px; cursor:pointer; }

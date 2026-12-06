@@ -1,9 +1,9 @@
-.my-orders { padding:48px 24px 64px; background:#fafafb; color:#18191d; font-family:Manrope,IRANSansX,sans-serif; text-align:start; }
+.my-orders { padding:48px 24px 64px; background:#fafafb; color:#18191d; font-family:Manrope,Tahoma,sans-serif; text-align:start; }
 .my-orders-shell { max-width:960px; margin:auto; }
-.my-orders h1 { font:600 30px/1.5 Manrope,IRANSansX,sans-serif; text-transform:none; margin:0 0 28px; }
+.my-orders h1 { font:600 30px/1.5 Manrope,Tahoma,sans-serif; text-transform:none; margin:0 0 28px; }
 .my-order { border:1px solid #eaeaf0; border-radius:18px; background:#fff; padding:24px; margin-bottom:20px; }
 .my-order header,.my-order footer { display:flex; align-items:center; flex-wrap:wrap; gap:16px; }
-.my-order h2 { font:600 16px/1.5 Manrope,IRANSansX,sans-serif; text-transform:none; margin:0; }
+.my-order h2 { font:600 16px/1.5 Manrope,Tahoma,sans-serif; text-transform:none; margin:0; }
 .my-order time { color:#77717e; font-size:12px; }
 .my-order-status { margin-inline-start:auto; padding:6px 12px; background:#fff1e5; color:#935a30; border-radius:20px; font-size:12px; }
 .my-order ul { list-style:none; padding:12px 0; margin:16px 0; border-block:1px solid #efedf2; }

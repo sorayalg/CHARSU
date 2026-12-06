@@ -1,6 +1,6 @@
 @import "tailwindcss" source("./");
 @theme {
-  --font-sans: Manrope, IRANSansX, sans-serif;
+  --font-sans: Manrope, Tahoma, sans-serif;
   --color-ink: #18191d;
   --color-canvas: #ffffff;
   --color-paper: #f7f7f9;
@@ -19,7 +19,7 @@
   svg { flex-shrink: 0; }
   :is(a, button, input, summary, select):focus-visible { outline: 2px solid #e9853d; outline-offset: 5px; }
   :is(a, button, h1, h2, h3, p, span, strong) { text-decoration: none; }
-  [dir=rtl] { font-family: IRANSansX, Manrope, sans-serif; }
+  [dir=rtl] { font-family: Tahoma, Manrope, sans-serif; }
 }
 @layer components {
   .shell { width: min(1460px, calc(100% - 96px)); margin-inline: auto; }
@@ -31,7 +31,7 @@
   .nav-tile { @apply flex min-w-[76px] flex-col items-center justify-center gap-1.5 rounded-2xl px-4 py-2.5 text-[10px] font-medium transition-colors hover:bg-paper hover:text-copper; }
   .header-actions { @apply flex items-center gap-2; }
   .language-switch button { @apply flex items-center gap-1.5 border-0 bg-transparent px-2 py-2 text-[11px]; }
-  .language-switch [lang=fa] { font-family: IRANSansX, sans-serif; }
+  .language-switch [lang=fa] { font-family: Tahoma, sans-serif; }
   .round-button { @apply grid size-10 place-items-center rounded-full border border-line bg-transparent transition-colors hover:border-peach; }
   .account-menu { @apply relative; }
   .account-menu summary { list-style: none; }

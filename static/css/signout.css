@@ -1,5 +1,5 @@
-.signout-page { padding:30px 0 70px; background:#fff; color:#18191d; font-family:Manrope,IRANSansX,sans-serif; text-align:start; }
-[dir=rtl] .signout-page { font-family:IRANSansX,Manrope,sans-serif; }
+.signout-page { padding:30px 0 70px; background:#fff; color:#18191d; font-family:Manrope,Tahoma,sans-serif; text-align:start; }
+[dir=rtl] .signout-page { font-family:Tahoma,Manrope,sans-serif; }
 .signout-page * { box-sizing:border-box; }
 .signout-shell { width:min(1280px,calc(100% - 96px)); margin-inline:auto; }
 .signout-breadcrumb { display:flex; align-items:center; gap:14px; font-size:11px; color:#777783; margin-bottom:38px; }
